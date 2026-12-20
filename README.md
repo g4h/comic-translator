@@ -1,6 +1,24 @@
 # 漫画 AI 自动汉化工具（便携分发版 v2.0）
 
-一套面向漫威及美漫全彩合集的自动化 AI 汉化系统，集成 **CTD 文本检测 + RapidOCR 标题补检 + Qwen3-VL/Hybrid 高精度 OCR + 漫威术语库 + 大模型上下文精翻 + LaMa AI 补图与残留自动修复 + 自适应不压框排版 + CBZ/PDF 一键导出**，并提供开箱即用的可视化中文 Web 界面。
+一套面向漫威及美漫全彩合集的自动化 AI 汉化系统，集成 **CTD 文本检测 + RapidOCR 标题补检 + Qwen3-VL/Hybrid 高精度 OCR + 漫威术语库 + 大模型上下文精翻 + LaMa AI 补图与残留自动修复 + 自适应不压框排版 + CBZ/PDF/EPUB 一键导出**，并提供开箱即用的可视化中文 Web 界面。
+
+---
+
+## 效果预览（左：原版 / 右：AI 自动汉化成品）
+
+> 以下 4 页均由本系统**全自动完成**（零人工修图改字），展示高密度对话气泡、连体双气泡、编辑注释、深色旁白框及场景横幅擦除重绘效果。
+
+### 1. 高密度对话气泡 — *Secret Wars* (p139 · 20 块 / 354 字)
+![Secret Wars Preview](docs/preview_secret_wars.jpg)
+
+### 2. 连体气泡与黄色编辑注释 — *King In Black Omnibus* (p542 · 23 块 / 357 字)
+![King In Black Preview](docs/preview_king_in_black.jpg)
+
+### 3. 场景背景横幅擦除重绘 — *Dark Web Omnibus* (p541 · 17 块 / 316 字)
+![Dark Web Preview](docs/preview_dark_web.jpg)
+
+### 4. 深色旁白框与复杂背景排版 — *A.X.E.: Judgment Day* (p199 · 19 块 / 407 字)
+![A.X.E. Preview](docs/preview_axe.jpg)
 
 ---
 
