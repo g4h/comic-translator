@@ -25,11 +25,10 @@ def _snap_neutral_color(rgb: np.ndarray) -> tuple[int, int, int]:
     mx, mn = max(r, g, b), min(r, g, b)
     sat = (mx - mn) / max(1.0, mx)
     lum = 0.299 * r + 0.587 * g + 0.114 * b
-    if sat < 0.22:
-        if lum < 68.0:
-            return (17, 17, 17)
-        if lum > 205.0:
-            return (250, 250, 250)
+    if sat < 0.38 and lum < 92.0:
+        return (17, 17, 17)
+    if sat < 0.25 and lum > 195.0:
+        return (250, 250, 250)
     return (int(round(np.clip(r, 0, 255))), int(round(np.clip(g, 0, 255))), int(round(np.clip(b, 0, 255))))
 
 
@@ -88,14 +87,19 @@ def _estimate_stroke_and_shadow(
         or (len(cand_px) / float(glyph_cnt)) >= 0.18
     ):
         med = np.median(cand_px, axis=0)
-        stroke_col = _snap_neutral_color(med)
-        med_dist = cv2.distanceTransform(stroke_zone.astype(np.uint8), cv2.DIST_L2, 3)
-        pos = med_dist[med_dist > 0]
-        if len(pos) > 0:
-            est_w = float(np.percentile(pos, 85)) * 1.4
-            stroke_w = float(np.clip(est_w, 1.0, 4.0))
-        else:
-            stroke_w = 2.0
+        cand_col = _snap_neutral_color(med)
+        d_sc_bg = float(_color_dist(np.array(cand_col, dtype=np.float32), bg))
+        d_sc_fg = float(_color_dist(np.array(cand_col, dtype=np.float32), fg_rgb))
+        # Reject faint background-bleed outlines; require a genuine high-contrast stroke
+        if d_sc_bg >= 75.0 and d_sc_fg >= 95.0:
+            stroke_col = cand_col
+            med_dist = cv2.distanceTransform(stroke_zone.astype(np.uint8), cv2.DIST_L2, 3)
+            pos = med_dist[med_dist > 0]
+            if len(pos) > 0:
+                est_w = float(np.percentile(pos, 85)) * 1.4
+                stroke_w = float(np.clip(est_w, 1.0, 4.0))
+            else:
+                stroke_w = 2.0
 
     # Down-right offset shadow check (shifted +3px, +3px relative to glyph)
     H, W = glyph.shape
@@ -314,12 +318,15 @@ def estimate_block_style(
         base.fg = fg_rgb
         base.fg_conf = round(fg_conf, 3)
 
-        # Stroke & shadow ONLY for text_free / fill (never auto-stroke speech bubbles!)
+        # Stroke & shadow ONLY for genuinely non-flat text_free / fill (never auto-stroke speech bubbles or caption boxes!)
         if kind in ("text_free", "fill") and not (meta or {}).get("is_flat", False):
-            sc, sw, sh = _estimate_stroke_and_shadow(crop, glyph, bg, np.array(fg_rgb, dtype=np.float32))
-            base.stroke = sc
-            base.stroke_width = round(sw, 2)
-            base.has_shadow = sh
+            # Check local flatness around bg: flat-ish narration boxes must stay crisp without fake strokes
+            local_flatness = float((dist < 48.0).mean())
+            if local_flatness < 0.55:
+                sc, sw, sh = _estimate_stroke_and_shadow(crop, glyph, bg, np.array(fg_rgb, dtype=np.float32))
+                base.stroke = sc
+                base.stroke_width = round(sw, 2)
+                base.has_shadow = sh
 
         # Source alignment ONLY for recap / rectangular captions (speech bubbles stay centered)
         if kind == "recap":

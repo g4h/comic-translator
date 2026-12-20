@@ -61,6 +61,8 @@ def refine_erase_mask(
     ]
     med_h = float(np.median(heights)) if heights else 24.0
     r = int(np.clip(round(0.08 * med_h), 2, 6))
+    if med_h >= 40.0:
+        r = min(7, r + 1)
 
     # Slightly expand if a dark drop shadow is present just down-right of the glyphs
     if ch > 6 and cw > 6:

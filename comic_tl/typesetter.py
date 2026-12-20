@@ -419,10 +419,6 @@ def _layout_contour(
                         wrapped = wrapped_t
 
                 positions = [((spans[li][0] + spans[li][1]) * 0.5, start_y + li * lh) for li in range(n_lines)]
-                if not is_rect and sz > size_lo and bbox_retries_left > 0:
-                    if not _lines_fit_inside_mask(draw, wrapped, positions, font, sz, mask, stroke_w=stroke_w):
-                        bbox_retries_left -= 1
-                        break  # step down 1px and retry
                 return sz, font, wrapped, positions, lh, False
 
     # Fallback at size_lo
