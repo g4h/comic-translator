@@ -1,0 +1,25 @@
+# AI models (~8.6 GB, download via 2_下载模型.bat)
+models/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+
+# Local user config & UI state (may contain API keys and local paths)
+config.yaml
+.ui_state.json
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Outputs & temporary files
+*.cbz
+*.cbr
+*.pdf
+*.tmp
+_extracted_batch/

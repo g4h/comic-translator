@@ -1,0 +1,2221 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>漫译工坊 — 漫画 AI 自动汉化工具</title>
+<style>
+  :root {
+    --bg: #090b10;
+    --bg-elev: #0e1118;
+    --surface: #121621;
+    --surface-2: #181d2b;
+    --surface-3: #1f2536;
+    --input-bg: #0d1018;
+    --border: rgba(255, 255, 255, 0.075);
+    --border-strong: rgba(255, 255, 255, 0.14);
+    --text: #eef1f8;
+    --text-2: #b4bdd0;
+    --muted: #77829b;
+    --accent: #6382ff;
+    --accent-2: #8a63ff;
+    --accent-soft: rgba(99, 130, 255, 0.14);
+    --accent-grad: linear-gradient(135deg, #5b7cfa 0%, #865dff 100%);
+    --ok: #2dd4a0;
+    --ok-soft: rgba(45, 212, 160, 0.14);
+    --warn: #f5b942;
+    --warn-soft: rgba(245, 185, 66, 0.15);
+    --err: #ff6374;
+    --err-soft: rgba(255, 99, 116, 0.14);
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.32);
+    --inner-hi: inset 0 1px 0 rgba(255, 255, 255, 0.045);
+    --term-bg: #07090d;
+    --radius-sm: 8px;
+    --radius: 14px;
+    --radius-lg: 18px;
+    --sidebar-w: 244px;
+    --font-sans: "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", system-ui, -apple-system, sans-serif;
+    --font-mono: "Cascadia Code", "Cascadia Mono", "JetBrains Mono", Consolas, monospace;
+  }
+
+  [data-theme="light"] {
+    --bg: #f3f5fa;
+    --bg-elev: #eef1f8;
+    --surface: #ffffff;
+    --surface-2: #f6f8fc;
+    --surface-3: #ebeff7;
+    --input-bg: #f7f9fc;
+    --border: rgba(15, 23, 42, 0.085);
+    --border-strong: rgba(15, 23, 42, 0.16);
+    --text: #111827;
+    --text-2: #374151;
+    --muted: #6b7280;
+    --accent: #4c6ef5;
+    --accent-2: #7048e8;
+    --accent-soft: rgba(76, 110, 245, 0.10);
+    --accent-grad: linear-gradient(135deg, #4c6ef5 0%, #7048e8 100%);
+    --ok: #12b886;
+    --ok-soft: rgba(18, 184, 134, 0.12);
+    --warn: #d97706;
+    --warn-soft: rgba(217, 119, 6, 0.12);
+    --err: #e03131;
+    --err-soft: rgba(224, 49, 49, 0.10);
+    --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    --inner-hi: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    --term-bg: #111622;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(900px 420px at 14% -8%, rgba(91, 124, 250, 0.14), transparent 60%),
+      radial-gradient(760px 380px at 96% -4%, rgba(134, 93, 255, 0.10), transparent 58%);
+    background-attachment: fixed;
+    color: var(--text);
+    font-size: 13.5px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  [data-theme="light"] body {
+    background-image:
+      radial-gradient(900px 420px at 14% -8%, rgba(76, 110, 245, 0.08), transparent 60%),
+      radial-gradient(760px 380px at 96% -4%, rgba(112, 72, 232, 0.06), transparent 58%);
+  }
+
+  /* Custom scrollbars */
+  ::-webkit-scrollbar { width: 7px; height: 7px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+
+  /* App Shell */
+  .app-shell {
+    display: flex;
+    min-height: 100vh;
+  }
+
+  /* Sidebar */
+  aside.sidebar {
+    width: var(--sidebar-w);
+    flex-shrink: 0;
+    background: var(--bg-elev);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    padding: 18px 14px 16px;
+    z-index: 30;
+    backdrop-filter: blur(14px);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 4px 8px 18px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 14px;
+  }
+  .brand-mark {
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+    background: var(--accent-grad);
+    display: grid;
+    place-items: center;
+    box-shadow: 0 6px 16px rgba(91, 124, 250, 0.35);
+    flex-shrink: 0;
+  }
+  .brand-text h1 {
+    margin: 0;
+    font-size: 15.5px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    line-height: 1.2;
+  }
+  .brand-text span {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.3px;
+  }
+
+  nav.tabs {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+  }
+  nav.tabs button {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    color: var(--text-2);
+    border: 1px solid transparent;
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 13.5px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background .16s, color .16s, border-color .16s;
+  }
+  nav.tabs button svg {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    opacity: 0.78;
+    transition: opacity .16s, transform .16s;
+  }
+  nav.tabs button:hover {
+    background: var(--surface-2);
+    color: var(--text);
+  }
+  nav.tabs button.active {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: rgba(99, 130, 255, 0.25);
+  }
+  nav.tabs button.active svg { opacity: 1; }
+
+  /* Sidebar System Status Widget */
+  .sys-panel {
+    margin-top: auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 12px 10px;
+    box-shadow: var(--inner-hi);
+  }
+  .sys-panel-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .sys-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--text-2);
+    padding: 4px 0;
+  }
+  .sys-row-gpu {
+    padding-bottom: 7px;
+    margin-bottom: 5px;
+    border-bottom: 1px solid var(--border);
+  }
+  .sys-row-gpu .sys-val {
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.3;
+    word-break: break-word;
+  }
+  .sys-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px 6px;
+  }
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--muted);
+    flex-shrink: 0;
+  }
+  .dot.ok {
+    background: var(--ok);
+    box-shadow: 0 0 8px rgba(45, 212, 160, 0.65);
+  }
+  .dot.err {
+    background: var(--err);
+    box-shadow: 0 0 8px rgba(255, 99, 116, 0.5);
+  }
+
+  .theme-btn {
+    margin-top: 10px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-2);
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-size: 12.5px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: .15s;
+  }
+  .theme-btn:hover {
+    border-color: var(--border-strong);
+    color: var(--text);
+    background: var(--surface-2);
+  }
+
+  /* Main Workspace */
+  .workspace {
+    flex: 1;
+    min-width: 0;
+    padding: 26px 32px 64px;
+    max-width: 1460px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .tab-panel { display: none; animation: fadeIn .2s ease; }
+  .tab-panel.active { display: block; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .page-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+  .page-head h2 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+  }
+  .page-head p {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .grid-run { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 20px; align-items: start; }
+  .grid-cfg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .grid-gl { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 20px; align-items: start; }
+
+  /* Card */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow), var(--inner-hi);
+  }
+  .card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 15px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .card-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 14.5px;
+    font-weight: 700;
+    margin: 0;
+  }
+  .card-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  .card-icon svg { width: 15px; height: 15px; }
+  .card-sub {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  /* Hardware Adaptive Banner */
+  .hw-banner {
+    background:
+      linear-gradient(135deg, rgba(91, 124, 250, 0.12), rgba(134, 93, 255, 0.08)),
+      var(--surface);
+    border: 1px solid rgba(99, 130, 255, 0.28);
+    border-radius: var(--radius-lg);
+    padding: 20px 22px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow), var(--inner-hi);
+  }
+  .hw-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .hw-title-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .hw-title-row h3 { margin: 0; font-size: 15.5px; font-weight: 700; }
+  .tier-pill {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 99px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid rgba(99, 130, 255, 0.30);
+  }
+  .hw-chips {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .hw-chip {
+    background: rgba(0, 0, 0, 0.18);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+  [data-theme="light"] .hw-chip { background: rgba(255, 255, 255, 0.72); }
+  .hw-chip .k { font-size: 11px; color: var(--muted); margin-bottom: 2px; }
+  .hw-chip .v { font-size: 13.5px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hw-summary-text { font-size: 12.5px; color: var(--text-2); margin-bottom: 4px; }
+  .hw-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+
+  /* Forms */
+  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+  .row:last-child { margin-bottom: 0; }
+  .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 13px; flex: 1; min-width: 140px; }
+  .field label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-2);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .val-pill {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 1px 7px;
+    border-radius: 99px;
+    font-variant-numeric: tabular-nums;
+  }
+  input[type=text], input[type=password], input[type=number], select, textarea {
+    background: var(--input-bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: var(--radius-sm);
+    padding: 8.5px 11px;
+    font-size: 13px;
+    font-family: inherit;
+    outline: none;
+    width: 100%;
+    transition: border-color .15s, box-shadow .15s, background .15s;
+  }
+  input[type=text]:hover, input[type=password]:hover, input[type=number]:hover, select:hover, textarea:hover {
+    border-color: var(--border-strong);
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+  select option { background: var(--surface); color: var(--text); }
+
+  /* Password wrap */
+  .pw-wrap { position: relative; }
+  .pw-wrap input { padding-right: 36px; }
+  .pw-eye {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    cursor: pointer;
+    padding: 4px;
+    display: grid;
+    place-items: center;
+    border-radius: 6px;
+  }
+  .pw-eye:hover { color: var(--text); background: var(--surface-3); }
+
+  /* Range slider */
+  input[type=range] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 6px;
+    border-radius: 99px;
+    background: var(--surface-3);
+    outline: none;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--surface);
+    box-shadow: 0 2px 6px rgba(99, 130, 255, 0.5);
+    cursor: pointer;
+    transition: transform .12s;
+  }
+  input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.12); }
+
+  /* Toggle Switch wrapping real <input type="checkbox"> */
+  .toggle-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    font-size: 13px;
+    color: var(--text-2);
+    user-select: none;
+    padding: 4px 0;
+  }
+  .toggle-row:hover { color: var(--text); }
+  .toggle-block { display: flex; width: 100%; margin-bottom: 6px; }
+  .toggle-row input[type=checkbox] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 34px;
+    height: 19px;
+    border-radius: 99px;
+    background: var(--surface-3);
+    border: 1px solid var(--border-strong);
+    position: relative;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background .18s, border-color .18s;
+    margin: 0;
+  }
+  .toggle-row input[type=checkbox]::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: var(--text-2);
+    transition: transform .18s cubic-bezier(.2,.8,.2,1), background .18s;
+  }
+  .toggle-row input[type=checkbox]:checked {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .toggle-row input[type=checkbox]:checked::after {
+    transform: translateX(15px);
+    background: #ffffff;
+  }
+
+  .option-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 12px;
+    background: var(--input-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 14px;
+  }
+
+  .group-sep {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--muted);
+    margin: 14px 0 8px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* Buttons */
+  .btn {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    color: var(--text);
+    padding: 8px 13px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background .15s, border-color .15s, transform .1s, box-shadow .15s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+  .btn svg { width: 15px; height: 15px; flex-shrink: 0; }
+  .btn:hover:not(:disabled) {
+    background: var(--surface-3);
+    border-color: rgba(255, 255, 255, 0.24);
+  }
+  [data-theme="light"] .btn:hover:not(:disabled) { border-color: rgba(15, 23, 42, 0.26); }
+  .btn:active:not(:disabled) { transform: translateY(1px); }
+  .btn.primary {
+    background: var(--accent-grad);
+    border-color: transparent;
+    color: #ffffff;
+    box-shadow: 0 4px 14px rgba(91, 124, 250, 0.30);
+  }
+  .btn.primary:hover:not(:disabled) {
+    filter: brightness(1.08);
+    box-shadow: 0 6px 18px rgba(91, 124, 250, 0.42);
+  }
+  .btn.danger {
+    background: var(--err-soft);
+    border-color: rgba(255, 99, 116, 0.35);
+    color: var(--err);
+  }
+  .btn.danger:hover:not(:disabled) {
+    background: var(--err);
+    border-color: var(--err);
+    color: #ffffff;
+  }
+  .btn.ghost {
+    background: transparent;
+    border-color: var(--border);
+    color: var(--text-2);
+  }
+  .btn.ghost:hover:not(:disabled) { background: var(--surface-2); color: var(--text); }
+  .btn.sm { padding: 4px 9px; font-size: 11.5px; border-radius: 6px; }
+  .btn.lg { padding: 11px 22px; font-size: 14px; border-radius: 10px; }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; box-shadow: none; }
+
+  /* Preset pills */
+  .preset-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 14px;
+    background: var(--input-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 5px;
+  }
+  .preset-bar button {
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--text-2);
+    padding: 5px 10px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: .14s;
+  }
+  .preset-bar button:hover { background: var(--surface-2); color: var(--text); }
+  .preset-bar button.active {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: rgba(99, 130, 255, 0.25);
+  }
+
+  /* Queue List */
+  .queue-list {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--input-bg);
+    max-height: 290px;
+    overflow-y: auto;
+  }
+  .queue-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--border);
+    gap: 10px;
+    transition: background .12s;
+  }
+  .queue-item:last-child { border-bottom: none; }
+  .queue-item:hover { background: rgba(255, 255, 255, 0.025); }
+  [data-theme="light"] .queue-item:hover { background: rgba(15, 23, 42, 0.025); }
+  .ext-badge {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 5px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+  .queue-item .name {
+    flex: 1;
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 13px;
+  }
+  .queue-item .meta { font-size: 11.5px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .status-pill {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 99px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+  }
+  .st-pending { background: rgba(119, 130, 155, 0.16); color: var(--muted); }
+  .st-running { background: var(--accent-soft); color: var(--accent); }
+  .st-done { background: var(--ok-soft); color: var(--ok); }
+  .st-skipped { background: var(--warn-soft); color: var(--warn); }
+  .st-error, .st-cancelled { background: var(--err-soft); color: var(--err); }
+
+  .empty {
+    color: var(--muted);
+    text-align: center;
+    padding: 34px 16px;
+    font-size: 13px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  .empty svg { width: 28px; height: 28px; opacity: 0.45; }
+
+  /* 5-Step Pipeline Stepper */
+  .stepper {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  .step {
+    background: var(--input-bg);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 7px 6px;
+    text-align: center;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--muted);
+    transition: .2s;
+  }
+  .step.done {
+    background: var(--ok-soft);
+    border-color: rgba(45, 212, 160, 0.30);
+    color: var(--ok);
+  }
+  .step.active {
+    background: var(--accent-soft);
+    border-color: rgba(99, 130, 255, 0.45);
+    color: var(--accent);
+    box-shadow: 0 0 12px rgba(99, 130, 255, 0.18);
+  }
+
+  /* KPI Stats */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .stat {
+    background: var(--input-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 11px 12px;
+  }
+  .stat .k { font-size: 11px; color: var(--muted); margin-bottom: 3px; }
+  .stat .v { font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.2; }
+
+  .progress-wrap {
+    background: var(--input-bg);
+    border-radius: 99px;
+    height: 10px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    margin: 9px 0 14px;
+  }
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #5b7cfa, #865dff, #2dd4a0);
+    background-size: 200% 100%;
+    width: 0%;
+    transition: width .3s ease;
+    border-radius: 99px;
+  }
+
+  /* Terminal Log */
+  .term-card { padding: 0; overflow: hidden; }
+  .term-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--border);
+  }
+  .term-dots { display: flex; align-items: center; gap: 6px; }
+  .term-dots span { width: 9px; height: 9px; border-radius: 50%; background: var(--surface-3); }
+  .term-dots span:nth-child(1) { background: #ff5f57; opacity: .75; }
+  .term-dots span:nth-child(2) { background: #febc2e; opacity: .75; }
+  .term-dots span:nth-child(3) { background: #28c840; opacity: .75; }
+  .log-box {
+    background: var(--term-bg);
+    color: #c8d2e6;
+    padding: 14px;
+    height: 290px;
+    overflow-y: auto;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+  }
+  .log-line { margin-bottom: 2px; }
+  .log-ts { color: #56627d; margin-right: 7px; }
+  .log-warn { color: #f5b942; }
+  .log-error { color: #ff6374; }
+
+  /* Sticky Save Bar */
+  .sticky-save {
+    position: sticky;
+    bottom: 14px;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 14px;
+    padding: 12px 18px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+    backdrop-filter: blur(12px);
+    margin-top: 6px;
+  }
+  [data-theme="light"] .sticky-save { box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12); }
+
+  /* Glossary Table */
+  .table-wrap {
+    max-height: 440px;
+    overflow-y: auto;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--input-bg);
+  }
+  table.gl-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  table.gl-table th, table.gl-table td {
+    border-bottom: 1px solid var(--border);
+    padding: 8px 12px;
+    text-align: left;
+  }
+  table.gl-table th {
+    position: sticky;
+    top: 0;
+    background: var(--surface-2);
+    color: var(--text-2);
+    font-weight: 700;
+    font-size: 12px;
+    z-index: 1;
+  }
+  table.gl-table tr:hover td { background: rgba(99, 130, 255, 0.04); }
+  .cat-pill {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 99px;
+    background: var(--surface-3);
+    color: var(--text-2);
+    white-space: nowrap;
+  }
+
+  /* Preview Modes */
+  .seg-switch {
+    display: inline-flex;
+    background: var(--input-bg);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 3px;
+    gap: 2px;
+  }
+  .seg-switch button {
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    font-family: inherit;
+    padding: 5px 11px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: .14s;
+  }
+  .seg-switch button.active {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .preview-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .preview-pane {
+    background: var(--term-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px;
+    text-align: center;
+  }
+  .preview-pane h3 {
+    margin: 0 0 10px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #9aa6bf;
+    letter-spacing: 0.3px;
+  }
+  .preview-pane img {
+    max-width: 100%;
+    max-height: 76vh;
+    border-radius: 8px;
+    display: inline-block;
+  }
+
+  /* Interactive Split Slider Preview */
+  .preview-split-wrap {
+    display: none;
+    background: var(--term-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    text-align: center;
+  }
+  .split-stage {
+    position: relative;
+    display: inline-block;
+    max-width: 100%;
+    overflow: hidden;
+    border-radius: 8px;
+    user-select: none;
+    cursor: ew-resize;
+  }
+  .split-stage img {
+    display: block;
+    max-width: 100%;
+    max-height: 76vh;
+    pointer-events: none;
+  }
+  .split-overlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    clip-path: inset(0 0 0 50%);
+    pointer-events: none;
+  }
+  .split-overlay img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .split-handle {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 2px;
+    background: #ffffff;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.7);
+    pointer-events: none;
+  }
+  .split-handle::after {
+    content: "⇆";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-size: 14px;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  }
+  .split-label {
+    position: absolute;
+    top: 10px;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 99px;
+    background: rgba(0, 0, 0, 0.65);
+    color: #fff;
+    pointer-events: none;
+  }
+  .split-label.left { left: 10px; }
+  .split-label.right { right: 10px; }
+
+  .hint { font-size: 12px; color: var(--muted); }
+  code {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    background: var(--surface-3);
+    padding: 1px 5px;
+    border-radius: 5px;
+    color: var(--accent);
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--surface-2);
+    border: 1px solid var(--accent);
+    color: var(--text);
+    padding: 11px 16px;
+    border-radius: 12px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    display: none;
+    z-index: 99;
+    font-size: 13px;
+    font-weight: 600;
+    animation: fadeIn .18s ease;
+  }
+
+  @media (max-width: 1100px) {
+    .grid-run, .grid-cfg, .grid-gl { grid-template-columns: 1fr; }
+    .hw-chips { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 820px) {
+    .app-shell { flex-direction: column; }
+    aside.sidebar {
+      width: 100%;
+      height: auto;
+      position: static;
+      border-right: none;
+      border-bottom: 1px solid var(--border);
+    }
+    nav.tabs { flex-direction: row; overflow-x: auto; }
+    nav.tabs button { width: auto; white-space: nowrap; }
+    .workspace { padding: 18px 16px 48px; }
+    .preview-grid { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .option-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app-shell">
+  <!-- Left Sidebar -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+          <path d="M8.5 11.5h7M12 8v7" stroke-width="2"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <h1>漫译工坊</h1>
+        <span>Comic Translator v2.0</span>
+      </div>
+    </div>
+
+    <nav class="tabs">
+      <button class="active" data-tab="run">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+        工作台
+      </button>
+      <button data-tab="cfg">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        参数配置
+      </button>
+      <button data-tab="glossary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        术语库管理
+      </button>
+      <button data-tab="preview">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="12" y1="3" x2="12" y2="21"/></svg>
+        效果对比
+      </button>
+    </nav>
+
+    <div class="sys-panel">
+      <div class="sys-panel-title">
+        <span>系统就绪状态</span>
+      </div>
+      <div class="sys-row sys-row-gpu">
+        <span class="dot" id="dGpu"></span>
+        <span class="sys-val" id="tGpu">检测硬件中...</span>
+      </div>
+      <div class="sys-grid">
+        <div class="sys-row"><span class="dot" id="dCtd"></span>CTD 检测</div>
+        <div class="sys-row"><span class="dot" id="dLama"></span>LaMa 补图</div>
+        <div class="sys-row"><span class="dot" id="dQwen"></span>Qwen3-VL</div>
+        <div class="sys-row"><span class="dot" id="d7z"></span>7z 解压</div>
+      </div>
+    </div>
+
+    <button class="theme-btn" id="themeBtn" onclick="toggleTheme()">
+      <svg id="themeIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      <span id="themeLabel">浅色模式</span>
+    </button>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="workspace">
+
+    <!-- Tab 1: Run -->
+    <section id="tab-run" class="tab-panel active">
+      <div class="page-head">
+        <div>
+          <h2>工作台</h2>
+          <p>添加漫画压缩包或文件夹，一键启动检测、OCR、精翻、补图与排版打包。</p>
+        </div>
+      </div>
+
+      <div class="grid-run">
+        <!-- Left: Queue & Controls -->
+        <div class="card">
+          <div class="card-head">
+            <h3 class="card-title">
+              <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></span>
+              待处理队列
+            </h3>
+            <span class="card-sub">.cbz / .cbr / .zip / .rar / .7z / 目录</span>
+          </div>
+
+          <div class="row">
+            <button class="btn primary" onclick="pickFiles()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              选择漫画文件
+            </button>
+            <button class="btn" onclick="pickInputFolder()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+              添加整个文件夹
+            </button>
+            <button class="btn ghost" onclick="clearInputQueue()">清空列表</button>
+          </div>
+
+          <div class="field">
+            <label>输出根目录（留空则输出到原漫画所在目录）</label>
+            <div class="row" style="margin:0;flex-wrap:nowrap;">
+              <input type="text" id="outputRoot" placeholder="例如：D:\Comics_CN" />
+              <button class="btn" onclick="pickOutputRoot()">浏览</button>
+              <button class="btn ghost" onclick="openOutputRoot()">打开</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>任务模式</label>
+            <select id="taskMode">
+              <option value="translate">完整汉化（检测 → OCR → AI 翻译 → 补图排版导出）</option>
+              <option value="render">仅重渲打包（复用已有 03_translate.json）</option>
+            </select>
+          </div>
+
+          <div class="option-grid">
+            <label class="toggle-row"><input type="checkbox" id="optResume" checked />断点续跑（跳过已完成）</label>
+            <label class="toggle-row"><input type="checkbox" id="optSortSize" checked />从小体积先跑</label>
+            <label class="toggle-row"><input type="checkbox" id="optForce" />强制覆盖重跑</label>
+          </div>
+
+          <div class="queue-list" id="inputList">
+            <div class="empty">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+              暂未添加漫画，请点击上方按钮选择文件或文件夹
+            </div>
+          </div>
+
+          <div class="row" style="margin-top:16px;">
+            <button class="btn primary lg" id="btnStart" onclick="startTask()">
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              开始任务
+            </button>
+            <button class="btn danger lg" id="btnStop" onclick="stopTask()" disabled>
+              <svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+              安全停止
+            </button>
+          </div>
+          <div class="hint" id="runHint" style="margin-top:10px;">提示：首次使用请先在「参数配置」填写 API Key，或切换为纯本地 Qwen 模式。</div>
+        </div>
+
+        <!-- Right: Progress & Terminal -->
+        <div>
+          <div class="card">
+            <div class="card-head">
+              <h3 class="card-title">
+                <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>
+                实时进度
+              </h3>
+              <span class="card-sub" id="stCurrent">当前书目：—</span>
+            </div>
+
+            <div class="stepper" id="pipelineStepper">
+              <div class="step" data-step="0">1. 解压</div>
+              <div class="step" data-step="1">2. 检测</div>
+              <div class="step" data-step="2">3. OCR</div>
+              <div class="step" data-step="3">4. 翻译</div>
+              <div class="step" data-step="4">5. 排版打包</div>
+            </div>
+
+            <div class="stats">
+              <div class="stat"><div class="k">已完成书目</div><div class="v" id="stDone">0 / 0</div></div>
+              <div class="stat"><div class="k">当前阶段</div><div class="v" id="stStage">待机</div></div>
+              <div class="stat"><div class="k">阶段进度</div><div class="v" id="stPct">0%</div></div>
+              <div class="stat"><div class="k">已耗时</div><div class="v" id="stTime">0s</div></div>
+            </div>
+
+            <div class="progress-wrap"><div class="progress-bar" id="progBar"></div></div>
+            <div class="queue-list" id="runtimeQueue" style="max-height:142px;">
+              <div class="empty" style="padding:20px 10px;">任务启动后在此显示各书目实时状态</div>
+            </div>
+          </div>
+
+          <div class="card term-card">
+            <div class="term-head">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <div class="term-dots"><span></span><span></span><span></span></div>
+                <span style="font-size:12px;font-weight:600;color:var(--text-2);">运行日志</span>
+              </div>
+              <button class="btn ghost sm" onclick="clearLogs()">清屏</button>
+            </div>
+            <div class="log-box" id="logBox"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 2: Config -->
+    <section id="tab-cfg" class="tab-panel">
+      <div class="page-head">
+        <div>
+          <h2>参数配置</h2>
+          <p>默认已按本机硬件自动匹配最优档位，所有改动保存后写入 <code>config.yaml</code>。</p>
+        </div>
+      </div>
+
+      <!-- Hardware Adaptive Banner -->
+      <div class="hw-banner">
+        <div class="hw-top">
+          <div class="hw-title-row">
+            <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+            <h3>硬件自适应推荐</h3>
+            <span class="tier-pill" id="hwTierTag">检测中...</span>
+          </div>
+          <button class="btn primary" onclick="applyHardwareProfile()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            按本机硬件一键推荐并应用
+          </button>
+        </div>
+        <div class="hw-chips">
+          <div class="hw-chip"><div class="k">显卡与显存</div><div class="v" id="chipGpu">—</div></div>
+          <div class="hw-chip"><div class="k">CPU 核心</div><div class="v" id="chipCpu">—</div></div>
+          <div class="hw-chip"><div class="k">系统内存</div><div class="v" id="chipRam">—</div></div>
+          <div class="hw-chip"><div class="k">推荐 OCR</div><div class="v" id="chipOcr">—</div></div>
+        </div>
+        <div id="hwSummary" class="hw-summary-text">正在检测本机显卡、显存、CPU 与内存...</div>
+        <div class="hw-foot">
+          <span id="hwReason" class="hint"></span>
+          <label class="toggle-row"><input type="checkbox" id="cfg_auto_hw" />在新电脑或更换显卡首次启动时自动匹配</label>
+        </div>
+      </div>
+
+      <div class="grid-cfg">
+        <!-- Card 1: Translator -->
+        <div class="card">
+          <div class="card-head">
+            <h3 class="card-title">
+              <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8l6 6"/><path d="M4 14l6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="M22 22l-5-10-5 10"/><path d="M14 18h6"/></svg></span>
+              翻译引擎
+            </h3>
+            <span class="card-sub">快捷预设</span>
+          </div>
+          <div class="preset-bar">
+            <button data-preset="opencode" onclick="applyPreset('opencode', this)">OpenCode Go</button>
+            <button data-preset="deepseek" onclick="applyPreset('deepseek', this)">DeepSeek</button>
+            <button data-preset="gemini" onclick="applyPreset('gemini', this)">Gemini</button>
+            <button data-preset="openai" onclick="applyPreset('openai', this)">OpenAI</button>
+            <button data-preset="ollama" onclick="applyPreset('ollama', this)">Ollama</button>
+            <button data-preset="local" onclick="applyPreset('local', this)">本地 Qwen</button>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label>翻译模式</label>
+              <select id="cfg_provider" onchange="toggleProviderFields()">
+                <option value="openai_compatible">云端 OpenAI 兼容 API（推荐）</option>
+                <option value="ollama">本地 Ollama 服务</option>
+                <option value="local_hf">纯本地 Qwen3-VL（0 费用）</option>
+              </select>
+            </div>
+            <div class="field" style="max-width:118px;">
+              <label>每批台词数</label>
+              <input type="number" id="cfg_chunk_size" min="10" max="120" />
+            </div>
+            <div class="field" style="max-width:128px;">
+              <label>上文参考 (0–10)</label>
+              <input type="number" id="cfg_context_window" min="0" max="10" />
+            </div>
+          </div>
+          <div id="apiFields">
+            <div class="field"><label>API Base URL</label><input type="text" id="cfg_base_url" /></div>
+            <div class="row">
+              <div class="field"><label>模型名称</label><input type="text" id="cfg_model" /></div>
+              <div class="field" style="max-width:120px;"><label>并发线程数</label><input type="number" id="cfg_concurrency" min="1" max="16" /></div>
+            </div>
+            <div class="row">
+              <div class="field">
+                <label>API Key（仅保存在本机 config.yaml）</label>
+                <div class="pw-wrap">
+                  <input type="password" id="cfg_api_key" placeholder="留空则读取环境变量 COMIC_TL_API_KEY" />
+                  <button type="button" class="pw-eye" onclick="toggleApiKeyVis()" title="显示/隐藏 Key">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                  </button>
+                </div>
+              </div>
+              <div class="field" style="max-width:130px;"><label>Reasoning</label><input type="text" id="cfg_reasoning" placeholder="留空或 none" /></div>
+            </div>
+          </div>
+          <div id="ollamaFields" style="display:none;">
+            <div class="field"><label>Ollama 地址</label><input type="text" id="cfg_ollama_url" /></div>
+            <div class="field"><label>Ollama 模型</label><input type="text" id="cfg_ollama_model" /></div>
+          </div>
+          <div class="row" style="margin-top:6px;">
+            <button class="btn" onclick="testApi()">测试连通性</button>
+            <button class="btn danger" onclick="clearApiKey()">清除 Key</button>
+            <span class="hint" id="apiTestMsg"></span>
+          </div>
+        </div>
+
+        <!-- Card 2: OCR & Detector -->
+        <div class="card">
+          <div class="card-head">
+            <h3 class="card-title">
+              <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></span>
+              OCR 与文本检测
+            </h3>
+            <span class="card-sub">检测 / OCR</span>
+          </div>
+          <div class="field">
+            <label>OCR 识别模式</label>
+            <select id="cfg_ocr_engine">
+              <option value="qwen_vl">Qwen3-VL（推荐：高精度且实测最快 103ms/块）</option>
+              <option value="hybrid">Hybrid 混合（整页 RapidOCR + Qwen 兜底）</option>
+              <option value="rapidocr">纯 RapidOCR（低显存 / 纯 CPU 电脑专用）</option>
+            </select>
+          </div>
+          <div class="row">
+            <div class="field"><label>Qwen Batch Size</label><input type="number" id="cfg_ocr_batch" min="1" max="32" /></div>
+            <div class="field"><label>Hybrid 置信度阈值</label><input type="number" id="cfg_hybrid_thr" step="0.01" min="0.5" max="0.99" /></div>
+          </div>
+          <div class="row">
+            <div class="field"><label>检测框置信度阈值</label><input type="number" id="cfg_det_score" step="0.05" min="0.1" max="0.9" /></div>
+            <div class="field"><label>重叠去重 IoU 阈值</label><input type="number" id="cfg_det_iou" step="0.05" min="0.15" max="0.7" /></div>
+          </div>
+          <div class="group-sep">检测增强</div>
+          <label class="toggle-row toggle-block"><input type="checkbox" id="cfg_supp_titles" />启用 RapidOCR 标题补检（抓出漏检地点框）</label>
+          <label class="toggle-row toggle-block"><input type="checkbox" id="cfg_skip_cover" />跳过第 1 页封面文字检测</label>
+        </div>
+
+        <!-- Card 3: Typesetter & Inpainter -->
+        <div class="card">
+          <div class="card-head">
+            <h3 class="card-title">
+              <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg></span>
+              排版、字号与补图修复
+            </h3>
+            <span class="card-sub">渲染排版</span>
+          </div>
+          <div class="field"><label>中文字体</label><select id="cfg_font"></select></div>
+          <div class="row">
+            <div class="field">
+              <label>气泡安全边距预设</label>
+              <select id="cfg_margin_preset">
+                <option value="tight">紧凑大字（字号最大，贴近边框）</option>
+                <option value="standard">标准推荐（字号大且留白干净）</option>
+                <option value="wide">宽松留白（保守防压边）</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>字号上限比例 <span class="val-pill" id="lblFontHi">0.0132</span></label>
+              <input type="range" id="cfg_font_hi" min="0.0100" max="0.0180" step="0.0002" oninput="lblFontHi.textContent=this.value" />
+            </div>
+          </div>
+          <div class="row">
+            <div class="field"><label>最小字号 (px)</label><input type="number" id="cfg_font_lo" min="10" max="24" /></div>
+            <div class="field"><label>行高倍数</label><input type="number" id="cfg_lh" step="0.02" min="1.05" max="1.45" /></div>
+            <div class="field"><label>描边宽度</label><input type="number" id="cfg_stroke" min="0" max="6" /></div>
+          </div>
+          <div class="group-sep">背景擦除与质检</div>
+          <label class="toggle-row toggle-block"><input type="checkbox" id="cfg_lama" />复杂背景启用 LaMa AI 补图</label>
+          <label class="toggle-row toggle-block"><input type="checkbox" id="cfg_verify" />擦除后残留二次检测与自动修复</label>
+          <label class="toggle-row toggle-block"><input type="checkbox" id="cfg_plate_fallback" />极难擦除区域启用深色圆角底板兜底</label>
+        </div>
+
+        <!-- Card 4: Output & Glossary -->
+        <div class="card">
+          <div class="card-head">
+            <h3 class="card-title">
+              <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></span>
+              输出打包与术语库
+            </h3>
+            <span class="card-sub">打包与术语库</span>
+          </div>
+          <div class="row" style="gap:18px;margin-bottom:10px;">
+            <label class="toggle-row"><input type="checkbox" id="cfg_cbz" />导出 CBZ（高速 ZIP_STORED）</label>
+            <label class="toggle-row"><input type="checkbox" id="cfg_pdf" />导出 PDF</label>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label>JPEG 画质 <span class="val-pill" id="lblJpeg">94</span></label>
+              <input type="range" id="cfg_jpeg_q" min="75" max="98" step="1" oninput="lblJpeg.textContent=this.value" />
+            </div>
+            <div class="field" style="max-width:165px;">
+              <label>渲染并行进程 (1–8)</label>
+              <input type="number" id="cfg_render_workers" min="1" max="8" />
+            </div>
+          </div>
+          <label class="toggle-row toggle-block"><input type="checkbox" id="cfg_pipeline_overlap" />启用跨书流水线重叠（批量云端翻译并行 GPU）</label>
+          <label class="toggle-row toggle-block"><input type="checkbox" id="cfg_cover_credit" />在封面角落添加汉化署名角标</label>
+          <div class="row">
+            <div class="field"><label>角标文案</label><input type="text" id="cfg_credit_text" /></div>
+            <div class="field" style="max-width:140px;">
+              <label>角标位置</label>
+              <select id="cfg_credit_corner">
+                <option value="bottom_right">右下角</option>
+                <option value="bottom_left">左下角</option>
+                <option value="top_right">右上角</option>
+                <option value="top_left">左上角</option>
+              </select>
+            </div>
+          </div>
+          <div class="group-sep">漫威术语总库</div>
+          <label class="toggle-row toggle-block"><input type="checkbox" id="cfg_marvel_gl" />启用内置漫威术语库（marvel_glossary.json）</label>
+          <div class="row">
+            <div class="field"><label>优先级上限 (1核心/2常用/3扩展)</label><input type="number" id="cfg_gl_prio" min="1" max="3" /></div>
+            <div class="field"><label>每批最多注入术语数</label><input type="number" id="cfg_gl_max" min="10" max="200" /></div>
+          </div>
+          <label class="toggle-row toggle-block"><input type="checkbox" id="cfg_gl_amb" />允许自动匹配易歧义代号（如 Death / Vision）</label>
+        </div>
+      </div>
+
+      <div class="sticky-save">
+        <span class="hint" id="saveStatus">参数改动后自动保存至 <code>config.yaml</code>，目录与选项自动记忆，下次打开自动恢复。</span>
+        <button class="btn primary lg" onclick="saveConfig()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+          保存全部配置
+        </button>
+      </div>
+    </section>
+
+    <!-- Tab 3: Glossary -->
+    <section id="tab-glossary" class="tab-panel">
+      <div class="page-head">
+        <div>
+          <h2>术语库管理</h2>
+          <p>左侧自定义词条优先级高于漫威总库，冲突时自动以你的译名为准。</p>
+        </div>
+      </div>
+      <div class="grid-gl">
+        <div class="card">
+          <div class="card-head">
+            <h3 class="card-title">
+              <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>
+              本地自定义覆盖词表
+            </h3>
+            <span class="card-sub" id="localGlCount">0 条</span>
+          </div>
+          <div class="field">
+            <label>格式：每行一条 <code>英文 = 中文</code>（例如：<code>Spider-Man = 蜘蛛侠</code>）</label>
+            <textarea id="localGlossaryText" rows="17" style="font-family:var(--font-mono);line-height:1.65;" oninput="updateLocalGlCount()"></textarea>
+          </div>
+          <button class="btn primary" onclick="saveGlossary()">保存自定义术语表</button>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3 class="card-title">
+              <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+              内置漫威术语总库
+            </h3>
+            <span class="card-sub" id="marvelGlCount">加载中...</span>
+          </div>
+          <div class="field" style="margin-bottom:10px;">
+            <input type="text" id="glSearch" placeholder="按英文、译名或分类快速筛选预览词条..." oninput="filterMarvelGlossary()" />
+          </div>
+          <div class="table-wrap">
+            <table class="gl-table">
+              <thead><tr><th>英文</th><th>标准译名</th><th>分类</th></tr></thead>
+              <tbody id="marvelGlBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 4: Preview -->
+    <section id="tab-preview" class="tab-panel">
+      <div class="page-head">
+        <div>
+          <h2>效果对比</h2>
+          <p>支持并排对比与交互式卷帘拖动对比；浏览时可用键盘 <code>←</code> / <code>→</code> 快速翻页。</p>
+        </div>
+        <div class="seg-switch" id="previewModeSwitch">
+          <button class="active" onclick="setPreviewMode('side', this)">并排对比</button>
+          <button onclick="setPreviewMode('split', this)">卷帘拖动</button>
+        </div>
+      </div>
+
+      <div class="card" style="padding:14px 18px;">
+        <div class="row" style="margin:0;">
+          <input type="text" id="previewDir" placeholder="选择已汉化书目的工作目录（包含 pages/ 与 src/）" style="flex:1;min-width:220px;" />
+          <button class="btn" onclick="pickPreviewDir()">选择目录</button>
+          <button class="btn primary" onclick="loadPreviewList()">读取页面</button>
+          <button class="btn ghost" onclick="stepPreview(-1)">← 上一页</button>
+          <select id="previewPage" onchange="renderPreviewImages()" style="max-width:155px;"></select>
+          <button class="btn ghost" onclick="stepPreview(1)">下一页 →</button>
+          <span class="hint" id="previewMeta"></span>
+        </div>
+      </div>
+
+      <div class="preview-grid" id="previewSideWrap">
+        <div class="preview-pane"><h3>原图（src）</h3><img id="imgOrig" alt="原图" /></div>
+        <div class="preview-pane"><h3>汉化成品（pages）</h3><img id="imgTrans" alt="汉化成品" /></div>
+      </div>
+
+      <div class="preview-split-wrap" id="previewSplitWrap">
+        <div class="split-stage" id="splitStage">
+          <img id="imgOrigSplit" alt="原图" />
+          <div class="split-overlay" id="splitOverlay">
+            <img id="imgTransSplit" alt="汉化成品" />
+          </div>
+          <div class="split-handle" id="splitHandle"></div>
+          <span class="split-label left">原图</span>
+          <span class="split-label right">汉化成品</span>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+let inputQueue = [];
+let rawConfig = null;
+let lastLogSeq = 0;
+let pollTimer = null;
+let marvelSampleCache = [];
+let previewMode = 'side';
+
+function escHtml(s) {
+  return String(s ?? '').replace(/[&<>"']/g, ch => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[ch]));
+}
+
+function toast(msg, isErr = false) {
+  const el = $('toast');
+  el.textContent = msg;
+  el.style.borderColor = isErr ? 'var(--err)' : 'var(--accent)';
+  el.style.display = 'block';
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => el.style.display = 'none', 2800);
+}
+
+// Theme
+function applyTheme(t) {
+  if (t === 'light') {
+    document.documentElement.setAttribute('data-theme', 'light');
+    $('themeLabel').textContent = '深色模式';
+  } else {
+    document.documentElement.removeAttribute('data-theme');
+    $('themeLabel').textContent = '浅色模式';
+  }
+}
+function toggleTheme() {
+  const cur = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+  const next = cur === 'light' ? 'dark' : 'light';
+  localStorage.setItem('comic_tl_theme', next);
+  applyTheme(next);
+}
+applyTheme(localStorage.getItem('comic_tl_theme') || 'dark');
+
+// Tabs
+document.querySelectorAll('nav.tabs button').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('nav.tabs button').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    $('tab-' + btn.dataset.tab).classList.add('active');
+    if (btn.dataset.tab === 'glossary') loadGlossary();
+    scheduleSaveUiState();
+  };
+});
+
+async function api(url, opts = {}) {
+  const res = await fetch(url, {
+    headers: { 'Content-Type': 'application/json' },
+    ...opts,
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.detail || res.statusText);
+  return data;
+}
+
+async function loadSystemInfo() {
+  const info = await api('/api/system_info');
+  $('dGpu').className = 'dot ' + (info.cuda_ok ? 'ok' : 'err');
+  const cpuRam = info.cpu_cores ? ` · ${info.cpu_cores}核${info.ram_gb ? '/' + info.ram_gb + 'GB' : ''}` : '';
+  $('tGpu').textContent = (info.cuda_ok ? `${info.gpu_name} (${info.vram_gb}GB)` : 'CPU 模式') + cpuRam;
+  $('dCtd').className = 'dot ' + (info.models.ctd.ok ? 'ok' : 'err');
+  $('dLama').className = 'dot ' + (info.models.lama.ok ? 'ok' : 'err');
+  $('dQwen').className = 'dot ' + (info.models.qwen_vl.ok ? 'ok' : 'err');
+  $('d7z').className = 'dot ' + (info.sevenzip_ok ? 'ok' : 'err');
+
+  if (info.hardware_profile) {
+    const p = info.hardware_profile;
+    const r = p.recommended || {};
+    $('hwTierTag').textContent = `${p.label}`;
+    $('chipGpu').textContent = info.cuda_ok ? `${info.gpu_name.replace(/^NVIDIA GeForce\s*/i, '')} (${info.vram_gb} GB)` : 'CPU 模式';
+    $('chipCpu').textContent = `${info.cpu_cores || '?'} 核`;
+    $('chipRam').textContent = `${info.ram_gb || '?'} GB`;
+    $('chipOcr').textContent = `${(r.ocr || {}).engine || '?'} (bs=${(r.ocr || {}).batch_size || '?'})`;
+    $('hwSummary').textContent = `推荐配置：OCR=${(r.ocr||{}).engine || '?'} (bs=${(r.ocr||{}).batch_size || '?'}) · LaMa 补图=${(r.inpainter||{}).use_lama_for_complex ? '开启' : '关闭'} · 并行渲染=${(r.output||{}).render_workers || 1} 进程 · 跨书重叠=${r.pipeline_overlap ? '开启' : '关闭'}`;
+    $('hwReason').textContent = p.reason || '';
+    if (info.auto_applied) {
+      await loadConfig();
+      toast(`已自动匹配「${p.label}」硬件配置`);
+    }
+  }
+
+  const fontSel = $('cfg_font');
+  fontSel.innerHTML = '';
+  (info.fonts || []).forEach(f => {
+    const o = document.createElement('option');
+    o.value = f.path;
+    o.textContent = f.label;
+    fontSel.appendChild(o);
+  });
+  if (rawConfig && rawConfig.paths && rawConfig.paths.font_bold) {
+    fontSel.value = rawConfig.paths.font_bold;
+  }
+}
+
+async function loadConfig() {
+  rawConfig = await api('/api/config');
+  const c = rawConfig;
+  $('cfg_provider').value = c.translator.provider;
+  $('cfg_chunk_size').value = c.translator.chunk_size;
+  $('cfg_context_window').value = (c.translator.context_window ?? 4);
+  $('cfg_base_url').value = c.translator.openai_base_url;
+  $('cfg_model').value = c.translator.openai_model;
+  $('cfg_concurrency').value = c.translator.concurrency;
+  $('cfg_api_key').value = c.translator.openai_api_key || '';
+  $('cfg_reasoning').value = c.translator.openai_reasoning_effort || '';
+  $('cfg_ollama_url').value = c.translator.ollama_base_url;
+  $('cfg_ollama_model').value = c.translator.ollama_model;
+
+  $('cfg_ocr_engine').value = c.ocr.engine;
+  $('cfg_ocr_batch').value = c.ocr.batch_size;
+  $('cfg_hybrid_thr').value = c.ocr.hybrid_conf_threshold;
+  $('cfg_supp_titles').checked = !!c.detector.supplement_titles;
+  $('cfg_skip_cover').checked = !!c.archive.skip_cover;
+  $('cfg_det_score').value = c.detector.score_threshold;
+  $('cfg_det_iou').value = c.detector.iou_threshold;
+
+  $('cfg_font').value = c.paths.font_bold;
+  $('cfg_margin_preset').value = c.typesetter.margin_preset || 'standard';
+  $('cfg_font_hi').value = c.typesetter.font_size_hi_ratio;
+  $('lblFontHi').textContent = c.typesetter.font_size_hi_ratio;
+  $('cfg_font_lo').value = c.typesetter.font_size_lo;
+  $('cfg_lh').value = c.typesetter.line_height_ratio;
+  $('cfg_stroke').value = c.typesetter.text_free_stroke_width;
+  $('cfg_lama').checked = !!c.inpainter.use_lama_for_complex;
+  $('cfg_verify').checked = !!c.inpainter.verify_residual;
+  $('cfg_plate_fallback').checked = !!c.inpainter.plate_fallback;
+
+  $('cfg_cbz').checked = !!c.output.export_cbz;
+  $('cfg_pdf').checked = !!c.output.export_pdf;
+  $('cfg_jpeg_q').value = c.output.jpeg_quality;
+  $('lblJpeg').textContent = c.output.jpeg_quality;
+  $('cfg_render_workers').value = c.output.render_workers || 4;
+  $('cfg_pipeline_overlap').checked = c.pipeline_overlap !== false;
+  $('cfg_auto_hw').checked = c.auto_hardware_profile !== false;
+  $('cfg_cover_credit').checked = !!c.output.cover_credit_enabled;
+  $('cfg_credit_text').value = c.output.cover_credit_text;
+  $('cfg_credit_corner').value = c.output.cover_credit_corner;
+
+  $('cfg_marvel_gl').checked = c.paths.marvel_glossary_enabled !== false;
+  $('cfg_gl_prio').value = c.translator.glossary_min_priority;
+  $('cfg_gl_max').value = c.translator.glossary_max_terms;
+  $('cfg_gl_amb').checked = !!c.translator.glossary_include_ambiguous;
+
+  toggleProviderFields();
+}
+
+function toggleProviderFields() {
+  const p = $('cfg_provider').value;
+  $('apiFields').style.display = p === 'openai_compatible' ? 'block' : 'none';
+  $('ollamaFields').style.display = p === 'ollama' ? 'block' : 'none';
+}
+
+function toggleApiKeyVis() {
+  const el = $('cfg_api_key');
+  el.type = el.type === 'password' ? 'text' : 'password';
+}
+
+function applyPreset(name, btnEl) {
+  document.querySelectorAll('.preset-bar button').forEach(b => b.classList.remove('active'));
+  if (btnEl) btnEl.classList.add('active');
+  if (name === 'opencode') {
+    $('cfg_provider').value = 'openai_compatible';
+    $('cfg_base_url').value = 'https://opencode.ai/inference/go/openai/v1';
+    $('cfg_model').value = 'deepseek-v4.1-flash';
+    $('cfg_reasoning').value = 'none';
+    $('cfg_concurrency').value = 6;
+  } else if (name === 'deepseek') {
+    $('cfg_provider').value = 'openai_compatible';
+    $('cfg_base_url').value = 'https://api.deepseek.com/v1';
+    $('cfg_model').value = 'deepseek-chat';
+    $('cfg_reasoning').value = '';
+    $('cfg_concurrency').value = 6;
+  } else if (name === 'gemini') {
+    $('cfg_provider').value = 'openai_compatible';
+    $('cfg_base_url').value = 'https://generativelanguage.googleapis.com/v1beta/openai';
+    $('cfg_model').value = 'gemini-2.5-flash';
+    $('cfg_reasoning').value = '';
+    $('cfg_concurrency').value = 4;
+  } else if (name === 'openai') {
+    $('cfg_provider').value = 'openai_compatible';
+    $('cfg_base_url').value = 'https://api.openai.com/v1';
+    $('cfg_model').value = 'gpt-4o-mini';
+    $('cfg_reasoning').value = '';
+    $('cfg_concurrency').value = 4;
+  } else if (name === 'ollama') {
+    $('cfg_provider').value = 'ollama';
+  } else if (name === 'local') {
+    $('cfg_provider').value = 'local_hf';
+  }
+  toggleProviderFields();
+  scheduleAutoSaveConfig();
+  toast('已填充预设参数，请填写 Key 后保存配置');
+}
+
+let _cfgAutoSaveTimer = null;
+let _uiStateTimer = null;
+
+function scheduleAutoSaveConfig() {
+  clearTimeout(_cfgAutoSaveTimer);
+  _cfgAutoSaveTimer = setTimeout(() => saveConfig(true), 450);
+}
+
+function collectUiState() {
+  const activeBtn = document.querySelector('nav.tabs button.active');
+  return {
+    input_paths: inputQueue.slice(),
+    output_root: $('outputRoot').value.trim(),
+    task_mode: $('taskMode').value,
+    opt_resume: $('optResume').checked,
+    opt_sort_size: $('optSortSize').checked,
+    opt_force: $('optForce').checked,
+    preview_dir: $('previewDir').value.trim(),
+    preview_mode: previewMode,
+    active_tab: activeBtn ? activeBtn.dataset.tab : 'run',
+  };
+}
+
+function scheduleSaveUiState() {
+  clearTimeout(_uiStateTimer);
+  _uiStateTimer = setTimeout(async () => {
+    const st = collectUiState();
+    try { localStorage.setItem('comic_tl_ui_state', JSON.stringify(st)); } catch (e) {}
+    try { await api('/api/ui_state', { method: 'POST', body: JSON.stringify(st) }); } catch (e) {}
+  }, 250);
+}
+
+async function loadUiState() {
+  let st = null;
+  try { st = await api('/api/ui_state'); } catch (e) {}
+  if (!st || !Object.keys(st).length) {
+    try { st = JSON.parse(localStorage.getItem('comic_tl_ui_state') || '{}'); } catch (e) { st = {}; }
+  }
+  if (Array.isArray(st.input_paths) && st.input_paths.length) {
+    inputQueue = st.input_paths.filter(p => typeof p === 'string' && p.trim());
+    renderInputList();
+  }
+  if (typeof st.output_root === 'string') $('outputRoot').value = st.output_root;
+  if (st.task_mode === 'translate' || st.task_mode === 'render') $('taskMode').value = st.task_mode;
+  if (typeof st.opt_resume === 'boolean') $('optResume').checked = st.opt_resume;
+  if (typeof st.opt_sort_size === 'boolean') $('optSortSize').checked = st.opt_sort_size;
+  if (typeof st.opt_force === 'boolean') $('optForce').checked = st.opt_force;
+  if (typeof st.preview_dir === 'string' && st.preview_dir) $('previewDir').value = st.preview_dir;
+  if (st.preview_mode === 'side' || st.preview_mode === 'split') {
+    const mBtn = document.querySelector(`#previewModeSwitch button[onclick*="'${st.preview_mode}'"]`);
+    setPreviewMode(st.preview_mode, mBtn, true);
+  }
+  if (st.active_tab && ['run', 'cfg', 'glossary', 'preview'].includes(st.active_tab)) {
+    const tBtn = document.querySelector(`nav.tabs button[data-tab="${st.active_tab}"]`);
+    if (tBtn) {
+      document.querySelectorAll('nav.tabs button').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      tBtn.classList.add('active');
+      $('tab-' + st.active_tab).classList.add('active');
+      if (st.active_tab === 'glossary') loadGlossary();
+    }
+  }
+}
+
+function bindAutoSaveListeners() {
+  // Tab 1 & Tab 4 UI state
+  ['outputRoot', 'taskMode', 'optResume', 'optSortSize', 'optForce', 'previewDir'].forEach(id => {
+    const el = $(id);
+    if (el) el.addEventListener('change', scheduleSaveUiState);
+  });
+  // Tab 2 config auto-save on change (avoids mid-typing clobbering)
+  const cfgRoot = $('tab-cfg');
+  if (cfgRoot) {
+    cfgRoot.querySelectorAll('input, select').forEach(el => {
+      if (el.id === 'cfg_api_key') {
+        el.addEventListener('change', scheduleAutoSaveConfig);
+      } else {
+        el.addEventListener('change', scheduleAutoSaveConfig);
+      }
+    });
+  }
+}
+
+async function saveConfig(silent = false) {
+  clearTimeout(_cfgAutoSaveTimer);
+  if (!rawConfig) rawConfig = await api('/api/config');
+  const c = JSON.parse(JSON.stringify(rawConfig));
+  c.translator.provider = $('cfg_provider').value;
+  c.translator.chunk_size = parseInt($('cfg_chunk_size').value) || 50;
+  const cw = parseInt($('cfg_context_window').value, 10);
+  c.translator.context_window = Number.isNaN(cw) ? 4 : Math.max(0, Math.min(10, cw));
+  c.translator.openai_base_url = $('cfg_base_url').value.trim();
+  c.translator.openai_model = $('cfg_model').value.trim();
+  c.translator.concurrency = parseInt($('cfg_concurrency').value) || 6;
+  c.translator.openai_api_key = $('cfg_api_key').value.trim();
+  c.translator.openai_reasoning_effort = $('cfg_reasoning').value.trim();
+  c.translator.ollama_base_url = $('cfg_ollama_url').value.trim();
+  c.translator.ollama_model = $('cfg_ollama_model').value.trim();
+
+  c.ocr.engine = $('cfg_ocr_engine').value;
+  c.ocr.batch_size = parseInt($('cfg_ocr_batch').value) || 16;
+  c.ocr.hybrid_conf_threshold = parseFloat($('cfg_hybrid_thr').value) || 0.92;
+  c.detector.supplement_titles = $('cfg_supp_titles').checked;
+  c.archive.skip_cover = $('cfg_skip_cover').checked;
+  c.detector.score_threshold = parseFloat($('cfg_det_score').value) || 0.35;
+  c.detector.iou_threshold = parseFloat($('cfg_det_iou').value) || 0.30;
+
+  c.paths.font_bold = $('cfg_font').value;
+  c.typesetter.margin_preset = $('cfg_margin_preset').value;
+  c.typesetter.font_size_hi_ratio = parseFloat($('cfg_font_hi').value) || 0.0132;
+  c.typesetter.font_size_lo = parseInt($('cfg_font_lo').value) || 14;
+  c.typesetter.line_height_ratio = parseFloat($('cfg_lh').value) || 1.16;
+  c.typesetter.text_free_stroke_width = parseInt($('cfg_stroke').value) || 0;
+  c.inpainter.use_lama_for_complex = $('cfg_lama').checked;
+  c.inpainter.verify_residual = $('cfg_verify').checked;
+  c.inpainter.plate_fallback = $('cfg_plate_fallback').checked;
+
+  c.output.export_cbz = $('cfg_cbz').checked;
+  c.output.export_pdf = $('cfg_pdf').checked;
+  c.output.jpeg_quality = parseInt($('cfg_jpeg_q').value) || 94;
+  c.output.render_workers = Math.max(1, Math.min(8, parseInt($('cfg_render_workers').value) || 4));
+  c.pipeline_overlap = $('cfg_pipeline_overlap').checked;
+  c.auto_hardware_profile = $('cfg_auto_hw').checked;
+  c.output.cover_credit_enabled = $('cfg_cover_credit').checked;
+  c.output.cover_credit_text = $('cfg_credit_text').value;
+  c.output.cover_credit_corner = $('cfg_credit_corner').value;
+
+  c.paths.marvel_glossary_enabled = $('cfg_marvel_gl').checked;
+  c.translator.glossary_min_priority = parseInt($('cfg_gl_prio').value) || 3;
+  c.translator.glossary_max_terms = parseInt($('cfg_gl_max').value) || 80;
+  c.translator.glossary_include_ambiguous = $('cfg_gl_amb').checked;
+
+  try {
+    await api('/api/config', { method: 'POST', body: JSON.stringify(c) });
+    rawConfig = c;
+    const now = new Date();
+    const ts = now.toTimeString().slice(0, 8);
+    if ($('saveStatus')) {
+      $('saveStatus').innerHTML = `已自动保存至 <code>config.yaml</code>（${ts}），目录与选项同步记忆。`;
+    }
+    if (!silent) toast('配置已保存！');
+  } catch (e) {
+    if ($('saveStatus')) $('saveStatus').textContent = `自动保存失败：${e.message}`;
+    if (!silent) toast(e.message, true);
+  }
+}
+
+async function applyHardwareProfile() {
+  try {
+    const res = await api('/api/hardware/apply', { method: 'POST' });
+    rawConfig = res.config;
+    await loadConfig();
+    toast(`已应用「${res.profile.label}」推荐参数！`);
+  } catch (e) {
+    toast(e.message, true);
+  }
+}
+
+async function clearApiKey() {
+  await api('/api/config/clear_key', { method: 'POST' });
+  $('cfg_api_key').value = '';
+  if (rawConfig) rawConfig.translator.openai_api_key = '';
+  toast('已清除保存的 API Key');
+}
+
+async function testApi() {
+  $('apiTestMsg').textContent = '测试中...';
+  const res = await api('/api/test_api', {
+    method: 'POST',
+    body: JSON.stringify({
+      provider: $('cfg_provider').value,
+      openai_base_url: $('cfg_base_url').value.trim(),
+      openai_model: $('cfg_model').value.trim(),
+      openai_api_key: $('cfg_api_key').value.trim(),
+      openai_reasoning_effort: $('cfg_reasoning').value.trim(),
+      ollama_base_url: $('cfg_ollama_url').value.trim(),
+      ollama_model: $('cfg_ollama_model').value.trim(),
+    }),
+  });
+  if (res.ok) {
+    $('apiTestMsg').textContent = `连接成功 (${res.latency_ms}ms) · ${res.reply}`;
+  } else {
+    $('apiTestMsg').textContent = `连接失败: ${res.error}`;
+  }
+}
+
+// Input queue
+function fileExtBadge(name) {
+  const m = /\.([a-z0-9]{2,4})$/i.exec(name);
+  return m ? m[1].toUpperCase() : 'DIR';
+}
+
+function renderInputList() {
+  const el = $('inputList');
+  if (!inputQueue.length) {
+    el.innerHTML = `<div class="empty">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+      暂未添加漫画，请点击上方按钮选择文件或文件夹
+    </div>`;
+    return;
+  }
+  el.innerHTML = inputQueue.map((p, i) => {
+    const name = p.split(/[\\/]/).pop();
+    const badge = fileExtBadge(name);
+    return `<div class="queue-item">
+      <span class="ext-badge">${escHtml(badge)}</span>
+      <span class="name" title="${escHtml(p)}">${escHtml(name)}</span>
+      <button class="btn ghost sm" onclick="removeInput(${i})">移除</button>
+    </div>`;
+  }).join('');
+}
+function removeInput(i) { inputQueue.splice(i, 1); renderInputList(); scheduleSaveUiState(); }
+function clearInputQueue() { inputQueue = []; renderInputList(); scheduleSaveUiState(); }
+
+async function pickFiles() {
+  const res = await api('/api/pick_files', { method: 'POST' });
+  (res.paths || []).forEach(p => { if (!inputQueue.includes(p)) inputQueue.push(p); });
+  renderInputList();
+  scheduleSaveUiState();
+}
+async function pickInputFolder() {
+  const res = await api('/api/pick_folder', { method: 'POST' });
+  if (res.path && !inputQueue.includes(res.path)) inputQueue.push(res.path);
+  renderInputList();
+  scheduleSaveUiState();
+}
+async function pickOutputRoot() {
+  const res = await api('/api/pick_folder', { method: 'POST' });
+  if (res.path) { $('outputRoot').value = res.path; scheduleSaveUiState(); }
+}
+async function openOutputRoot() {
+  const p = $('outputRoot').value.trim() || (inputQueue[0] || '');
+  if (!p) return toast('请先选择输出目录', true);
+  try { await api('/api/open_folder', { method: 'POST', body: JSON.stringify({ path: p }) }); }
+  catch (e) { toast(e.message, true); }
+}
+
+async function startTask() {
+  if (!inputQueue.length) return toast('请先添加至少一个漫画文件或目录', true);
+  try {
+    lastLogSeq = 0;
+    $('logBox').innerHTML = '';
+    await api('/api/tasks/start', {
+      method: 'POST',
+      body: JSON.stringify({
+        paths: inputQueue,
+        output_root: $('outputRoot').value.trim(),
+        mode: $('taskMode').value,
+        resume: $('optResume').checked,
+        force: $('optForce').checked,
+        sort_by_size: $('optSortSize').checked,
+      }),
+    });
+    toast('任务已启动！');
+    startPolling();
+  } catch (e) {
+    toast(e.message, true);
+  }
+}
+
+async function stopTask() {
+  await api('/api/tasks/stop', { method: 'POST' });
+  toast('已发送停止信号，请稍候…');
+}
+
+function clearLogs() { $('logBox').innerHTML = ''; }
+
+function formatDur(sec) {
+  sec = Math.floor(sec || 0);
+  if (sec < 60) return `${sec}s`;
+  const m = Math.floor(sec / 60), s = sec % 60;
+  if (m < 60) return `${m}m ${s}s`;
+  return `${Math.floor(m/60)}h ${m%60}m`;
+}
+
+const stageMap = {
+  idle: '待机', starting: '准备中', extract: '解压/读取',
+  detect: '文本检测', ocr: 'OCR 识别', translate: 'AI 翻译',
+  render: '补图排版', pack: '打包导出', done: '已完成'
+};
+const stageIndex = {
+  extract: 0, detect: 1, ocr: 2, translate: 3, render: 4, pack: 4, done: 5
+};
+
+function updateStepper(stage) {
+  const cur = stageIndex[stage];
+  document.querySelectorAll('#pipelineStepper .step').forEach((el, idx) => {
+    el.classList.remove('active', 'done');
+    if (cur === undefined) return;
+    if (idx < cur) el.classList.add('done');
+    else if (idx === cur) el.classList.add('active');
+  });
+}
+
+async function pollStatus() {
+  try {
+    const s = await api(`/api/tasks/status?since_seq=${lastLogSeq}`);
+    $('btnStart').disabled = s.running;
+    $('btnStop').disabled = !s.running;
+    $('stDone').textContent = `${s.done_count} / ${s.total_count}`;
+    $('stStage').textContent = stageMap[s.current_stage] || s.current_stage;
+    $('stPct').textContent = `${s.stage_pct}%`;
+    $('stTime').textContent = formatDur(s.elapsed_s);
+    $('stCurrent').textContent = `当前书目：${s.current_issue || '—'}`;
+    $('progBar').style.width = `${s.stage_pct}%`;
+    updateStepper(s.current_stage);
+
+    if (s.queue && s.queue.length) {
+      $('runtimeQueue').innerHTML = s.queue.map(q =>
+        `<div class="queue-item"><span class="name" title="${escHtml(q.path)}">${escHtml(q.name)}</span><span class="meta">${escHtml(q.note || (q.size_mb ? q.size_mb + ' MB' : ''))}</span><span class="status-pill st-${escHtml(q.status)}">${escHtml(q.status)}</span></div>`
+      ).join('');
+    }
+    if (s.logs && s.logs.length) {
+      const box = $('logBox');
+      const atBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 40;
+      s.logs.forEach(ln => {
+        const div = document.createElement('div');
+        div.className = 'log-line' + (ln.level === 'warn' ? ' log-warn' : (ln.level === 'error' ? ' log-error' : ''));
+        div.innerHTML = `<span class="log-ts">[${escHtml(ln.ts)}]</span>${escHtml(ln.text)}`;
+        box.appendChild(div);
+        lastLogSeq = Math.max(lastLogSeq, ln.seq);
+      });
+      if (atBottom) box.scrollTop = box.scrollHeight;
+    }
+    if (!s.running && pollTimer) {
+      clearInterval(pollTimer);
+      pollTimer = null;
+    }
+  } catch (e) {}
+}
+
+function startPolling() {
+  if (pollTimer) clearInterval(pollTimer);
+  pollStatus();
+  pollTimer = setInterval(pollStatus, 1000);
+}
+
+// Glossary
+function updateLocalGlCount() {
+  const n = $('localGlossaryText').value.split('\n').filter(l => l.indexOf('=') > 0).length;
+  $('localGlCount').textContent = `${n} 条`;
+}
+
+function renderMarvelRows(rows) {
+  if (!rows.length) {
+    $('marvelGlBody').innerHTML = `<tr><td colspan="3" style="text-align:center;color:var(--muted);padding:20px;">无匹配词条</td></tr>`;
+    return;
+  }
+  $('marvelGlBody').innerHTML = rows.map(e =>
+    `<tr><td>${escHtml(e.en)}</td><td>${escHtml(e.zh)}</td><td><span class="cat-pill">${escHtml(e.category || '通用')}</span></td></tr>`
+  ).join('');
+}
+
+function filterMarvelGlossary() {
+  const q = ($('glSearch').value || '').trim().toLowerCase();
+  if (!q) return renderMarvelRows(marvelSampleCache);
+  const filtered = marvelSampleCache.filter(e =>
+    (e.en || '').toLowerCase().includes(q) ||
+    (e.zh || '').toLowerCase().includes(q) ||
+    (e.category || '').toLowerCase().includes(q)
+  );
+  renderMarvelRows(filtered);
+}
+
+async function loadGlossary() {
+  const g = await api('/api/glossary');
+  const lines = Object.entries(g.local || {}).map(([k, v]) => `${k} = ${v}`);
+  $('localGlossaryText').value = lines.join('\n');
+  updateLocalGlCount();
+  marvelSampleCache = g.marvel_sample || [];
+  $('marvelGlCount').textContent = `总库 ${g.marvel_count} 条（预览 ${marvelSampleCache.length} 条）`;
+  filterMarvelGlossary();
+}
+
+async function saveGlossary() {
+  const obj = {};
+  $('localGlossaryText').value.split('\n').forEach(line => {
+    const idx = line.indexOf('=');
+    if (idx > 0) {
+      const k = line.slice(0, idx).trim();
+      const v = line.slice(idx + 1).trim();
+      if (k && v) obj[k] = v;
+    }
+  });
+  const res = await api('/api/glossary', { method: 'POST', body: JSON.stringify(obj) });
+  updateLocalGlCount();
+  toast(`已保存 ${res.count} 条自定义术语！`);
+}
+
+// Preview
+function setPreviewMode(mode, btnEl, silent = false) {
+  previewMode = mode;
+  document.querySelectorAll('#previewModeSwitch button').forEach(b => b.classList.remove('active'));
+  if (btnEl) btnEl.classList.add('active');
+  $('previewSideWrap').style.display = mode === 'side' ? 'grid' : 'none';
+  $('previewSplitWrap').style.display = mode === 'split' ? 'block' : 'none';
+  renderPreviewImages();
+  if (!silent) scheduleSaveUiState();
+}
+
+async function pickPreviewDir() {
+  const res = await api('/api/pick_folder', { method: 'POST' });
+  if (res.path) { $('previewDir').value = res.path; scheduleSaveUiState(); loadPreviewList(); }
+}
+
+async function loadPreviewList() {
+  const wd = $('previewDir').value.trim();
+  if (!wd) return;
+  try {
+    const res = await api(`/api/preview/list?work_dir=${encodeURIComponent(wd)}`);
+    const sel = $('previewPage');
+    sel.innerHTML = (res.pages || []).map(p => `<option value="${escHtml(p)}">${escHtml(p)}</option>`).join('');
+    $('previewMeta').textContent = `共 ${res.pages.length} 页 · QA 警告 ${res.qa_warnings || 0}`;
+    if (res.pages.length > 1) sel.selectedIndex = Math.min(3, res.pages.length - 1);
+    renderPreviewImages();
+  } catch (e) { toast(e.message, true); }
+}
+
+function renderPreviewImages() {
+  const wd = $('previewDir').value.trim();
+  const pn = $('previewPage').value;
+  if (!wd || !pn) return;
+  const origUrl = `/api/preview/image?work_dir=${encodeURIComponent(wd)}&page_name=${encodeURIComponent(pn)}&kind=orig`;
+  const transUrl = `/api/preview/image?work_dir=${encodeURIComponent(wd)}&page_name=${encodeURIComponent(pn)}&kind=translated`;
+  $('imgOrig').src = origUrl;
+  $('imgTrans').src = transUrl;
+  if ($('imgOrigSplit')) $('imgOrigSplit').src = origUrl;
+  if ($('imgTransSplit')) $('imgTransSplit').src = transUrl;
+}
+
+function stepPreview(delta) {
+  const sel = $('previewPage');
+  if (!sel.options.length) return;
+  const ni = Math.max(0, Math.min(sel.options.length - 1, sel.selectedIndex + delta));
+  sel.selectedIndex = ni;
+  renderPreviewImages();
+}
+
+// Interactive split slider dragging
+(function bindSplitSlider() {
+  const stage = $('splitStage');
+  if (!stage) return;
+  let dragging = false;
+  function setPos(clientX) {
+    const rect = stage.getBoundingClientRect();
+    if (!rect.width) return;
+    const pct = Math.max(0, Math.min(100, ((clientX - rect.left) / rect.width) * 100));
+    $('splitOverlay').style.clipPath = `inset(0 0 0 ${pct}%)`;
+    $('splitHandle').style.left = `${pct}%`;
+  }
+  stage.addEventListener('pointerdown', e => { dragging = true; stage.setPointerCapture(e.pointerId); setPos(e.clientX); });
+  stage.addEventListener('pointermove', e => { if (dragging) setPos(e.clientX); });
+  stage.addEventListener('pointerup', () => { dragging = false; });
+  stage.addEventListener('pointercancel', () => { dragging = false; });
+})();
+
+// Keyboard shortcuts on preview tab
+document.addEventListener('keydown', e => {
+  if (!$('tab-preview').classList.contains('active')) return;
+  if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+  if (e.key === 'ArrowLeft') stepPreview(-1);
+  if (e.key === 'ArrowRight') stepPreview(1);
+});
+
+// Init
+(async function init() {
+  await loadConfig();
+  await loadSystemInfo();
+  await loadUiState();
+  bindAutoSaveListeners();
+  pollStatus();
+})();
+</script>
+</body>
+</html>

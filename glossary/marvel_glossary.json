@@ -1,0 +1,10243 @@
+{
+ "name": "漫威汉化术语库",
+ "version": "1.0",
+ "generated": "2026-12-18",
+ "source": "marvel_glossary.csv",
+ "count": 869,
+ "categories": [
+  {
+   "name": "英雄与反英雄",
+   "code": "H",
+   "description": "英雄、反英雄、配角与平民（含本名、代号）",
+   "count": 260
+  },
+  {
+   "name": "反派",
+   "code": "V",
+   "description": "反派角色、反派组织与反派化身份",
+   "count": 155
+  },
+  {
+   "name": "团队与组织",
+   "code": "T",
+   "description": "英雄团队、政府/秘密组织、企业、媒体、学校等",
+   "count": 81
+  },
+  {
+   "name": "种族与族群",
+   "code": "R",
+   "description": "外星种族、神话种族、变种人/异人族等",
+   "count": 31
+  },
+  {
+   "name": "宇宙存在与神祇",
+   "code": "G",
+   "description": "抽象实体、天神组、地狱领主、神祇、宇宙长者",
+   "count": 47
+  },
+  {
+   "name": "地点与维度",
+   "code": "L",
+   "description": "国家、城市、九界、维度、基地、宇宙地标",
+   "count": 67
+  },
+  {
+   "name": "物品与装备",
+   "code": "I",
+   "description": "宝石、武器、神器、装甲、科技装置、魔法书",
+   "count": 51
+  },
+  {
+   "name": "能力与设定",
+   "code": "S",
+   "description": "能力、称号、法案、计划、口号等设定用语",
+   "count": 35
+  },
+  {
+   "name": "大事件与故事线",
+   "code": "E",
+   "description": "跨刊大事件、经典故事线、X战警重启线",
+   "count": 61
+  },
+  {
+   "name": "出版与创作术语",
+   "code": "P",
+   "description": "漫画出版、创作分工、品牌/副品牌术语",
+   "count": 62
+  },
+  {
+   "name": "系列与刊名",
+   "code": "K",
+   "description": "常见系列刊名与中文刊名",
+   "count": 19
+  }
+ ],
+ "entries": [
+  {
+   "id": "H-001",
+   "en": "Spider-Man",
+   "zh": "蜘蛛侠",
+   "alt_zh": [
+    "蜘蛛人（台/港）"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 1,
+   "aliases": [
+    "Spider Man",
+    "Spidey"
+   ],
+   "note": "大陆通用“蜘蛛侠”，台港多作“蜘蛛人”；昵称 Spidey 可译“小蜘蛛”。"
+  },
+  {
+   "id": "H-002",
+   "en": "Iron Man",
+   "zh": "钢铁侠",
+   "alt_zh": [
+    "钢铁人（台）"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 1,
+   "aliases": [],
+   "note": "本名托尼·斯塔克。"
+  },
+  {
+   "id": "H-003",
+   "en": "Captain America",
+   "zh": "美国队长",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 1,
+   "aliases": [
+    "Cap"
+   ],
+   "note": "对白中简称 Cap 可译“队长”或“美队”。"
+  },
+  {
+   "id": "H-004",
+   "en": "Thor",
+   "zh": "索尔",
+   "alt_zh": [
+    "托尔",
+    "雷神托尔",
+    "雷神"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 1,
+   "aliases": [
+    "God of Thunder"
+   ],
+   "note": "电影及近年官方常用“索尔”，漫画与北欧神话常译“托尔”；称号“雷神”可直接用。建议每部作品统一选定一种。"
+  },
+  {
+   "id": "H-005",
+   "en": "Hulk",
+   "zh": "浩克",
+   "alt_zh": [
+    "绿巨人"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 1,
+   "aliases": [
+    "The Hulk"
+   ],
+   "note": "大陆电影及近年漫画通用“浩克”；“绿巨人”为传统通俗译名。"
+  },
+  {
+   "id": "H-006",
+   "en": "Bruce Banner",
+   "zh": "布鲁斯·班纳",
+   "alt_zh": [
+    "班纳"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 1,
+   "aliases": [
+    "Banner"
+   ],
+   "note": ""
+  },
+  {
+   "id": "H-007",
+   "en": "Black Widow",
+   "zh": "黑寡妇",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 1,
+   "aliases": [
+    "Natasha Romanoff",
+    "Natasha Romanova"
+   ],
+   "note": "本名娜塔莎·罗曼诺夫。"
+  },
+  {
+   "id": "H-008",
+   "en": "Natasha Romanoff",
+   "zh": "娜塔莎·罗曼诺夫",
+   "alt_zh": [
+    "娜塔莎·罗曼诺娃"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 1,
+   "aliases": [
+    "Natasha Romanova",
+    "Natasha"
+   ],
+   "note": ""
+  },
+  {
+   "id": "H-009",
+   "en": "Hawkeye",
+   "zh": "鹰眼",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 1,
+   "aliases": [
+    "Clint Barton"
+   ],
+   "note": "本名克林特·巴顿。"
+  },
+  {
+   "id": "H-010",
+   "en": "Clint Barton",
+   "zh": "克林特·巴顿",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 1,
+   "aliases": [
+    "Clint"
+   ],
+   "note": ""
+  },
+  {
+   "id": "H-011",
+   "en": "Wolverine",
+   "zh": "金刚狼",
+   "alt_zh": [
+    "狼叔（昵称）"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 1,
+   "aliases": [
+    "Logan"
+   ],
+   "note": "本名詹姆斯·“罗根”·豪利特；轻松语境可用昵称“狼叔”。"
+  },
+  {
+   "id": "H-012",
+   "en": "Logan",
+   "zh": "罗根",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 1,
+   "aliases": [
+    "James Howlett",
+    "James \"Logan\" Howlett"
+   ],
+   "note": "金刚狼常用名；全名詹姆斯·“罗根”·豪利特。"
+  },
+  {
+   "id": "H-013",
+   "en": "Deadpool",
+   "zh": "死侍",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 1,
+   "aliases": [
+    "Wade Wilson",
+    "Merc with a Mouth"
+   ],
+   "note": "本名韦德·威尔逊。"
+  },
+  {
+   "id": "H-014",
+   "en": "Wade Wilson",
+   "zh": "韦德·威尔逊",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 1,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "H-015",
+   "en": "Doctor Strange",
+   "zh": "奇异博士",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 1,
+   "aliases": [
+    "Dr. Strange"
+   ],
+   "note": "本名史蒂芬·斯特兰奇。"
+  },
+  {
+   "id": "H-016",
+   "en": "Stephen Strange",
+   "zh": "史蒂芬·斯特兰奇",
+   "alt_zh": [
+    "斯蒂芬·斯特兰奇"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 1,
+   "aliases": [
+    "Dr. Stephen Strange"
+   ],
+   "note": ""
+  },
+  {
+   "id": "H-017",
+   "en": "Black Panther",
+   "zh": "黑豹",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 1,
+   "aliases": [
+    "T'Challa"
+   ],
+   "note": "本名特查拉；亦为刊名。"
+  },
+  {
+   "id": "H-018",
+   "en": "T'Challa",
+   "zh": "特查拉",
+   "alt_zh": [
+    "提恰拉（旧译）"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 1,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "H-019",
+   "en": "Captain Marvel",
+   "zh": "惊奇队长",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 1,
+   "aliases": [
+    "Carol Danvers"
+   ],
+   "note": "本名卡罗尔·丹弗斯；亦为刊名。"
+  },
+  {
+   "id": "H-020",
+   "en": "Carol Danvers",
+   "zh": "卡罗尔·丹弗斯",
+   "alt_zh": [
+    "卡罗尔·丹佛斯"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 1,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "H-021",
+   "en": "Ms. Marvel",
+   "zh": "惊奇少女",
+   "alt_zh": [
+    "惊奇女士"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 1,
+   "aliases": [
+    "Kamala Khan"
+   ],
+   "note": "卡玛拉·克汗的代号，大陆剧集译名“惊奇少女”；直译为“惊奇女士”。"
+  },
+  {
+   "id": "H-022",
+   "en": "Kamala Khan",
+   "zh": "卡玛拉·克汗",
+   "alt_zh": [
+    "卡玛拉·汗",
+    "卡玛拉·可汗"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 1,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "H-023",
+   "en": "Scarlet Witch",
+   "zh": "绯红女巫",
+   "alt_zh": [
+    "红女巫（简称）"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 1,
+   "aliases": [
+    "Wanda Maximoff"
+   ],
+   "note": "本名旺达·马克西莫夫。"
+  },
+  {
+   "id": "H-024",
+   "en": "Wanda Maximoff",
+   "zh": "旺达·马克西莫夫",
+   "alt_zh": [
+    "汪达·马克西莫夫（台）"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 1,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "H-025",
+   "en": "Quicksilver",
+   "zh": "快银",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 1,
+   "aliases": [
+    "Pietro Maximoff"
+   ],
+   "note": "本名皮特罗·马克西莫夫。"
+  },
+  {
+   "id": "H-026",
+   "en": "Pietro Maximoff",
+   "zh": "皮特罗·马克西莫夫",
+   "alt_zh": [
+    "彼得罗·马克西莫夫"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 1,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "H-027",
+   "en": "Vision",
+   "zh": "幻视",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 1,
+   "aliases": [
+    "The Vision"
+   ],
+   "note": ""
+  },
+  {
+   "id": "H-028",
+   "en": "Ant-Man",
+   "zh": "蚁人",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 1,
+   "aliases": [
+    "Hank Pym",
+    "Scott Lang"
+   ],
+   "note": "漫画初代为汉克·皮姆；电影及现代漫画主角为斯科特·朗。"
+  },
+  {
+   "id": "H-029",
+   "en": "Hank Pym",
+   "zh": "汉克·皮姆",
+   "alt_zh": [
+    "亨利·皮姆"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 1,
+   "aliases": [
+    "Henry Pym"
+   ],
+   "note": "初代蚁人，奥创的创造者。"
+  },
+  {
+   "id": "H-030",
+   "en": "Scott Lang",
+   "zh": "斯科特·朗",
+   "alt_zh": [
+    "斯科特·朗格"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 1,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "H-031",
+   "en": "Wasp",
+   "zh": "黄蜂女",
+   "alt_zh": [
+    "黄蜂侠（早期译名）"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 1,
+   "aliases": [
+    "Janet van Dyne",
+    "Hope van Dyne"
+   ],
+   "note": "漫画初代为珍妮特·范·戴因；电影为霍普·范·戴因。"
+  },
+  {
+   "id": "H-032",
+   "en": "Janet van Dyne",
+   "zh": "珍妮特·范·戴因",
+   "alt_zh": [
+    "珍妮特·凡·戴恩"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 1,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "H-033",
+   "en": "Hope van Dyne",
+   "zh": "霍普·范·戴因",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 2,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "H-034",
+   "en": "Falcon",
+   "zh": "猎鹰",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 1,
+   "aliases": [
+    "Sam Wilson"
+   ],
+   "note": "本名山姆·威尔逊，后接任美国队长。"
+  },
+  {
+   "id": "H-035",
+   "en": "Sam Wilson",
+   "zh": "山姆·威尔逊",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 1,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "H-036",
+   "en": "Winter Soldier",
+   "zh": "冬日战士",
+   "alt_zh": [
+    "冬兵"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 1,
+   "aliases": [
+    "Bucky Barnes"
+   ],
+   "note": "本名巴基·巴恩斯；简称“冬兵”常用。"
+  },
+  {
+   "id": "H-037",
+   "en": "Bucky Barnes",
+   "zh": "巴基·巴恩斯",
+   "alt_zh": [
+    "巴奇·巴恩斯（台）"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 1,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "H-038",
+   "en": "War Machine",
+   "zh": "战争机器",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 1,
+   "aliases": [
+    "James Rhodes",
+    "Rhodey"
+   ],
+   "note": "本名詹姆斯·罗德斯。"
+  },
+  {
+   "id": "H-039",
+   "en": "James Rhodes",
+   "zh": "詹姆斯·罗德斯",
+   "alt_zh": [
+    "罗迪（昵称）"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 1,
+   "aliases": [
+    "Rhodey"
+   ],
+   "note": "昵称 Rhodey 译“罗迪”。"
+  },
+  {
+   "id": "H-040",
+   "en": "Star-Lord",
+   "zh": "星爵",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 1,
+   "aliases": [
+    "Peter Quill"
+   ],
+   "note": "本名彼得·奎尔。"
+  },
+  {
+   "id": "H-041",
+   "en": "Peter Quill",
+   "zh": "彼得·奎尔",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 1,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "H-042",
+   "en": "Gamora",
+   "zh": "卡魔拉",
+   "alt_zh": [
+    "葛摩拉（台）"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 1,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "H-043",
+   "en": "Drax",
+   "zh": "德拉克斯",
+   "alt_zh": [
+    "毁灭者德拉克斯"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 1,
+   "aliases": [
+    "Drax the Destroyer"
+   ],
+   "note": "全称“毁灭者德拉克斯”。"
+  },
+  {
+   "id": "H-044",
+   "en": "Rocket Raccoon",
+   "zh": "火箭浣熊",
+   "alt_zh": [
+    "火箭"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 1,
+   "aliases": [
+    "Rocket"
+   ],
+   "note": "对白中常简称“火箭”。"
+  },
+  {
+   "id": "H-045",
+   "en": "Groot",
+   "zh": "格鲁特",
+   "alt_zh": [
+    "树人格鲁特"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 1,
+   "aliases": [],
+   "note": "对白自称“I am Groot”常译“我是格鲁特”。"
+  },
+  {
+   "id": "H-046",
+   "en": "Mantis",
+   "zh": "曼蒂斯",
+   "alt_zh": [
+    "螳螂女"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 1,
+   "aliases": [],
+   "note": "电影译“曼蒂斯”，意译“螳螂女”。"
+  },
+  {
+   "id": "H-047",
+   "en": "Nebula",
+   "zh": "星云",
+   "alt_zh": [
+    "涅布拉（台）"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 1,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "H-048",
+   "en": "Yondu",
+   "zh": "勇度",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 2,
+   "aliases": [
+    "Yondu Udonta"
+   ],
+   "note": "全名勇度·乌东塔。"
+  },
+  {
+   "id": "H-049",
+   "en": "Kraglin",
+   "zh": "克拉格林",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [
+    "Kraglin Obfonteri"
+   ],
+   "note": "勇度的副手。"
+  },
+  {
+   "id": "H-050",
+   "en": "Nick Fury",
+   "zh": "尼克·弗瑞",
+   "alt_zh": [
+    "尼克·福瑞"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 1,
+   "aliases": [],
+   "note": "漫画原为白人，终极宇宙及电影为黑人形象；其子 Nick Fury Jr. 译“小尼克·弗瑞”。"
+  },
+  {
+   "id": "H-051",
+   "en": "Phil Coulson",
+   "zh": "菲尔·科尔森",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 1,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "H-052",
+   "en": "Maria Hill",
+   "zh": "玛丽亚·希尔",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 2,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "H-053",
+   "en": "Peggy Carter",
+   "zh": "佩姬·卡特",
+   "alt_zh": [
+    "佩吉·卡特"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 1,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "H-054",
+   "en": "Sharon Carter",
+   "zh": "莎伦·卡特",
+   "alt_zh": [
+    "雪伦·卡特（台）"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 2,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "H-055",
+   "en": "Howard Stark",
+   "zh": "霍华德·斯塔克",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 2,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "H-056",
+   "en": "Maria Stark",
+   "zh": "玛丽亚·斯塔克",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "H-057",
+   "en": "Pepper Potts",
+   "zh": "佩珀·波茨",
+   "alt_zh": [
+    "小辣椒（昵称）"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 1,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "H-058",
+   "en": "Happy Hogan",
+   "zh": "哈皮·霍根",
+   "alt_zh": [
+    "快乐·霍根（直译）"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 2,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "H-059",
+   "en": "Peter Parker",
+   "zh": "彼得·帕克",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 1,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "H-060",
+   "en": "Miles Morales",
+   "zh": "迈尔斯·莫拉莱斯",
+   "alt_zh": [
+    "麦尔斯·莫拉雷斯"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 1,
+   "aliases": [],
+   "note": "终极宇宙及电影中的新一代蜘蛛侠。"
+  },
+  {
+   "id": "H-061",
+   "en": "Spider-Woman",
+   "zh": "蜘蛛女侠",
+   "alt_zh": [
+    "蜘蛛女"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 2,
+   "aliases": [
+    "Jessica Drew"
+   ],
+   "note": "最常见为杰西卡·德鲁。"
+  },
+  {
+   "id": "H-062",
+   "en": "Jessica Drew",
+   "zh": "杰西卡·德鲁",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 2,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "H-063",
+   "en": "Spider-Gwen",
+   "zh": "蜘蛛格温",
+   "alt_zh": [
+    "幽灵蜘蛛（Ghost-Spider）",
+    "格温蜘蛛"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 2,
+   "aliases": [
+    "Ghost-Spider"
+   ],
+   "note": "格温·斯黛西的蜘蛛侠身份；后改称 Ghost-Spider（幽灵蜘蛛）。"
+  },
+  {
+   "id": "H-064",
+   "en": "Silk",
+   "zh": "蛛丝",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 2,
+   "aliases": [
+    "Cindy Moon"
+   ],
+   "note": "本名辛迪·沐恩。"
+  },
+  {
+   "id": "H-065",
+   "en": "Cindy Moon",
+   "zh": "辛迪·沐恩",
+   "alt_zh": [
+    "辛迪·穆恩"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "H-066",
+   "en": "Ironheart",
+   "zh": "钢铁之心",
+   "alt_zh": [
+    "铁心"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 2,
+   "aliases": [
+    "Riri Williams"
+   ],
+   "note": "本名莉莉·威廉姆斯。"
+  },
+  {
+   "id": "H-067",
+   "en": "Riri Williams",
+   "zh": "莉莉·威廉姆斯",
+   "alt_zh": [
+    "瑞瑞·威廉姆斯"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 2,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "H-068",
+   "en": "She-Hulk",
+   "zh": "女浩克",
+   "alt_zh": [
+    "女绿巨人"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 1,
+   "aliases": [
+    "Jennifer Walters"
+   ],
+   "note": "本名珍妮弗·沃尔特斯；亦为刊名。"
+  },
+  {
+   "id": "H-069",
+   "en": "Jennifer Walters",
+   "zh": "珍妮弗·沃尔特斯",
+   "alt_zh": [
+    "珍妮佛·华特斯（台）"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 1,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "H-070",
+   "en": "Daredevil",
+   "zh": "夜魔侠",
+   "alt_zh": [
+    "超胆侠（旧译/台）"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 1,
+   "aliases": [
+    "Matt Murdock"
+   ],
+   "note": "本名马特·默多克；旧译“超胆侠”。"
+  },
+  {
+   "id": "H-071",
+   "en": "Matt Murdock",
+   "zh": "马特·默多克",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 1,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "H-072",
+   "en": "Elektra",
+   "zh": "艾丽卡",
+   "alt_zh": [
+    "伊莱克特拉（音译）"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 2,
+   "aliases": [
+    "Elektra Natchios"
+   ],
+   "note": "全名艾丽卡·纳奇欧斯。"
+  },
+  {
+   "id": "H-073",
+   "en": "Punisher",
+   "zh": "惩罚者",
+   "alt_zh": [
+    "制裁者（台）"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 1,
+   "aliases": [
+    "Frank Castle"
+   ],
+   "note": "本名弗兰克·卡斯特。"
+  },
+  {
+   "id": "H-074",
+   "en": "Frank Castle",
+   "zh": "弗兰克·卡斯特",
+   "alt_zh": [
+    "法兰克·卡索（台）"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 1,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "H-075",
+   "en": "Jessica Jones",
+   "zh": "杰西卡·琼斯",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 1,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "H-076",
+   "en": "Luke Cage",
+   "zh": "卢克·凯奇",
+   "alt_zh": [
+    "神力侠（Power Man，旧称）"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 2,
+   "aliases": [
+    "Power Man"
+   ],
+   "note": "早期代号 Power Man 译“神力侠”。"
+  },
+  {
+   "id": "H-077",
+   "en": "Iron Fist",
+   "zh": "铁拳",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 1,
+   "aliases": [
+    "Danny Rand"
+   ],
+   "note": "本名丹尼·兰德。"
+  },
+  {
+   "id": "H-078",
+   "en": "Danny Rand",
+   "zh": "丹尼·兰德",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 2,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "H-079",
+   "en": "Moon Knight",
+   "zh": "月光骑士",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 1,
+   "aliases": [
+    "Marc Spector"
+   ],
+   "note": "本名马克·斯佩克特；亦为刊名。"
+  },
+  {
+   "id": "H-080",
+   "en": "Marc Spector",
+   "zh": "马克·斯佩克特",
+   "alt_zh": [
+    "马克·史佩克特"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 2,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "H-081",
+   "en": "Blade",
+   "zh": "刀锋战士",
+   "alt_zh": [
+    "刀锋（简称）"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 1,
+   "aliases": [
+    "Eric Brooks"
+   ],
+   "note": "本名埃里克·布鲁克斯；吸血鬼猎人。"
+  },
+  {
+   "id": "H-082",
+   "en": "Ghost Rider",
+   "zh": "恶灵骑士",
+   "alt_zh": [
+    "灵魂战车（电影译名）",
+    "恶灵战警（台）"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 1,
+   "aliases": [
+    "Johnny Blaze",
+    "Robbie Reyes"
+   ],
+   "note": "漫画通用“恶灵骑士”；尼古拉斯·凯奇电影在大陆译《灵魂战车》。"
+  },
+  {
+   "id": "H-083",
+   "en": "Johnny Blaze",
+   "zh": "强尼·布雷泽",
+   "alt_zh": [
+    "约翰尼·布雷兹"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 2,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "H-084",
+   "en": "Robbie Reyes",
+   "zh": "罗比·雷耶斯",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [],
+   "note": "第四代恶灵骑士（《神盾局特工》及漫画）。"
+  },
+  {
+   "id": "H-085",
+   "en": "Silver Surfer",
+   "zh": "银影侠",
+   "alt_zh": [
+    "银色冲浪手（直译）"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 1,
+   "aliases": [
+    "Norrin Radd"
+   ],
+   "note": "本名诺林·拉德。"
+  },
+  {
+   "id": "H-086",
+   "en": "Norrin Radd",
+   "zh": "诺林·拉德",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "H-087",
+   "en": "Nova",
+   "zh": "新星",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 2,
+   "aliases": [
+    "Richard Rider"
+   ],
+   "note": "最常见为理查德·赖德（新星军团）。"
+  },
+  {
+   "id": "H-088",
+   "en": "Richard Rider",
+   "zh": "理查德·赖德",
+   "alt_zh": [
+    "理查·莱德"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 2,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "H-089",
+   "en": "Sam Alexander",
+   "zh": "山姆·亚历山大",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [],
+   "note": "少年新星。"
+  },
+  {
+   "id": "H-090",
+   "en": "Captain Britain",
+   "zh": "英国队长",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 2,
+   "aliases": [
+    "Brian Braddock"
+   ],
+   "note": "本名布莱恩·布拉多克。"
+  },
+  {
+   "id": "H-091",
+   "en": "Union Jack",
+   "zh": "联合杰克",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [],
+   "note": "英国英雄，代号源自英国国旗。"
+  },
+  {
+   "id": "H-092",
+   "en": "Squirrel Girl",
+   "zh": "松鼠女",
+   "alt_zh": [
+    "松鼠女孩"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 2,
+   "aliases": [
+    "Doreen Green"
+   ],
+   "note": "本名多琳·格林。"
+  },
+  {
+   "id": "H-093",
+   "en": "Howard the Duck",
+   "zh": "霍华德鸭",
+   "alt_zh": [
+    "鸭子霍华德"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 2,
+   "aliases": [],
+   "note": "会说话的拟人鸭。"
+  },
+  {
+   "id": "H-094",
+   "en": "Man-Thing",
+   "zh": "类人体",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 2,
+   "aliases": [],
+   "note": "沼泽怪物。"
+  },
+  {
+   "id": "H-095",
+   "en": "Werewolf by Night",
+   "zh": "暗夜狼人",
+   "alt_zh": [
+    "夜狼人"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 2,
+   "aliases": [
+    "Jack Russell"
+   ],
+   "note": "漫威特辑《暗夜狼人》；本名杰克·罗素。"
+  },
+  {
+   "id": "H-096",
+   "en": "Elsa Bloodstone",
+   "zh": "艾尔莎·血石",
+   "alt_zh": [
+    "艾尔莎·布拉斯通"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 2,
+   "aliases": [],
+   "note": "怪物猎人，血石传人。"
+  },
+  {
+   "id": "H-097",
+   "en": "Shang-Chi",
+   "zh": "尚气",
+   "alt_zh": [
+    "上气（旧译）"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 1,
+   "aliases": [],
+   "note": "电影官方译名“尚气”，旧漫画曾译“上气”；本名徐尚气。"
+  },
+  {
+   "id": "H-098",
+   "en": "America Chavez",
+   "zh": "阿美莉卡·查韦斯",
+   "alt_zh": [
+    "阿美莉卡·查维斯",
+    "美国小姐（代号）"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 2,
+   "aliases": [
+    "Ms. America",
+    "Miss America"
+   ],
+   "note": "代号“美国小姐”。"
+  },
+  {
+   "id": "H-099",
+   "en": "Kate Bishop",
+   "zh": "凯特·毕肖普",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 2,
+   "aliases": [
+    "Hawkeye"
+   ],
+   "note": "女鹰眼，二代鹰眼。"
+  },
+  {
+   "id": "H-100",
+   "en": "Yelena Belova",
+   "zh": "叶莲娜·贝洛娃",
+   "alt_zh": [
+    "叶莲娜·贝洛瓦"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 2,
+   "aliases": [
+    "Black Widow"
+   ],
+   "note": "二代黑寡妇。"
+  },
+  {
+   "id": "H-101",
+   "en": "Red Guardian",
+   "zh": "红色守卫者",
+   "alt_zh": [
+    "红色守卫"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 2,
+   "aliases": [
+    "Alexei Shostakov"
+   ],
+   "note": "苏联版“美国队长”，本名阿列克谢·肖斯塔科夫。"
+  },
+  {
+   "id": "H-102",
+   "en": "Adam Warlock",
+   "zh": "亚当术士",
+   "alt_zh": [
+    "魔士亚当（旧译）",
+    "亚当·沃洛克"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 2,
+   "aliases": [],
+   "note": "旧译“魔士亚当”；电影《银河护卫队3》译“亚当术士”。"
+  },
+  {
+   "id": "H-103",
+   "en": "Monica Rambeau",
+   "zh": "莫妮卡·兰博",
+   "alt_zh": [
+    "莫妮卡·朗博"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 2,
+   "aliases": [
+    "Spectrum",
+    "Photon"
+   ],
+   "note": "历任代号惊奇队长、光子、光谱。"
+  },
+  {
+   "id": "H-104",
+   "en": "Spectrum",
+   "zh": "光谱",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [
+    "Monica Rambeau"
+   ],
+   "note": "莫妮卡·兰博的现代代号。"
+  },
+  {
+   "id": "H-105",
+   "en": "Blue Marvel",
+   "zh": "蓝惊奇",
+   "alt_zh": [
+    "蓝色奇迹"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [
+    "Adam Brashear"
+   ],
+   "note": ""
+  },
+  {
+   "id": "H-106",
+   "en": "White Tiger",
+   "zh": "白虎",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [
+    "Ava Ayala"
+   ],
+   "note": "漫威有多位“白虎”，最常见为阿瓦·阿亚拉。"
+  },
+  {
+   "id": "H-107",
+   "en": "Moon Girl",
+   "zh": "月亮女孩",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [
+    "Lunella Lafayette"
+   ],
+   "note": ""
+  },
+  {
+   "id": "H-108",
+   "en": "Devil Dinosaur",
+   "zh": "恶魔恐龙",
+   "alt_zh": [
+    "魔鬼恐龙"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "H-109",
+   "en": "Sentry",
+   "zh": "哨兵",
+   "alt_zh": [
+    "哨兵侠"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 2,
+   "aliases": [
+    "Robert Reynolds"
+   ],
+   "note": "与 Sentinel（哨兵机器人）中文同译，注意语境区分。"
+  },
+  {
+   "id": "H-110",
+   "en": "Ares",
+   "zh": "阿瑞斯",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [],
+   "note": "希腊战神，黑暗复仇者成员。"
+  },
+  {
+   "id": "H-111",
+   "en": "Hercules",
+   "zh": "赫拉克勒斯",
+   "alt_zh": [
+    "海格力斯"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [],
+   "note": "希腊神话大力神。"
+  },
+  {
+   "id": "H-112",
+   "en": "Black Knight",
+   "zh": "黑骑士",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [
+    "Dane Whitman"
+   ],
+   "note": ""
+  },
+  {
+   "id": "H-113",
+   "en": "Hyperion",
+   "zh": "亥伯龙",
+   "alt_zh": [
+    "海伯利安"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [],
+   "note": "至高中队成员，漫威的“超人”对应角色。"
+  },
+  {
+   "id": "H-114",
+   "en": "Quasar",
+   "zh": "量子",
+   "alt_zh": [
+    "量子侠"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [
+    "Wendell Vaughn"
+   ],
+   "note": "守护量子手环。"
+  },
+  {
+   "id": "H-115",
+   "en": "Beta Ray Bill",
+   "zh": "贝塔·雷·比尔",
+   "alt_zh": [
+    "马面雷神（昵称）"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [],
+   "note": "与索尔一样能举起雷神之锤的外星战士。"
+  },
+  {
+   "id": "H-116",
+   "en": "Wonder Man",
+   "zh": "神力人",
+   "alt_zh": [
+    "奇迹人"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [
+    "Simon Williams"
+   ],
+   "note": ""
+  },
+  {
+   "id": "H-117",
+   "en": "Mockingbird",
+   "zh": "仿声鸟",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [
+    "Bobbi Morse"
+   ],
+   "note": "本名芭芭拉·“波比”·莫尔斯。"
+  },
+  {
+   "id": "H-118",
+   "en": "U.S. Agent",
+   "zh": "美国特工",
+   "alt_zh": [
+    "美国密探"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [
+    "John Walker"
+   ],
+   "note": "漫画中曾接任美国队长。"
+  },
+  {
+   "id": "H-119",
+   "en": "Agent Venom",
+   "zh": "特工毒液",
+   "alt_zh": [
+    "毒液特工"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 2,
+   "aliases": [
+    "Flash Thompson"
+   ],
+   "note": "弗莱什·汤普森与共生体结合的代号。"
+  },
+  {
+   "id": "H-120",
+   "en": "Anti-Venom",
+   "zh": "反毒液",
+   "alt_zh": [
+    "抗毒液"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [],
+   "note": "埃迪·布洛克曾任。"
+  },
+  {
+   "id": "H-121",
+   "en": "Venom",
+   "zh": "毒液",
+   "alt_zh": [
+    "猛毒（台）"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 1,
+   "aliases": [
+    "Eddie Brock"
+   ],
+   "note": "共生体；台译“猛毒”，宿主常见为埃迪·布洛克。"
+  },
+  {
+   "id": "H-122",
+   "en": "Eddie Brock",
+   "zh": "埃迪·布洛克",
+   "alt_zh": [
+    "艾迪·布洛克"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 2,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "H-123",
+   "en": "Toxin",
+   "zh": "毒素",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [],
+   "note": "屠杀的共生体后代。"
+  },
+  {
+   "id": "H-124",
+   "en": "Sleeper",
+   "zh": "沉睡者",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [],
+   "note": "毒液共生体的后代。"
+  },
+  {
+   "id": "H-125",
+   "en": "Riot",
+   "zh": "暴乱",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [],
+   "note": "生命基金会共生体之一。"
+  },
+  {
+   "id": "H-126",
+   "en": "Scream",
+   "zh": "尖叫",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [],
+   "note": "生命基金会共生体之一。"
+  },
+  {
+   "id": "H-127",
+   "en": "Scarlet Spider",
+   "zh": "猩红蜘蛛",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [
+    "Ben Reilly",
+    "Kaine"
+   ],
+   "note": "本·莱利与凯恩曾使用。"
+  },
+  {
+   "id": "H-128",
+   "en": "Ben Reilly",
+   "zh": "本·莱利",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 2,
+   "aliases": [
+    "Scarlet Spider"
+   ],
+   "note": "蜘蛛侠克隆人；曾为猩红蜘蛛，后黑化为“深渊（Chasm）”。"
+  },
+  {
+   "id": "H-129",
+   "en": "Kaine",
+   "zh": "凯恩",
+   "alt_zh": [
+    "凯恩·帕克"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [
+    "Scarlet Spider"
+   ],
+   "note": "另一克隆人，二代猩红蜘蛛。"
+  },
+  {
+   "id": "H-130",
+   "en": "Spider-Man 2099",
+   "zh": "蜘蛛侠2099",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 2,
+   "aliases": [
+    "Miguel O'Hara"
+   ],
+   "note": ""
+  },
+  {
+   "id": "H-131",
+   "en": "Miguel O'Hara",
+   "zh": "米格尔·奥哈拉",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 2,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "H-132",
+   "en": "Spider-Ham",
+   "zh": "蜘蛛火腿",
+   "alt_zh": [
+    "蜘蛛猪"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [
+    "Peter Porker"
+   ],
+   "note": "拟人猪蜘蛛侠。"
+  },
+  {
+   "id": "H-133",
+   "en": "Spider-Man Noir",
+   "zh": "暗影蜘蛛侠",
+   "alt_zh": [
+    "黑色蜘蛛侠"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [],
+   "note": "黑色电影风格的平行宇宙蜘蛛侠。"
+  },
+  {
+   "id": "H-134",
+   "en": "Peni Parker",
+   "zh": "潘妮·帕克",
+   "alt_zh": [
+    "佩妮·帕克"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [],
+   "note": "驾驶机甲 SP//dr 的平行宇宙蜘蛛侠。"
+  },
+  {
+   "id": "H-135",
+   "en": "Dazzler",
+   "zh": "炫音",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [
+    "Alison Blaire"
+   ],
+   "note": "变种人歌手。"
+  },
+  {
+   "id": "H-136",
+   "en": "Havok",
+   "zh": "浩劫",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [
+    "Alex Summers"
+   ],
+   "note": "镭射眼之弟。"
+  },
+  {
+   "id": "H-137",
+   "en": "Banshee",
+   "zh": "女妖",
+   "alt_zh": [
+    "报丧女妖"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [
+    "Sean Cassidy"
+   ],
+   "note": "X战警成员，飞行与声波尖啸。"
+  },
+  {
+   "id": "H-138",
+   "en": "Sunspot",
+   "zh": "太阳黑子",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [
+    "Roberto da Costa"
+   ],
+   "note": ""
+  },
+  {
+   "id": "H-139",
+   "en": "Cannonball",
+   "zh": "加农炮",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [
+    "Sam Guthrie"
+   ],
+   "note": ""
+  },
+  {
+   "id": "H-140",
+   "en": "Magik",
+   "zh": "秘客",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 2,
+   "aliases": [
+    "Illyana Rasputin"
+   ],
+   "note": "钢力士之妹，秘客。"
+  },
+  {
+   "id": "H-141",
+   "en": "Multiple Man",
+   "zh": "分身人",
+   "alt_zh": [
+    "多重人"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [
+    "Jamie Madrox"
+   ],
+   "note": ""
+  },
+  {
+   "id": "H-142",
+   "en": "Bishop",
+   "zh": "毕晓普",
+   "alt_zh": [
+    "主教（直译，少用）"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 2,
+   "aliases": [
+    "Lucas Bishop"
+   ],
+   "note": "X战警成员，时间旅行者。"
+  },
+  {
+   "id": "H-143",
+   "en": "Cable",
+   "zh": "电索",
+   "alt_zh": [
+    "凯布尔（音译）"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 2,
+   "aliases": [
+    "Nathan Summers"
+   ],
+   "note": "镭射眼之子，来自未来的变种人战士。"
+  },
+  {
+   "id": "H-144",
+   "en": "X-23",
+   "zh": "X-23",
+   "alt_zh": [
+    "劳拉·金尼"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 2,
+   "aliases": [
+    "Laura Kinney"
+   ],
+   "note": "金刚狼克隆人，后接任金刚狼；代号 X-23 保留不译。"
+  },
+  {
+   "id": "H-145",
+   "en": "Laura Kinney",
+   "zh": "劳拉·金尼",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 2,
+   "aliases": [
+    "X-23",
+    "Wolverine"
+   ],
+   "note": ""
+  },
+  {
+   "id": "H-146",
+   "en": "Emma Frost",
+   "zh": "艾玛·弗罗斯特",
+   "alt_zh": [
+    "白皇后"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 2,
+   "aliases": [
+    "White Queen"
+   ],
+   "note": "代号“白皇后”。"
+  },
+  {
+   "id": "H-147",
+   "en": "Kitty Pryde",
+   "zh": "凯蒂·普莱德",
+   "alt_zh": [
+    "凯特·普莱德",
+    "幻影猫（Shadowcat）"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 2,
+   "aliases": [
+    "Kate Pryde",
+    "Shadowcat"
+   ],
+   "note": "现多作“凯特·普莱德”；旧代号 Shadowcat 译“幻影猫”。"
+  },
+  {
+   "id": "H-148",
+   "en": "Rogue",
+   "zh": "罗刹女",
+   "alt_zh": [
+    "小淘气（台）"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 1,
+   "aliases": [],
+   "note": "大陆通用“罗刹女”；台译“小淘气”。"
+  },
+  {
+   "id": "H-149",
+   "en": "Gambit",
+   "zh": "牌皇",
+   "alt_zh": [
+    "牌王（部分译名）"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 2,
+   "aliases": [
+    "Remy LeBeau"
+   ],
+   "note": "本名雷米·勒博。"
+  },
+  {
+   "id": "H-150",
+   "en": "Jubilee",
+   "zh": "李千欢",
+   "alt_zh": [
+    "欢欢（昵称）"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 2,
+   "aliases": [],
+   "note": "华裔变种人，本名 Jubilation Lee。"
+  },
+  {
+   "id": "H-151",
+   "en": "Nightcrawler",
+   "zh": "夜行者",
+   "alt_zh": [
+    "蓝魔鬼（台）"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 1,
+   "aliases": [
+    "Kurt Wagner"
+   ],
+   "note": "本名库尔特·瓦格纳。"
+  },
+  {
+   "id": "H-152",
+   "en": "Colossus",
+   "zh": "钢力士",
+   "alt_zh": [
+    "钢人（台）"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 1,
+   "aliases": [
+    "Piotr Rasputin"
+   ],
+   "note": "本名皮奥特·拉斯普廷。"
+  },
+  {
+   "id": "H-153",
+   "en": "Storm",
+   "zh": "暴风女",
+   "alt_zh": [
+    "暴风（直译）"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 1,
+   "aliases": [
+    "Ororo Munroe"
+   ],
+   "note": "本名奥萝洛·门罗。"
+  },
+  {
+   "id": "H-154",
+   "en": "Cyclops",
+   "zh": "镭射眼",
+   "alt_zh": [
+    "独眼龙（旧译/台）"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 1,
+   "aliases": [
+    "Scott Summers"
+   ],
+   "note": "本名斯科特·萨默斯。"
+  },
+  {
+   "id": "H-155",
+   "en": "Jean Grey",
+   "zh": "琴·葛蕾",
+   "alt_zh": [
+    "琴·格雷"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 1,
+   "aliases": [
+    "Jean Grey-Summers",
+    "Phoenix"
+   ],
+   "note": "本名琴·葛蕾，凤凰之力宿主。"
+  },
+  {
+   "id": "H-156",
+   "en": "Phoenix",
+   "zh": "凤凰",
+   "alt_zh": [
+    "凤凰女（指琴·葛蕾时）"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 2,
+   "aliases": [
+    "Phoenix Force"
+   ],
+   "note": "琴·葛蕾的代号/形态；宇宙实体 Phoenix Force 见“凤凰之力”。"
+  },
+  {
+   "id": "H-157",
+   "en": "Beast",
+   "zh": "野兽",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 1,
+   "aliases": [
+    "Hank McCoy"
+   ],
+   "note": "本名汉克·麦考伊。"
+  },
+  {
+   "id": "H-158",
+   "en": "Iceman",
+   "zh": "冰人",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 1,
+   "aliases": [
+    "Bobby Drake"
+   ],
+   "note": "本名鲍比·德雷克。"
+  },
+  {
+   "id": "H-159",
+   "en": "Angel",
+   "zh": "天使",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 1,
+   "aliases": [
+    "Warren Worthington III"
+   ],
+   "note": "本名沃伦·沃辛顿三世。"
+  },
+  {
+   "id": "H-160",
+   "en": "Archangel",
+   "zh": "大天使",
+   "alt_zh": [
+    "天使长"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [],
+   "note": "天使被天启改造后的形态。"
+  },
+  {
+   "id": "H-161",
+   "en": "Psylocke",
+   "zh": "灵蝶",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 2,
+   "aliases": [
+    "Betsy Braddock"
+   ],
+   "note": "本名贝琪·布拉多克，英国队长之妹。"
+  },
+  {
+   "id": "H-162",
+   "en": "Polaris",
+   "zh": "北极星",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 2,
+   "aliases": [
+    "Lorna Dane"
+   ],
+   "note": "万磁王之女。"
+  },
+  {
+   "id": "H-163",
+   "en": "Forge",
+   "zh": "锻造者",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [],
+   "note": "变种人发明家。"
+  },
+  {
+   "id": "H-164",
+   "en": "Domino",
+   "zh": "多米诺",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [
+    "Neena Thurman"
+   ],
+   "note": ""
+  },
+  {
+   "id": "H-165",
+   "en": "Sunfire",
+   "zh": "阳火",
+   "alt_zh": [
+    "日火"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [
+    "Shiro Yoshida"
+   ],
+   "note": "日本变种人。"
+  },
+  {
+   "id": "H-166",
+   "en": "Thunderbird",
+   "zh": "雷鸟",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [
+    "John Proudstar"
+   ],
+   "note": ""
+  },
+  {
+   "id": "H-167",
+   "en": "Black Cat",
+   "zh": "黑猫",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 2,
+   "aliases": [
+    "Felicia Hardy"
+   ],
+   "note": "本名菲丽西亚·哈代，亦敌亦友的盗贼。"
+  },
+  {
+   "id": "H-168",
+   "en": "Silver Sable",
+   "zh": "银貂",
+   "alt_zh": [
+    "银貂女"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [
+    "Silver Sablinova"
+   ],
+   "note": ""
+  },
+  {
+   "id": "H-169",
+   "en": "Misty Knight",
+   "zh": "米丝蒂·奈特",
+   "alt_zh": [
+    "米斯蒂·奈特"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "H-170",
+   "en": "Colleen Wing",
+   "zh": "科琳·温",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "H-171",
+   "en": "Cloak",
+   "zh": "斗篷",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [
+    "Tyrone Johnson"
+   ],
+   "note": "与匕首（Dagger）为搭档。"
+  },
+  {
+   "id": "H-172",
+   "en": "Dagger",
+   "zh": "匕首",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [
+    "Tandy Bowen"
+   ],
+   "note": "与斗篷（Cloak）为搭档。"
+  },
+  {
+   "id": "H-173",
+   "en": "Hellcat",
+   "zh": "地狱猫",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [
+    "Patsy Walker"
+   ],
+   "note": ""
+  },
+  {
+   "id": "H-174",
+   "en": "Ronin",
+   "zh": "浪人",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [],
+   "note": "鹰眼、黑寡妇等曾使用的化名。"
+  },
+  {
+   "id": "H-175",
+   "en": "Quake",
+   "zh": "震波女",
+   "alt_zh": [
+    "震荡女",
+    "黛西·约翰逊"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 2,
+   "aliases": [
+    "Daisy Johnson"
+   ],
+   "note": "《神盾局特工》主角，本名黛西·约翰逊。"
+  },
+  {
+   "id": "H-176",
+   "en": "Swordsman",
+   "zh": "剑客",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [],
+   "note": "复仇者成员，亦曾为反派。"
+  },
+  {
+   "id": "H-177",
+   "en": "Mar-Vell",
+   "zh": "迈-威尔",
+   "alt_zh": [
+    "马维尔"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [
+    "Captain Marvel"
+   ],
+   "note": "初代惊奇队长，克里人。"
+  },
+  {
+   "id": "H-178",
+   "en": "Gwenpool",
+   "zh": "格温侍",
+   "alt_zh": [
+    "格温普尔（音译）"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [],
+   "note": "粉丝角色，不是蜘蛛格温。"
+  },
+  {
+   "id": "H-179",
+   "en": "Tigra",
+   "zh": "虎女",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [
+    "Greer Nelson"
+   ],
+   "note": "猫科能力的漫威英雄。"
+  },
+  {
+   "id": "H-180",
+   "en": "Night Nurse",
+   "zh": "夜班护士",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [
+    "Linda Carter"
+   ],
+   "note": "秘密为英雄疗伤的护士。"
+  },
+  {
+   "id": "H-181",
+   "en": "Clea",
+   "zh": "克莉",
+   "alt_zh": [
+    "克莱娅"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 2,
+   "aliases": [],
+   "note": "奇异博士的妻子/弟子，黑暗维度统治者。"
+  },
+  {
+   "id": "H-182",
+   "en": "Sersi",
+   "zh": "瑟西",
+   "alt_zh": [
+    "瑟希"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 2,
+   "aliases": [],
+   "note": "永恒族成员。"
+  },
+  {
+   "id": "H-183",
+   "en": "Ikaris",
+   "zh": "伊卡里斯",
+   "alt_zh": [
+    "伊卡瑞斯"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 2,
+   "aliases": [],
+   "note": "永恒族成员。"
+  },
+  {
+   "id": "H-184",
+   "en": "Thena",
+   "zh": "蒂娜",
+   "alt_zh": [
+    "西娜"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 2,
+   "aliases": [],
+   "note": "永恒族成员。"
+  },
+  {
+   "id": "H-185",
+   "en": "Gilgamesh",
+   "zh": "吉尔伽美什",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [],
+   "note": "永恒族成员。"
+  },
+  {
+   "id": "H-186",
+   "en": "Ajak",
+   "zh": "阿贾克",
+   "alt_zh": [
+    "阿雅克"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [],
+   "note": "永恒族成员。"
+  },
+  {
+   "id": "H-187",
+   "en": "Kingo",
+   "zh": "金戈",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [],
+   "note": "永恒族成员。"
+  },
+  {
+   "id": "H-188",
+   "en": "Sprite",
+   "zh": "小精灵",
+   "alt_zh": [
+    "斯普莱特（音译）"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [],
+   "note": "永恒族成员；注意与普通词 sprite 区分。"
+  },
+  {
+   "id": "H-189",
+   "en": "Phastos",
+   "zh": "法斯托斯",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [],
+   "note": "永恒族成员。"
+  },
+  {
+   "id": "H-190",
+   "en": "Makkari",
+   "zh": "马卡里",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [],
+   "note": "永恒族成员。"
+  },
+  {
+   "id": "H-191",
+   "en": "Druig",
+   "zh": "德鲁伊格",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 2,
+   "aliases": [],
+   "note": "永恒族成员。"
+  },
+  {
+   "id": "H-192",
+   "en": "Starfox",
+   "zh": "星狐",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [
+    "Eros"
+   ],
+   "note": "灭霸之弟，永恒族成员。"
+  },
+  {
+   "id": "H-193",
+   "en": "Rasputin IV",
+   "zh": "拉斯普京四世",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [],
+   "note": "凶兆先生创造的嵌合体变种人（《X皇室/力量》及后续故事）。"
+  },
+  {
+   "id": "H-194",
+   "en": "Hulkling",
+   "zh": "小浩克",
+   "alt_zh": [
+    "浩克小子",
+    "泰迪·奥特曼"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 2,
+   "aliases": [
+    "Teddy Altman",
+    "Dorrek VIII"
+   ],
+   "note": "克里/斯克鲁混血，后成为克里-斯克鲁同盟皇帝；《帝国》（Empyre）核心角色。"
+  },
+  {
+   "id": "H-195",
+   "en": "Dorrek VIII",
+   "zh": "多雷克八世",
+   "alt_zh": [
+    "多瑞克八世"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [
+    "Hulkling"
+   ],
+   "note": "小浩克的斯克鲁王族名。"
+  },
+  {
+   "id": "H-196",
+   "en": "Wiccan",
+   "zh": "巫术",
+   "alt_zh": [
+    "比利·卡普兰"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [
+    "Billy Kaplan"
+   ],
+   "note": "少年复仇者成员，绯红女巫之子转世。"
+  },
+  {
+   "id": "H-197",
+   "en": "Songbird",
+   "zh": "歌鸟",
+   "alt_zh": [
+    "鸣鸟"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [
+    "Melissa Gold"
+   ],
+   "note": "雷霆特工队成员。"
+  },
+  {
+   "id": "H-198",
+   "en": "Mister Fantastic",
+   "zh": "神奇先生",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 1,
+   "aliases": [
+    "Reed Richards",
+    "Mr. Fantastic"
+   ],
+   "note": "本名里德·理查兹。"
+  },
+  {
+   "id": "H-199",
+   "en": "Reed Richards",
+   "zh": "里德·理查兹",
+   "alt_zh": [
+    "李德·理查兹（台）"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 1,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "H-200",
+   "en": "Invisible Woman",
+   "zh": "隐形女侠",
+   "alt_zh": [
+    "隐形女"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 1,
+   "aliases": [
+    "Sue Storm",
+    "Susan Storm"
+   ],
+   "note": "本名苏珊·斯托姆。"
+  },
+  {
+   "id": "H-201",
+   "en": "Sue Storm",
+   "zh": "苏·斯托姆",
+   "alt_zh": [
+    "苏珊·斯托姆"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 2,
+   "aliases": [
+    "Susan Storm",
+    "Invisible Woman"
+   ],
+   "note": ""
+  },
+  {
+   "id": "H-202",
+   "en": "Human Torch",
+   "zh": "霹雳火",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 1,
+   "aliases": [
+    "Johnny Storm"
+   ],
+   "note": "本名强尼·斯托姆；不要直译作“人体火炬”。"
+  },
+  {
+   "id": "H-203",
+   "en": "Johnny Storm",
+   "zh": "强尼·斯托姆",
+   "alt_zh": [
+    "约翰尼·斯托姆"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 2,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "H-204",
+   "en": "The Thing",
+   "zh": "石头人",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 1,
+   "aliases": [
+    "Ben Grimm"
+   ],
+   "note": "本名本·格林姆。"
+  },
+  {
+   "id": "H-205",
+   "en": "Ben Grimm",
+   "zh": "本·格林姆",
+   "alt_zh": [
+    "本·格里姆"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 2,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "H-206",
+   "en": "Namor",
+   "zh": "纳摩",
+   "alt_zh": [
+    "潜水人（旧译）",
+    "海王（旧译，易混）"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 2,
+   "aliases": [
+    "Sub-Mariner",
+    "Namor the Sub-Mariner"
+   ],
+   "note": "亚特兰蒂斯国王；旧译“潜水人”，勿与 DC 海王混淆。"
+  },
+  {
+   "id": "H-207",
+   "en": "Black Bolt",
+   "zh": "黑蝠王",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 2,
+   "aliases": [
+    "Blackagar Boltagon"
+   ],
+   "note": "异人族国王。"
+  },
+  {
+   "id": "H-208",
+   "en": "Medusa",
+   "zh": "美杜莎",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 2,
+   "aliases": [
+    "Medusalith Amaquelin"
+   ],
+   "note": "异人族王后。"
+  },
+  {
+   "id": "H-209",
+   "en": "Crystal",
+   "zh": "水晶",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [
+    "Crystalia Amaquelin"
+   ],
+   "note": "异人族成员。"
+  },
+  {
+   "id": "H-210",
+   "en": "Karnak",
+   "zh": "卡纳克",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [],
+   "note": "异人族成员。"
+  },
+  {
+   "id": "H-211",
+   "en": "Gorgon",
+   "zh": "戈耳工",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [],
+   "note": "异人族成员；与希腊神话“戈耳工”同名。"
+  },
+  {
+   "id": "H-212",
+   "en": "Triton",
+   "zh": "特里同",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [],
+   "note": "异人族成员。"
+  },
+  {
+   "id": "H-213",
+   "en": "Lockjaw",
+   "zh": "锁颚",
+   "alt_zh": [
+    "锁齿狗"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [],
+   "note": "异人族巨型斗牛犬；中文译名不统一，常见“锁颚”“锁齿狗”。"
+  },
+  {
+   "id": "H-214",
+   "en": "Franklin Richards",
+   "zh": "富兰克林·理查兹",
+   "alt_zh": [
+    "弗兰克林·理查兹"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 2,
+   "aliases": [],
+   "note": "神奇先生与隐形女侠之子。"
+  },
+  {
+   "id": "H-215",
+   "en": "Valeria Richards",
+   "zh": "瓦莱丽亚·理查兹",
+   "alt_zh": [
+    "瓦蕾莉亚·理查兹"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [],
+   "note": "神奇先生与隐形女侠之女。"
+  },
+  {
+   "id": "H-216",
+   "en": "Shuri",
+   "zh": "苏睿",
+   "alt_zh": [
+    "舒莉（台）"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 2,
+   "aliases": [],
+   "note": "瓦坎达公主，后成为黑豹。"
+  },
+  {
+   "id": "H-217",
+   "en": "Okoye",
+   "zh": "奥克耶",
+   "alt_zh": [
+    "奥科耶"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 2,
+   "aliases": [],
+   "note": "瓦坎达多拉·米拉杰将军。"
+  },
+  {
+   "id": "H-218",
+   "en": "Nakia",
+   "zh": "娜吉雅",
+   "alt_zh": [
+    "娜琪亚"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [],
+   "note": "瓦坎达战团成员（电影）。"
+  },
+  {
+   "id": "H-219",
+   "en": "M'Baku",
+   "zh": "姆巴库",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [
+    "Man-Ape"
+   ],
+   "note": "瓦坎达部落首领；漫画旧代号 Man-Ape 译“人猿”。"
+  },
+  {
+   "id": "H-220",
+   "en": "Ramonda",
+   "zh": "拉曼达",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [],
+   "note": "瓦坎达王太后。"
+  },
+  {
+   "id": "H-221",
+   "en": "Everett Ross",
+   "zh": "埃弗雷特·罗斯",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "H-222",
+   "en": "Jane Foster",
+   "zh": "简·福斯特",
+   "alt_zh": [
+    "珍·福斯特"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 2,
+   "aliases": [
+    "Valkyrie"
+   ],
+   "note": "索尔前女友，后成为女雷神、瓦尔基里。"
+  },
+  {
+   "id": "H-223",
+   "en": "Darcy Lewis",
+   "zh": "达西·刘易斯",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "H-224",
+   "en": "Erik Selvig",
+   "zh": "埃里克·塞尔维格",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "H-225",
+   "en": "Odin",
+   "zh": "奥丁",
+   "alt_zh": [
+    "众神之父"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 1,
+   "aliases": [
+    "All-Father"
+   ],
+   "note": "阿斯加德众神之王，索尔与洛基的养父。"
+  },
+  {
+   "id": "H-226",
+   "en": "Heimdall",
+   "zh": "海姆达尔",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 2,
+   "aliases": [],
+   "note": "阿斯加德守门人。"
+  },
+  {
+   "id": "H-227",
+   "en": "Frigga",
+   "zh": "弗丽嘉",
+   "alt_zh": [
+    "弗里嘉"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 2,
+   "aliases": [],
+   "note": "索尔与洛基之母（电影设定）；漫画中对应角色为 Freyja（芙蕾雅）。"
+  },
+  {
+   "id": "H-228",
+   "en": "Sif",
+   "zh": "希芙",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [],
+   "note": "阿斯加德女战士。"
+  },
+  {
+   "id": "H-229",
+   "en": "Valkyrie",
+   "zh": "瓦尔基里",
+   "alt_zh": [
+    "女武神"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 2,
+   "aliases": [
+    "Brunnhilde"
+   ],
+   "note": "直译“女武神”；漫画经典为布伦希尔德。"
+  },
+  {
+   "id": "H-230",
+   "en": "Brunnhilde",
+   "zh": "布伦希尔德",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [
+    "Valkyrie"
+   ],
+   "note": ""
+  },
+  {
+   "id": "H-231",
+   "en": "Korg",
+   "zh": "寇格",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [],
+   "note": "克罗南人，电影《雷神3》角色。"
+  },
+  {
+   "id": "H-232",
+   "en": "Miek",
+   "zh": "米克",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "H-233",
+   "en": "Hunter's Moon",
+   "zh": "狩猎之月",
+   "alt_zh": [
+    "猎月"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [],
+   "note": "孔苏的“拳头”之一，月光骑士相关角色（《血猎》等）。"
+  },
+  {
+   "id": "H-234",
+   "en": "Wong",
+   "zh": "王",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 2,
+   "aliases": [],
+   "note": "奇异博士的同伴；单字“王”易与普通名词混淆，需结合语境。"
+  },
+  {
+   "id": "H-235",
+   "en": "Ned Leeds",
+   "zh": "内德·利兹",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "H-236",
+   "en": "Michelle Jones",
+   "zh": "米歇尔·琼斯",
+   "alt_zh": [
+    "MJ"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [],
+   "note": "电影中的“MJ”，与漫画 Mary Jane Watson 的昵称 MJ 不同。"
+  },
+  {
+   "id": "H-237",
+   "en": "Mary Jane Watson",
+   "zh": "玛丽·简·沃森",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 2,
+   "aliases": [
+    "MJ",
+    "Mary Jane"
+   ],
+   "note": "昵称“MJ”可保留。"
+  },
+  {
+   "id": "H-238",
+   "en": "Gwen Stacy",
+   "zh": "格温·斯黛西",
+   "alt_zh": [
+    "格温·史黛西"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 2,
+   "aliases": [],
+   "note": "彼得·帕克初恋；Earth-65 的蜘蛛格温。"
+  },
+  {
+   "id": "H-239",
+   "en": "Aunt May",
+   "zh": "梅婶",
+   "alt_zh": [
+    "梅姨",
+    "梅·帕克"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 2,
+   "aliases": [
+    "May Parker"
+   ],
+   "note": "大陆常用“梅婶”或“梅姨”。"
+  },
+  {
+   "id": "H-240",
+   "en": "Uncle Ben",
+   "zh": "本叔叔",
+   "alt_zh": [
+    "本叔",
+    "本·帕克"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 2,
+   "aliases": [
+    "Ben Parker"
+   ],
+   "note": ""
+  },
+  {
+   "id": "H-241",
+   "en": "J. Jonah Jameson",
+   "zh": "J·乔纳·詹姆森",
+   "alt_zh": [
+    "约拿·詹姆森"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 2,
+   "aliases": [
+    "Jonah Jameson"
+   ],
+   "note": "《号角日报》总编；经典旧译“约拿·詹姆森”。"
+  },
+  {
+   "id": "H-242",
+   "en": "Robbie Robertson",
+   "zh": "罗比·罗伯逊",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "H-243",
+   "en": "Betty Brant",
+   "zh": "贝蒂·布兰特",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "H-244",
+   "en": "Flash Thompson",
+   "zh": "弗莱什·汤普森",
+   "alt_zh": [
+    "闪电·汤普森"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 2,
+   "aliases": [],
+   "note": "后与共生体结合成为特工毒液。"
+  },
+  {
+   "id": "H-245",
+   "en": "Harry Osborn",
+   "zh": "哈里·奥斯本",
+   "alt_zh": [
+    "哈利·奥斯本"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 2,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "H-246",
+   "en": "Foggy Nelson",
+   "zh": "弗吉·尼尔森",
+   "alt_zh": [
+    "富吉·尼尔森"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 2,
+   "aliases": [
+    "Franklin Nelson"
+   ],
+   "note": "马特·默多克的律师搭档。"
+  },
+  {
+   "id": "H-247",
+   "en": "Karen Page",
+   "zh": "凯伦·佩吉",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "H-248",
+   "en": "Ben Urich",
+   "zh": "本·乌里奇",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [],
+   "note": "《号角日报》记者。"
+  },
+  {
+   "id": "H-249",
+   "en": "Moira MacTaggert",
+   "zh": "莫伊拉·麦克塔格特",
+   "alt_zh": [
+    "莫伊拉·马克塔格特"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 2,
+   "aliases": [],
+   "note": "X战警相关人类科学家，克拉科时代核心人物。"
+  },
+  {
+   "id": "H-250",
+   "en": "Hope Summers",
+   "zh": "霍普·萨默斯",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 2,
+   "aliases": [],
+   "note": "变种人“弥赛亚”，电索养女，克拉科“五人组”核心。"
+  },
+  {
+   "id": "H-251",
+   "en": "Destiny",
+   "zh": "命运",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 2,
+   "aliases": [
+    "Irene Adler"
+   ],
+   "note": "本名艾琳·阿德勒，魔形女之妻，预知未来的变种人。"
+  },
+  {
+   "id": "H-252",
+   "en": "Abigail Brand",
+   "zh": "阿比盖尔·布兰德",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [],
+   "note": "天剑局指挥官。"
+  },
+  {
+   "id": "H-253",
+   "en": "Kobik",
+   "zh": "科比克",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [],
+   "note": "宇宙魔方拟人化少女，出自《秘密帝国》相关剧情。"
+  },
+  {
+   "id": "H-254",
+   "en": "Elisa Sinclair",
+   "zh": "艾丽莎·辛克莱",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [],
+   "note": "《秘密帝国》中的九头蛇特工。"
+  },
+  {
+   "id": "H-255",
+   "en": "Dylan Brock",
+   "zh": "迪伦·布洛克",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [],
+   "note": "埃迪·布洛克之子，《黑衣之王》关键角色。"
+  },
+  {
+   "id": "H-256",
+   "en": "Ancient One",
+   "zh": "古一",
+   "alt_zh": [
+    "至尊魔法师"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 2,
+   "aliases": [],
+   "note": "奇异博士的师父。"
+  },
+  {
+   "id": "H-257",
+   "en": "Christine Palmer",
+   "zh": "克里斯汀·帕尔默",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [],
+   "note": "奇异博士的同事/前女友。"
+  },
+  {
+   "id": "H-258",
+   "en": "Mobius M. Mobius",
+   "zh": "莫比乌斯·M·莫比乌斯",
+   "alt_zh": [
+    "莫比乌斯"
+   ],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [],
+   "note": "时间变异管理局（TVA）特工。"
+  },
+  {
+   "id": "H-259",
+   "en": "Sylvie",
+   "zh": "希尔维",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [],
+   "note": "女洛基变体（剧集《洛基》）。"
+  },
+  {
+   "id": "H-260",
+   "en": "He Who Remains",
+   "zh": "遗留之人",
+   "alt_zh": [],
+   "category": "英雄与反英雄",
+   "priority": 3,
+   "aliases": [],
+   "note": "时间变异管理局创立者，征服者康的变体。"
+  },
+  {
+   "id": "V-001",
+   "en": "Carnage",
+   "zh": "屠杀",
+   "alt_zh": [
+    "血蜘蛛（台/旧译）"
+   ],
+   "category": "反派",
+   "priority": 2,
+   "aliases": [
+    "Cletus Kasady"
+   ],
+   "note": "共生体，宿主克莱图斯·卡萨迪；台译“血蜘蛛”。"
+  },
+  {
+   "id": "V-002",
+   "en": "Cletus Kasady",
+   "zh": "克莱图斯·卡萨迪",
+   "alt_zh": [],
+   "category": "反派",
+   "priority": 3,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "V-003",
+   "en": "Thanos",
+   "zh": "灭霸",
+   "alt_zh": [
+    "萨诺斯（台）"
+   ],
+   "category": "反派",
+   "priority": 1,
+   "aliases": [
+    "The Mad Titan"
+   ],
+   "note": "泰坦星人；台译“萨诺斯”。"
+  },
+  {
+   "id": "V-004",
+   "en": "Loki",
+   "zh": "洛基",
+   "alt_zh": [],
+   "category": "反派",
+   "priority": 1,
+   "aliases": [
+    "God of Mischief"
+   ],
+   "note": "北欧诡计之神，索尔的养弟；亦正亦邪。"
+  },
+  {
+   "id": "V-005",
+   "en": "Hela",
+   "zh": "海拉",
+   "alt_zh": [],
+   "category": "反派",
+   "priority": 2,
+   "aliases": [],
+   "note": "死亡女神，海姆冥界统治者；电影《雷神3》反派。"
+  },
+  {
+   "id": "V-006",
+   "en": "Green Goblin",
+   "zh": "绿魔",
+   "alt_zh": [
+    "绿妖精（台）"
+   ],
+   "category": "反派",
+   "priority": 1,
+   "aliases": [
+    "Norman Osborn"
+   ],
+   "note": "本名诺曼·奥斯本。"
+  },
+  {
+   "id": "V-007",
+   "en": "Norman Osborn",
+   "zh": "诺曼·奥斯本",
+   "alt_zh": [],
+   "category": "反派",
+   "priority": 2,
+   "aliases": [
+    "Green Goblin"
+   ],
+   "note": ""
+  },
+  {
+   "id": "V-008",
+   "en": "Doctor Octopus",
+   "zh": "章鱼博士",
+   "alt_zh": [],
+   "category": "反派",
+   "priority": 1,
+   "aliases": [
+    "Doc Ock",
+    "Otto Octavius"
+   ],
+   "note": "本名奥托·奥克塔维斯；简称 Doc Ock。"
+  },
+  {
+   "id": "V-009",
+   "en": "Otto Octavius",
+   "zh": "奥托·奥克塔维斯",
+   "alt_zh": [
+    "奥托·奥克塔维厄斯"
+   ],
+   "category": "反派",
+   "priority": 1,
+   "aliases": [
+    "Doc Ock"
+   ],
+   "note": "章鱼博士本名；曾以“究极蜘蛛侠”身份活动。"
+  },
+  {
+   "id": "V-010",
+   "en": "Sandman",
+   "zh": "沙人",
+   "alt_zh": [],
+   "category": "反派",
+   "priority": 2,
+   "aliases": [
+    "Flint Marko"
+   ],
+   "note": "本名弗林特·马尔科。"
+  },
+  {
+   "id": "V-011",
+   "en": "Electro",
+   "zh": "电光人",
+   "alt_zh": [
+    "电王（部分译名）"
+   ],
+   "category": "反派",
+   "priority": 2,
+   "aliases": [
+    "Max Dillon"
+   ],
+   "note": "本名麦克斯韦·迪龙。"
+  },
+  {
+   "id": "V-012",
+   "en": "Rhino",
+   "zh": "犀牛人",
+   "alt_zh": [
+    "犀牛"
+   ],
+   "category": "反派",
+   "priority": 2,
+   "aliases": [
+    "Aleksei Sytsevich"
+   ],
+   "note": "本名阿列克谢·西采维奇。"
+  },
+  {
+   "id": "V-013",
+   "en": "Lizard",
+   "zh": "蜥蜴人",
+   "alt_zh": [
+    "蜥蜴博士"
+   ],
+   "category": "反派",
+   "priority": 2,
+   "aliases": [
+    "Curt Connors"
+   ],
+   "note": "本名柯特·康纳斯博士。"
+  },
+  {
+   "id": "V-014",
+   "en": "Mysterio",
+   "zh": "神秘客",
+   "alt_zh": [
+    "迷幻客（旧译）"
+   ],
+   "category": "反派",
+   "priority": 2,
+   "aliases": [
+    "Quentin Beck"
+   ],
+   "note": "本名昆汀·贝克。"
+  },
+  {
+   "id": "V-015",
+   "en": "Vulture",
+   "zh": "秃鹫",
+   "alt_zh": [
+    "秃鹰"
+   ],
+   "category": "反派",
+   "priority": 2,
+   "aliases": [
+    "Adrian Toomes"
+   ],
+   "note": "本名艾德里安·图姆斯。"
+  },
+  {
+   "id": "V-016",
+   "en": "Kraven the Hunter",
+   "zh": "猎人克莱文",
+   "alt_zh": [
+    "猎人克拉文"
+   ],
+   "category": "反派",
+   "priority": 2,
+   "aliases": [
+    "Sergei Kravinoff"
+   ],
+   "note": "本名谢尔盖·克拉维诺夫。"
+  },
+  {
+   "id": "V-017",
+   "en": "Scorpion",
+   "zh": "蝎子",
+   "alt_zh": [
+    "蝎子人"
+   ],
+   "category": "反派",
+   "priority": 3,
+   "aliases": [
+    "Mac Gargan"
+   ],
+   "note": "本名麦克·加根。"
+  },
+  {
+   "id": "V-018",
+   "en": "Chameleon",
+   "zh": "变色龙",
+   "alt_zh": [],
+   "category": "反派",
+   "priority": 3,
+   "aliases": [
+    "Dmitri Smerdyakov"
+   ],
+   "note": ""
+  },
+  {
+   "id": "V-019",
+   "en": "Hobgoblin",
+   "zh": "恶鬼",
+   "alt_zh": [
+    "霍布哥布林（直译）"
+   ],
+   "category": "反派",
+   "priority": 2,
+   "aliases": [
+    "Roderick Kingsley"
+   ],
+   "note": "最常见为罗德里克·金斯利。"
+  },
+  {
+   "id": "V-020",
+   "en": "Jackal",
+   "zh": "胡狼",
+   "alt_zh": [
+    "豺狼"
+   ],
+   "category": "反派",
+   "priority": 2,
+   "aliases": [
+    "Miles Warren"
+   ],
+   "note": "本名迈尔斯·沃伦教授。"
+  },
+  {
+   "id": "V-021",
+   "en": "Mister Negative",
+   "zh": "底片先生",
+   "alt_zh": [
+    "负片先生"
+   ],
+   "category": "反派",
+   "priority": 2,
+   "aliases": [
+    "Martin Li"
+   ],
+   "note": "本名马丁·李。"
+  },
+  {
+   "id": "V-022",
+   "en": "Kingpin",
+   "zh": "金并",
+   "alt_zh": [
+    "金霸王（台/旧译）"
+   ],
+   "category": "反派",
+   "priority": 1,
+   "aliases": [
+    "Wilson Fisk"
+   ],
+   "note": "本名威尔逊·菲斯克；大陆通用“金并”。"
+  },
+  {
+   "id": "V-023",
+   "en": "Wilson Fisk",
+   "zh": "威尔逊·菲斯克",
+   "alt_zh": [
+    "威尔森·菲斯克"
+   ],
+   "category": "反派",
+   "priority": 1,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "V-024",
+   "en": "Bullseye",
+   "zh": "靶眼",
+   "alt_zh": [
+    "靶心（直译）"
+   ],
+   "category": "反派",
+   "priority": 2,
+   "aliases": [],
+   "note": "夜魔侠宿敌。"
+  },
+  {
+   "id": "V-025",
+   "en": "Purple Man",
+   "zh": "紫人",
+   "alt_zh": [
+    "紫衣人"
+   ],
+   "category": "反派",
+   "priority": 2,
+   "aliases": [
+    "Zebediah Killgrave",
+    "Kilgrave"
+   ],
+   "note": "本名泽布迪亚·基尔格雷夫；剧集《杰西卡·琼斯》称“基尔格雷夫”。"
+  },
+  {
+   "id": "V-026",
+   "en": "Kilgrave",
+   "zh": "基尔格雷夫",
+   "alt_zh": [],
+   "category": "反派",
+   "priority": 2,
+   "aliases": [
+    "Purple Man"
+   ],
+   "note": "紫人的别名。"
+  },
+  {
+   "id": "V-027",
+   "en": "Magneto",
+   "zh": "万磁王",
+   "alt_zh": [
+    "磁力王（台）"
+   ],
+   "category": "反派",
+   "priority": 1,
+   "aliases": [
+    "Erik Lehnsherr",
+    "Max Eisenhardt"
+   ],
+   "note": "本名马克思·艾森哈特，常用化名埃里克·兰谢尔；亦正亦邪。"
+  },
+  {
+   "id": "V-028",
+   "en": "Erik Lehnsherr",
+   "zh": "埃里克·兰谢尔",
+   "alt_zh": [
+    "艾瑞克·兰谢尔"
+   ],
+   "category": "反派",
+   "priority": 1,
+   "aliases": [
+    "Max Eisenhardt"
+   ],
+   "note": ""
+  },
+  {
+   "id": "V-029",
+   "en": "Mystique",
+   "zh": "魔形女",
+   "alt_zh": [
+    "妖后（台）"
+   ],
+   "category": "反派",
+   "priority": 1,
+   "aliases": [
+    "Raven Darkhölme"
+   ],
+   "note": "本名瑞雯·达克霍姆。"
+  },
+  {
+   "id": "V-030",
+   "en": "Sabretooth",
+   "zh": "剑齿虎",
+   "alt_zh": [],
+   "category": "反派",
+   "priority": 1,
+   "aliases": [
+    "Victor Creed"
+   ],
+   "note": "本名维克多·克里德。"
+  },
+  {
+   "id": "V-031",
+   "en": "Juggernaut",
+   "zh": "红坦克",
+   "alt_zh": [],
+   "category": "反派",
+   "priority": 2,
+   "aliases": [
+    "Cain Marko"
+   ],
+   "note": "本名凯恩·马可，X教授继兄，并非变种人。"
+  },
+  {
+   "id": "V-032",
+   "en": "Apocalypse",
+   "zh": "天启",
+   "alt_zh": [],
+   "category": "反派",
+   "priority": 1,
+   "aliases": [
+    "En Sabah Nur"
+   ],
+   "note": "本名恩·沙巴·努尔，史上首位变种人。"
+  },
+  {
+   "id": "V-033",
+   "en": "Mister Sinister",
+   "zh": "凶兆先生",
+   "alt_zh": [
+    "惊恶先生（台）"
+   ],
+   "category": "反派",
+   "priority": 1,
+   "aliases": [
+    "Nathaniel Essex"
+   ],
+   "note": "本名纳撒尼尔·埃塞克斯。"
+  },
+  {
+   "id": "V-034",
+   "en": "Sentinel",
+   "zh": "哨兵机器人",
+   "alt_zh": [
+    "哨兵",
+    "哨兵机"
+   ],
+   "category": "反派",
+   "priority": 2,
+   "aliases": [
+    "Sentinels"
+   ],
+   "note": "特指猎杀变种人的机器人；与英雄 Sentry（哨兵）中文同译，靠语境区分。"
+  },
+  {
+   "id": "V-035",
+   "en": "Bolivar Trask",
+   "zh": "玻利瓦尔·特拉斯克",
+   "alt_zh": [],
+   "category": "反派",
+   "priority": 3,
+   "aliases": [],
+   "note": "哨兵机器人创造者。"
+  },
+  {
+   "id": "V-036",
+   "en": "Sebastian Shaw",
+   "zh": "塞巴斯蒂安·肖",
+   "alt_zh": [],
+   "category": "反派",
+   "priority": 3,
+   "aliases": [
+    "Black King"
+   ],
+   "note": "地狱火俱乐部黑王。"
+  },
+  {
+   "id": "V-037",
+   "en": "Silver Samurai",
+   "zh": "银武士",
+   "alt_zh": [],
+   "category": "反派",
+   "priority": 3,
+   "aliases": [
+    "Kenuichio Harada"
+   ],
+   "note": ""
+  },
+  {
+   "id": "V-038",
+   "en": "Omega Red",
+   "zh": "欧米伽红",
+   "alt_zh": [
+    "红色欧米茄"
+   ],
+   "category": "反派",
+   "priority": 3,
+   "aliases": [
+    "Arkady Rossovich"
+   ],
+   "note": ""
+  },
+  {
+   "id": "V-039",
+   "en": "Lady Deathstrike",
+   "zh": "死亡女",
+   "alt_zh": [
+    "死亡女爵",
+    "死亡之击"
+   ],
+   "category": "反派",
+   "priority": 3,
+   "aliases": [
+    "Yuriko Oyama"
+   ],
+   "note": "电影《X战警2》译“死亡女”；中文译名不统一。"
+  },
+  {
+   "id": "V-040",
+   "en": "Spiral",
+   "zh": "螺旋",
+   "alt_zh": [],
+   "category": "反派",
+   "priority": 3,
+   "aliases": [],
+   "note": "六臂女巫，魔乔的部下。"
+  },
+  {
+   "id": "V-041",
+   "en": "Mojo",
+   "zh": "魔乔",
+   "alt_zh": [
+    "莫乔"
+   ],
+   "category": "反派",
+   "priority": 3,
+   "aliases": [],
+   "note": "异次元电视魔王。"
+  },
+  {
+   "id": "V-042",
+   "en": "Blob",
+   "zh": "肉球",
+   "alt_zh": [
+    "布罗卜（音译）"
+   ],
+   "category": "反派",
+   "priority": 3,
+   "aliases": [
+    "Frederick Dukes"
+   ],
+   "note": ""
+  },
+  {
+   "id": "V-043",
+   "en": "Toad",
+   "zh": "蟾蜍",
+   "alt_zh": [],
+   "category": "反派",
+   "priority": 3,
+   "aliases": [
+    "Mortimer Toynbee"
+   ],
+   "note": ""
+  },
+  {
+   "id": "V-044",
+   "en": "Pyro",
+   "zh": "火人",
+   "alt_zh": [
+    "派罗（音译）"
+   ],
+   "category": "反派",
+   "priority": 3,
+   "aliases": [
+    "St. John Allerdyce"
+   ],
+   "note": ""
+  },
+  {
+   "id": "V-045",
+   "en": "Dark Phoenix",
+   "zh": "黑凤凰",
+   "alt_zh": [],
+   "category": "反派",
+   "priority": 2,
+   "aliases": [],
+   "note": "琴·葛蕾被凤凰之力腐化后的形态。"
+  },
+  {
+   "id": "V-046",
+   "en": "Onslaught",
+   "zh": "猛攻",
+   "alt_zh": [
+    "狂攻（台）"
+   ],
+   "category": "反派",
+   "priority": 2,
+   "aliases": [],
+   "note": "X教授与万磁王意识融合诞生的存在。"
+  },
+  {
+   "id": "V-047",
+   "en": "Stryfe",
+   "zh": "斯崔夫",
+   "alt_zh": [
+    "斯特莱夫"
+   ],
+   "category": "反派",
+   "priority": 3,
+   "aliases": [],
+   "note": "电索的克隆人。"
+  },
+  {
+   "id": "V-048",
+   "en": "Cassandra Nova",
+   "zh": "卡桑德拉·诺瓦",
+   "alt_zh": [
+    "卡珊德拉·诺瓦"
+   ],
+   "category": "反派",
+   "priority": 3,
+   "aliases": [],
+   "note": "X教授的“妹妹”（Mummudrai）。"
+  },
+  {
+   "id": "V-049",
+   "en": "Nimrod",
+   "zh": "宁录",
+   "alt_zh": [
+    "尼姆罗德（音译）"
+   ],
+   "category": "反派",
+   "priority": 2,
+   "aliases": [],
+   "note": "高级哨兵机器人；克拉科时代关键反派。"
+  },
+  {
+   "id": "V-050",
+   "en": "Master Mold",
+   "zh": "母模",
+   "alt_zh": [
+    "主模",
+    "主脑（旧译）"
+   ],
+   "category": "反派",
+   "priority": 3,
+   "aliases": [],
+   "note": "哨兵机器人的制造主机。"
+  },
+  {
+   "id": "V-051",
+   "en": "Selene",
+   "zh": "塞勒涅",
+   "alt_zh": [
+    "塞琳"
+   ],
+   "category": "反派",
+   "priority": 3,
+   "aliases": [
+    "Black Queen"
+   ],
+   "note": "不朽变种人，地狱火俱乐部黑皇后。"
+  },
+  {
+   "id": "V-052",
+   "en": "Vulcan",
+   "zh": "伏尔坎",
+   "alt_zh": [
+    "火神"
+   ],
+   "category": "反派",
+   "priority": 3,
+   "aliases": [
+    "Gabriel Summers"
+   ],
+   "note": "镭射眼与浩劫的弟弟。"
+  },
+  {
+   "id": "V-053",
+   "en": "Legion",
+   "zh": "军团",
+   "alt_zh": [],
+   "category": "反派",
+   "priority": 3,
+   "aliases": [
+    "David Haller"
+   ],
+   "note": "X教授之子，多重人格对应多种能力。"
+  },
+  {
+   "id": "V-054",
+   "en": "Shadow King",
+   "zh": "暗影之王",
+   "alt_zh": [
+    "影王"
+   ],
+   "category": "反派",
+   "priority": 3,
+   "aliases": [
+    "Amahl Farouk"
+   ],
+   "note": ""
+  },
+  {
+   "id": "V-055",
+   "en": "Arcade",
+   "zh": "街机",
+   "alt_zh": [
+    "阿卡德（音译）"
+   ],
+   "category": "反派",
+   "priority": 3,
+   "aliases": [],
+   "note": "谋杀世界游乐园的创造者。"
+  },
+  {
+   "id": "V-056",
+   "en": "Doctor Doom",
+   "zh": "毁灭博士",
+   "alt_zh": [
+    "末日博士（台）"
+   ],
+   "category": "反派",
+   "priority": 1,
+   "aliases": [
+    "Victor von Doom",
+    "Doom"
+   ],
+   "note": "本名维克多·冯·杜姆，神奇四侠宿敌。"
+  },
+  {
+   "id": "V-057",
+   "en": "Victor von Doom",
+   "zh": "维克多·冯·杜姆",
+   "alt_zh": [
+    "维克托·冯·杜姆"
+   ],
+   "category": "反派",
+   "priority": 2,
+   "aliases": [
+    "Doctor Doom"
+   ],
+   "note": ""
+  },
+  {
+   "id": "V-058",
+   "en": "Annihilus",
+   "zh": "歼灭者",
+   "alt_zh": [
+    "湮灭者",
+    "灭绝者"
+   ],
+   "category": "反派",
+   "priority": 2,
+   "aliases": [],
+   "note": "负空间统治者。"
+  },
+  {
+   "id": "V-059",
+   "en": "Blastaar",
+   "zh": "布拉斯塔",
+   "alt_zh": [],
+   "category": "反派",
+   "priority": 3,
+   "aliases": [],
+   "note": "负空间军阀。"
+  },
+  {
+   "id": "V-060",
+   "en": "Mole Man",
+   "zh": "鼹鼠人",
+   "alt_zh": [],
+   "category": "反派",
+   "priority": 2,
+   "aliases": [
+    "Harvey Elder"
+   ],
+   "note": "本名哈维·埃尔德，地下世界统治者。"
+  },
+  {
+   "id": "V-061",
+   "en": "Molecule Man",
+   "zh": "分子人",
+   "alt_zh": [],
+   "category": "反派",
+   "priority": 2,
+   "aliases": [
+    "Owen Reece"
+   ],
+   "note": "本名欧文·里斯。"
+  },
+  {
+   "id": "V-062",
+   "en": "Super-Skrull",
+   "zh": "超级斯克鲁人",
+   "alt_zh": [
+    "超级斯库鲁人"
+   ],
+   "category": "反派",
+   "priority": 2,
+   "aliases": [
+    "Kl'rt"
+   ],
+   "note": "本名克拉特，拥有神奇四侠能力的斯克鲁战士。"
+  },
+  {
+   "id": "V-063",
+   "en": "Ronan the Accuser",
+   "zh": "指控者罗南",
+   "alt_zh": [
+    "罗南"
+   ],
+   "category": "反派",
+   "priority": 2,
+   "aliases": [
+    "Ronan"
+   ],
+   "note": "克里帝国指控者。"
+  },
+  {
+   "id": "V-064",
+   "en": "Korath",
+   "zh": "科拉斯",
+   "alt_zh": [],
+   "category": "反派",
+   "priority": 3,
+   "aliases": [
+    "Korath the Pursuer"
+   ],
+   "note": "克里人，追逐者科拉斯。"
+  },
+  {
+   "id": "V-065",
+   "en": "Ultron",
+   "zh": "奥创",
+   "alt_zh": [],
+   "category": "反派",
+   "priority": 1,
+   "aliases": [],
+   "note": "汉克·皮姆创造的超级人工智能。"
+  },
+  {
+   "id": "V-066",
+   "en": "Kang the Conqueror",
+   "zh": "征服者康",
+   "alt_zh": [
+    "康"
+   ],
+   "category": "反派",
+   "priority": 1,
+   "aliases": [
+    "Kang",
+    "Nathaniel Richards"
+   ],
+   "note": "本名纳撒尼尔·理查兹，时间旅行征服者。"
+  },
+  {
+   "id": "V-067",
+   "en": "MODOK",
+   "zh": "魔多客",
+   "alt_zh": [
+    "魔多克"
+   ],
+   "category": "反派",
+   "priority": 2,
+   "aliases": [],
+   "note": "全称 Mental Organism Designed Only for Killing。"
+  },
+  {
+   "id": "V-068",
+   "en": "Red Skull",
+   "zh": "红骷髅",
+   "alt_zh": [],
+   "category": "反派",
+   "priority": 1,
+   "aliases": [
+    "Johann Schmidt"
+   ],
+   "note": "本名约翰·施密特；美国队长宿敌、九头蛇首领。"
+  },
+  {
+   "id": "V-069",
+   "en": "Johann Schmidt",
+   "zh": "约翰·施密特",
+   "alt_zh": [],
+   "category": "反派",
+   "priority": 2,
+   "aliases": [
+    "Red Skull"
+   ],
+   "note": ""
+  },
+  {
+   "id": "V-070",
+   "en": "Baron Zemo",
+   "zh": "泽莫男爵",
+   "alt_zh": [
+    "祖莫男爵"
+   ],
+   "category": "反派",
+   "priority": 1,
+   "aliases": [
+    "Helmut Zemo"
+   ],
+   "note": "初代泽莫男爵为海因里希·泽莫，其子赫尔穆特·泽莫为现代反派。"
+  },
+  {
+   "id": "V-071",
+   "en": "Helmut Zemo",
+   "zh": "赫尔穆特·泽莫",
+   "alt_zh": [],
+   "category": "反派",
+   "priority": 1,
+   "aliases": [
+    "Baron Zemo"
+   ],
+   "note": "电影《美国队长3：内战》反派。"
+  },
+  {
+   "id": "V-072",
+   "en": "Heinrich Zemo",
+   "zh": "海因里希·泽莫",
+   "alt_zh": [],
+   "category": "反派",
+   "priority": 3,
+   "aliases": [
+    "Baron Zemo"
+   ],
+   "note": "初代泽莫男爵，纳粹科学家。"
+  },
+  {
+   "id": "V-073",
+   "en": "Crossbones",
+   "zh": "交叉骨",
+   "alt_zh": [
+    "十字骨"
+   ],
+   "category": "反派",
+   "priority": 1,
+   "aliases": [
+    "Brock Rumlow"
+   ],
+   "note": "大陆电影官方译名“交叉骨”；现有流水线旧译“十字骨”，建议统一为“交叉骨”。"
+  },
+  {
+   "id": "V-074",
+   "en": "Brock Rumlow",
+   "zh": "布洛克·朗姆洛",
+   "alt_zh": [
+    "布洛克·拉姆洛"
+   ],
+   "category": "反派",
+   "priority": 2,
+   "aliases": [
+    "Crossbones"
+   ],
+   "note": ""
+  },
+  {
+   "id": "V-075",
+   "en": "Arnim Zola",
+   "zh": "阿尼姆·佐拉",
+   "alt_zh": [
+    "阿尼姆·左拉"
+   ],
+   "category": "反派",
+   "priority": 2,
+   "aliases": [],
+   "note": "九头蛇科学家，意识存于机器人躯壳。"
+  },
+  {
+   "id": "V-076",
+   "en": "Abomination",
+   "zh": "恶煞",
+   "alt_zh": [
+    "憎恶",
+    "憎恨（直译）"
+   ],
+   "category": "反派",
+   "priority": 2,
+   "aliases": [
+    "Emil Blonsky"
+   ],
+   "note": "本名埃米尔·布朗斯基；电影《无敌浩克》译“恶煞”。"
+  },
+  {
+   "id": "V-077",
+   "en": "Emil Blonsky",
+   "zh": "埃米尔·布朗斯基",
+   "alt_zh": [],
+   "category": "反派",
+   "priority": 3,
+   "aliases": [
+    "Abomination"
+   ],
+   "note": ""
+  },
+  {
+   "id": "V-078",
+   "en": "Leader",
+   "zh": "大头目",
+   "alt_zh": [
+    "领袖（直译）"
+   ],
+   "category": "反派",
+   "priority": 2,
+   "aliases": [
+    "Samuel Sterns"
+   ],
+   "note": "本名塞缪尔·斯特恩斯，浩克宿敌。"
+  },
+  {
+   "id": "V-079",
+   "en": "Samuel Sterns",
+   "zh": "塞缪尔·斯特恩斯",
+   "alt_zh": [
+    "萨缪尔·斯特恩斯"
+   ],
+   "category": "反派",
+   "priority": 3,
+   "aliases": [
+    "Leader"
+   ],
+   "note": ""
+  },
+  {
+   "id": "V-080",
+   "en": "Thunderbolt Ross",
+   "zh": "雷霆·罗斯",
+   "alt_zh": [
+    "撒迪厄斯·罗斯",
+    "罗斯将军"
+   ],
+   "category": "反派",
+   "priority": 2,
+   "aliases": [
+    "Thaddeus Ross",
+    "General Ross"
+   ],
+   "note": "全名撒迪厄斯·“雷霆”·罗斯，后成为红浩克。"
+  },
+  {
+   "id": "V-081",
+   "en": "Red Hulk",
+   "zh": "红浩克",
+   "alt_zh": [
+    "红巨人"
+   ],
+   "category": "反派",
+   "priority": 2,
+   "aliases": [],
+   "note": "罗斯将军变身后的形态。"
+  },
+  {
+   "id": "V-082",
+   "en": "Whiplash",
+   "zh": "鞭索",
+   "alt_zh": [
+    "鞭狂"
+   ],
+   "category": "反派",
+   "priority": 2,
+   "aliases": [
+    "Ivan Vanko",
+    "Mark Scarlotti"
+   ],
+   "note": "电影版为伊万·万科；漫画有马克·斯卡洛蒂等版本。"
+  },
+  {
+   "id": "V-083",
+   "en": "Ivan Vanko",
+   "zh": "伊万·万科",
+   "alt_zh": [
+    "伊凡·万科"
+   ],
+   "category": "反派",
+   "priority": 2,
+   "aliases": [
+    "Whiplash"
+   ],
+   "note": ""
+  },
+  {
+   "id": "V-084",
+   "en": "Justin Hammer",
+   "zh": "贾斯汀·汉默",
+   "alt_zh": [],
+   "category": "反派",
+   "priority": 3,
+   "aliases": [],
+   "note": "汉默工业老板。"
+  },
+  {
+   "id": "V-085",
+   "en": "Aldrich Killian",
+   "zh": "奥尔德里奇·基里安",
+   "alt_zh": [
+    "阿尔德里奇·基里安"
+   ],
+   "category": "反派",
+   "priority": 3,
+   "aliases": [],
+   "note": "绝境病毒开发者。"
+  },
+  {
+   "id": "V-086",
+   "en": "Mandarin",
+   "zh": "满大人",
+   "alt_zh": [
+    "曼达林（音译）"
+   ],
+   "category": "反派",
+   "priority": 2,
+   "aliases": [],
+   "note": "钢铁侠宿敌，十戒帮首领。"
+  },
+  {
+   "id": "V-087",
+   "en": "Trevor Slattery",
+   "zh": "特雷弗·斯莱特里",
+   "alt_zh": [],
+   "category": "反派",
+   "priority": 3,
+   "aliases": [],
+   "note": "假满大人（电影《钢铁侠3》）。"
+  },
+  {
+   "id": "V-088",
+   "en": "Malekith",
+   "zh": "玛勒基斯",
+   "alt_zh": [
+    "马勒基斯"
+   ],
+   "category": "反派",
+   "priority": 2,
+   "aliases": [],
+   "note": "黑暗精灵之王，《诸界之战》主要反派。"
+  },
+  {
+   "id": "V-089",
+   "en": "Kurse",
+   "zh": "库尔斯",
+   "alt_zh": [
+    "库斯"
+   ],
+   "category": "反派",
+   "priority": 3,
+   "aliases": [],
+   "note": "被玛勒基斯改造的黑暗精灵战士。"
+  },
+  {
+   "id": "V-090",
+   "en": "Surtur",
+   "zh": "苏尔特尔",
+   "alt_zh": [
+    "史尔特尔"
+   ],
+   "category": "反派",
+   "priority": 2,
+   "aliases": [],
+   "note": "穆斯贝尔海姆的火焰巨人。"
+  },
+  {
+   "id": "V-091",
+   "en": "Laufey",
+   "zh": "劳菲",
+   "alt_zh": [],
+   "category": "反派",
+   "priority": 2,
+   "aliases": [],
+   "note": "约顿海姆冰霜巨人之王，洛基生父。"
+  },
+  {
+   "id": "V-092",
+   "en": "Black Order",
+   "zh": "黑暗教团",
+   "alt_zh": [
+    "黑色教团"
+   ],
+   "category": "反派",
+   "priority": 2,
+   "aliases": [
+    "Children of Thanos"
+   ],
+   "note": "灭霸麾下精英战队；电影称“灭霸之子”。"
+  },
+  {
+   "id": "V-093",
+   "en": "Ebony Maw",
+   "zh": "乌木喉",
+   "alt_zh": [],
+   "category": "反派",
+   "priority": 2,
+   "aliases": [],
+   "note": "黑暗教团成员。"
+  },
+  {
+   "id": "V-094",
+   "en": "Cull Obsidian",
+   "zh": "黑矮星",
+   "alt_zh": [],
+   "category": "反派",
+   "priority": 2,
+   "aliases": [
+    "Black Dwarf"
+   ],
+   "note": "漫画原名 Black Dwarf（黑矮星）。"
+  },
+  {
+   "id": "V-095",
+   "en": "Corvus Glaive",
+   "zh": "亡刃将军",
+   "alt_zh": [
+    "亡刃"
+   ],
+   "category": "反派",
+   "priority": 2,
+   "aliases": [],
+   "note": "黑暗教团成员。"
+  },
+  {
+   "id": "V-096",
+   "en": "Proxima Midnight",
+   "zh": "暗夜比邻星",
+   "alt_zh": [
+    "午夜比邻星"
+   ],
+   "category": "反派",
+   "priority": 2,
+   "aliases": [],
+   "note": "黑暗教团成员。"
+  },
+  {
+   "id": "V-097",
+   "en": "Ego the Living Planet",
+   "zh": "活体星球伊戈",
+   "alt_zh": [
+    "伊戈",
+    "自我（Ego）"
+   ],
+   "category": "反派",
+   "priority": 3,
+   "aliases": [
+    "Ego"
+   ],
+   "note": "电影《银河护卫队2》译“伊戈”；漫画为活体星球。"
+  },
+  {
+   "id": "V-098",
+   "en": "High Evolutionary",
+   "zh": "至高进化",
+   "alt_zh": [
+    "高等进化者"
+   ],
+   "category": "反派",
+   "priority": 2,
+   "aliases": [
+    "Herbert Wyndham"
+   ],
+   "note": "本名赫伯特·温德姆。"
+  },
+  {
+   "id": "V-099",
+   "en": "Mister Hyde",
+   "zh": "海德先生",
+   "alt_zh": [
+    "海德博士"
+   ],
+   "category": "反派",
+   "priority": 3,
+   "aliases": [
+    "Calvin Zabo"
+   ],
+   "note": "本名卡尔文·扎博。"
+  },
+  {
+   "id": "V-100",
+   "en": "Crimson Dynamo",
+   "zh": "绯红机甲",
+   "alt_zh": [
+    "红色机甲"
+   ],
+   "category": "反派",
+   "priority": 3,
+   "aliases": [],
+   "note": "钢铁侠的苏联对手。"
+  },
+  {
+   "id": "V-101",
+   "en": "Titanium Man",
+   "zh": "钛人",
+   "alt_zh": [
+    "钛金属人"
+   ],
+   "category": "反派",
+   "priority": 3,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "V-102",
+   "en": "Whirlwind",
+   "zh": "旋风",
+   "alt_zh": [],
+   "category": "反派",
+   "priority": 3,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "V-103",
+   "en": "Radioactive Man",
+   "zh": "放射性人",
+   "alt_zh": [
+    "辐射人"
+   ],
+   "category": "反派",
+   "priority": 3,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "V-104",
+   "en": "Living Laser",
+   "zh": "活体激光",
+   "alt_zh": [],
+   "category": "反派",
+   "priority": 3,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "V-105",
+   "en": "Count Nefaria",
+   "zh": "内法利亚伯爵",
+   "alt_zh": [
+    "内法里亚伯爵"
+   ],
+   "category": "反派",
+   "priority": 3,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "V-106",
+   "en": "Fin Fang Foom",
+   "zh": "非凡龙",
+   "alt_zh": [],
+   "category": "反派",
+   "priority": 3,
+   "aliases": [],
+   "note": "漫威经典巨龙。"
+  },
+  {
+   "id": "V-107",
+   "en": "Dormammu",
+   "zh": "多玛姆",
+   "alt_zh": [],
+   "category": "反派",
+   "priority": 1,
+   "aliases": [],
+   "note": "黑暗维度统治者，奇异博士宿敌。"
+  },
+  {
+   "id": "V-108",
+   "en": "Baron Mordo",
+   "zh": "莫度男爵",
+   "alt_zh": [
+    "卡尔·莫度"
+   ],
+   "category": "反派",
+   "priority": 2,
+   "aliases": [
+    "Karl Mordo"
+   ],
+   "note": "本名卡尔·莫度。"
+  },
+  {
+   "id": "V-109",
+   "en": "Kaecilius",
+   "zh": "卡西利亚斯",
+   "alt_zh": [],
+   "category": "反派",
+   "priority": 3,
+   "aliases": [],
+   "note": "多玛姆的追随者。"
+  },
+  {
+   "id": "V-110",
+   "en": "Mephisto",
+   "zh": "墨菲斯托",
+   "alt_zh": [
+    "梅菲斯特"
+   ],
+   "category": "反派",
+   "priority": 2,
+   "aliases": [],
+   "note": "地狱维度领主；大陆常译“墨菲斯托”。"
+  },
+  {
+   "id": "V-111",
+   "en": "Blackheart",
+   "zh": "黑心魔",
+   "alt_zh": [
+    "黑心"
+   ],
+   "category": "反派",
+   "priority": 3,
+   "aliases": [],
+   "note": "墨菲斯托之子。"
+  },
+  {
+   "id": "V-112",
+   "en": "Nightmare",
+   "zh": "梦魇",
+   "alt_zh": [
+    "噩梦（直译）"
+   ],
+   "category": "反派",
+   "priority": 3,
+   "aliases": [],
+   "note": "梦境维度领主。"
+  },
+  {
+   "id": "V-113",
+   "en": "Shuma-Gorath",
+   "zh": "舒玛-戈拉斯",
+   "alt_zh": [
+    "舒马-戈拉斯"
+   ],
+   "category": "反派",
+   "priority": 3,
+   "aliases": [],
+   "note": "克苏鲁风格的古神。"
+  },
+  {
+   "id": "V-114",
+   "en": "Umar",
+   "zh": "乌玛尔",
+   "alt_zh": [],
+   "category": "反派",
+   "priority": 3,
+   "aliases": [],
+   "note": "多玛姆的妹妹。"
+  },
+  {
+   "id": "V-115",
+   "en": "Morgan le Fay",
+   "zh": "摩根·勒菲",
+   "alt_zh": [
+    "摩根勒菲"
+   ],
+   "category": "反派",
+   "priority": 3,
+   "aliases": [],
+   "note": "亚瑟王传说中的女巫。"
+  },
+  {
+   "id": "V-116",
+   "en": "Wolfgang von Strucker",
+   "zh": "沃尔夫冈·冯·斯特拉克",
+   "alt_zh": [
+    "斯特拉克男爵"
+   ],
+   "category": "反派",
+   "priority": 3,
+   "aliases": [
+    "Baron Strucker"
+   ],
+   "note": "九头蛇首领，斯特拉克男爵。"
+  },
+  {
+   "id": "V-117",
+   "en": "Viper",
+   "zh": "蝰蛇",
+   "alt_zh": [
+    "毒蛇"
+   ],
+   "category": "反派",
+   "priority": 3,
+   "aliases": [
+    "Madame Hydra",
+    "Ophelia Sarkissian"
+   ],
+   "note": "九头蛇夫人，本名奥菲莉亚·萨尔基相。"
+  },
+  {
+   "id": "V-118",
+   "en": "Madame Hydra",
+   "zh": "九头蛇夫人",
+   "alt_zh": [],
+   "category": "反派",
+   "priority": 2,
+   "aliases": [
+    "Viper"
+   ],
+   "note": "常见为蝰蛇（Viper）的化名；不同时期有不同使用者。"
+  },
+  {
+   "id": "V-119",
+   "en": "Doctor Faustus",
+   "zh": "浮士德博士",
+   "alt_zh": [],
+   "category": "反派",
+   "priority": 3,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "V-120",
+   "en": "Mister Fear",
+   "zh": "恐惧先生",
+   "alt_zh": [],
+   "category": "反派",
+   "priority": 3,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "V-121",
+   "en": "Grey Gargoyle",
+   "zh": "灰石像鬼",
+   "alt_zh": [],
+   "category": "反派",
+   "priority": 3,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "V-122",
+   "en": "Absorbing Man",
+   "zh": "吸收人",
+   "alt_zh": [],
+   "category": "反派",
+   "priority": 3,
+   "aliases": [
+    "Carl Creel"
+   ],
+   "note": "本名卡尔·克里尔。"
+  },
+  {
+   "id": "V-123",
+   "en": "Titania",
+   "zh": "泰坦尼亚",
+   "alt_zh": [
+    "泰坦妮亚"
+   ],
+   "category": "反派",
+   "priority": 3,
+   "aliases": [],
+   "note": "吸收人之妻。"
+  },
+  {
+   "id": "V-124",
+   "en": "Wrecker",
+   "zh": "破坏者",
+   "alt_zh": [],
+   "category": "反派",
+   "priority": 3,
+   "aliases": [],
+   "note": "拆迁队（Wrecking Crew）首领。"
+  },
+  {
+   "id": "V-125",
+   "en": "Enchantress",
+   "zh": "魅惑女巫",
+   "alt_zh": [
+    "妖姬"
+   ],
+   "category": "反派",
+   "priority": 2,
+   "aliases": [
+    "Amora"
+   ],
+   "note": "本名阿莫拉，阿斯加德女巫。"
+  },
+  {
+   "id": "V-126",
+   "en": "Executioner",
+   "zh": "刽子手",
+   "alt_zh": [
+    "行刑者"
+   ],
+   "category": "反派",
+   "priority": 3,
+   "aliases": [
+    "Skurge"
+   ],
+   "note": "本名斯库尔格，魅惑女巫的追随者。"
+  },
+  {
+   "id": "V-127",
+   "en": "Destroyer",
+   "zh": "毁灭者",
+   "alt_zh": [
+    "毁灭者装甲"
+   ],
+   "category": "反派",
+   "priority": 3,
+   "aliases": [],
+   "note": "奥丁打造的阿斯加德毁灭装甲。"
+  },
+  {
+   "id": "V-128",
+   "en": "Gorr the God Butcher",
+   "zh": "屠神者格尔",
+   "alt_zh": [
+    "屠神者戈尔"
+   ],
+   "category": "反派",
+   "priority": 2,
+   "aliases": [
+    "Gorr"
+   ],
+   "note": "《雷神索尔》反派，持有全黑死灵剑。"
+  },
+  {
+   "id": "V-129",
+   "en": "Knull",
+   "zh": "纳尔",
+   "alt_zh": [
+    "努尔（台）"
+   ],
+   "category": "反派",
+   "priority": 2,
+   "aliases": [
+    "King in Black"
+   ],
+   "note": "共生体之神，《黑衣之王》反派。"
+  },
+  {
+   "id": "V-130",
+   "en": "Chasm",
+   "zh": "深渊",
+   "alt_zh": [
+    "裂隙"
+   ],
+   "category": "反派",
+   "priority": 2,
+   "aliases": [
+    "Ben Reilly"
+   ],
+   "note": "本·莱利黑化后的身份（《暗网》）；中文译名尚未统一，常见“深渊”“裂隙”。"
+  },
+  {
+   "id": "V-131",
+   "en": "Madelyne Pryor",
+   "zh": "玛德琳·普赖尔",
+   "alt_zh": [
+    "麦德琳·普莱尔"
+   ],
+   "category": "反派",
+   "priority": 2,
+   "aliases": [
+    "Goblin Queen",
+    "Red Queen"
+   ],
+   "note": "琴·葛蕾的克隆体、电索之母；黑化身份“哥布林女王/红皇后”。"
+  },
+  {
+   "id": "V-132",
+   "en": "Goblin Queen",
+   "zh": "哥布林女王",
+   "alt_zh": [
+    "红皇后（Red Queen）"
+   ],
+   "category": "反派",
+   "priority": 2,
+   "aliases": [
+    "Madelyne Pryor"
+   ],
+   "note": "玛德琳·普赖尔的黑化身份。"
+  },
+  {
+   "id": "V-133",
+   "en": "S'ym",
+   "zh": "西姆",
+   "alt_zh": [],
+   "category": "反派",
+   "priority": 3,
+   "aliases": [],
+   "note": "地狱边境的恶魔。"
+  },
+  {
+   "id": "V-134",
+   "en": "The Hood",
+   "zh": "兜帽",
+   "alt_zh": [
+    "兜帽客"
+   ],
+   "category": "反派",
+   "priority": 3,
+   "aliases": [
+    "Parker Robbins"
+   ],
+   "note": "本名帕克·罗宾斯。"
+  },
+  {
+   "id": "V-135",
+   "en": "Typhoid Mary",
+   "zh": "伤寒玛丽",
+   "alt_zh": [],
+   "category": "反派",
+   "priority": 3,
+   "aliases": [
+    "Mary Walker"
+   ],
+   "note": "夜魔侠反派。"
+  },
+  {
+   "id": "V-136",
+   "en": "Hammerhead",
+   "zh": "锤头",
+   "alt_zh": [],
+   "category": "反派",
+   "priority": 3,
+   "aliases": [],
+   "note": "金并麾下黑帮头目。"
+  },
+  {
+   "id": "V-137",
+   "en": "Owl",
+   "zh": "猫头鹰",
+   "alt_zh": [],
+   "category": "反派",
+   "priority": 3,
+   "aliases": [],
+   "note": "地狱厨房黑帮头目。"
+  },
+  {
+   "id": "V-138",
+   "en": "Killmonger",
+   "zh": "基尔蒙格",
+   "alt_zh": [
+    "克尔芒戈",
+    "艾瑞克·基尔蒙格"
+   ],
+   "category": "反派",
+   "priority": 2,
+   "aliases": [
+    "Erik Killmonger",
+    "N'Jadaka"
+   ],
+   "note": "本名恩贾达卡，瓦坎达流亡者。"
+  },
+  {
+   "id": "V-139",
+   "en": "Ulysses Klaue",
+   "zh": "尤利西斯·克劳",
+   "alt_zh": [],
+   "category": "反派",
+   "priority": 2,
+   "aliases": [
+    "Klaw"
+   ],
+   "note": "又名“克劳”（Klaw），军火商。"
+  },
+  {
+   "id": "V-140",
+   "en": "Sin",
+   "zh": "原罪",
+   "alt_zh": [
+    "辛（音译）",
+    "罪"
+   ],
+   "category": "反派",
+   "priority": 3,
+   "aliases": [],
+   "note": "红骷髅之女；在《秘密帝国》相关剧情中登场，亦译“原罪”。"
+  },
+  {
+   "id": "V-141",
+   "en": "Hydra Supreme",
+   "zh": "九头蛇至尊",
+   "alt_zh": [
+    "九头蛇至高领袖"
+   ],
+   "category": "反派",
+   "priority": 3,
+   "aliases": [],
+   "note": "《秘密帝国》中九头蛇版史蒂夫·罗杰斯的称号。"
+  },
+  {
+   "id": "V-142",
+   "en": "Supreme Leader",
+   "zh": "至高领袖",
+   "alt_zh": [
+    "最高领袖"
+   ],
+   "category": "反派",
+   "priority": 3,
+   "aliases": [
+    "Hydra Supreme"
+   ],
+   "note": "《秘密帝国》中九头蛇版美国队长的头衔；现有流水线使用“至高领袖”。"
+  },
+  {
+   "id": "V-143",
+   "en": "Taskmaster",
+   "zh": "模仿大师",
+   "alt_zh": [
+    "模仿者"
+   ],
+   "category": "反派",
+   "priority": 2,
+   "aliases": [
+    "Tony Masters"
+   ],
+   "note": "本名托尼·马斯特斯；雇佣兵，常为反派。"
+  },
+  {
+   "id": "V-144",
+   "en": "Tombstone",
+   "zh": "墓碑",
+   "alt_zh": [],
+   "category": "反派",
+   "priority": 3,
+   "aliases": [],
+   "note": "蜘蛛侠/夜魔侠反派。"
+  },
+  {
+   "id": "V-145",
+   "en": "Morlun",
+   "zh": "莫伦",
+   "alt_zh": [],
+   "category": "反派",
+   "priority": 3,
+   "aliases": [],
+   "note": "蜘蛛侠宿敌，继承者家族成员。"
+  },
+  {
+   "id": "V-146",
+   "en": "Inheritors",
+   "zh": "继承者",
+   "alt_zh": [],
+   "category": "反派",
+   "priority": 3,
+   "aliases": [],
+   "note": "蜘蛛宇宙反派家族，以吞噬蜘蛛图腾能量为生。"
+  },
+  {
+   "id": "V-147",
+   "en": "Shocker",
+   "zh": "震动人",
+   "alt_zh": [
+    "震荡人"
+   ],
+   "category": "反派",
+   "priority": 3,
+   "aliases": [
+    "Herman Schultz"
+   ],
+   "note": "本名赫尔曼·舒尔茨。"
+  },
+  {
+   "id": "V-148",
+   "en": "Uranos",
+   "zh": "乌拉诺斯",
+   "alt_zh": [],
+   "category": "反派",
+   "priority": 3,
+   "aliases": [],
+   "note": "永恒族成员，《A.X.E.：审判日》关键角色。"
+  },
+  {
+   "id": "V-149",
+   "en": "Requiem",
+   "zh": "安魂曲",
+   "alt_zh": [],
+   "category": "反派",
+   "priority": 3,
+   "aliases": [
+    "Gamora"
+   ],
+   "note": "《无限战争》（2018）中卡魔拉的化名，手持无限宝石。"
+  },
+  {
+   "id": "V-150",
+   "en": "Agatha Harkness",
+   "zh": "阿加莎·哈克尼斯",
+   "alt_zh": [
+    "阿加莎（简称）"
+   ],
+   "category": "反派",
+   "priority": 2,
+   "aliases": [
+    "Agatha"
+   ],
+   "note": "塞勒姆女巫，绯红女巫的导师，亦正亦邪；《混沌之争》核心人物。"
+  },
+  {
+   "id": "V-151",
+   "en": "Dracula",
+   "zh": "德古拉",
+   "alt_zh": [],
+   "category": "反派",
+   "priority": 2,
+   "aliases": [],
+   "note": "漫威吸血鬼之王，《血猎》相关。"
+  },
+  {
+   "id": "V-152",
+   "en": "Varnae",
+   "zh": "瓦尔纳",
+   "alt_zh": [],
+   "category": "反派",
+   "priority": 3,
+   "aliases": [],
+   "note": "漫威设定中的第一位吸血鬼，德古拉的前任吸血鬼领主；中文译名未统一。"
+  },
+  {
+   "id": "V-153",
+   "en": "The Maker",
+   "zh": "造物主",
+   "alt_zh": [],
+   "category": "反派",
+   "priority": 3,
+   "aliases": [
+    "Reed Richards"
+   ],
+   "note": "终极宇宙（Earth-1610）的里德·理查兹，后成为反派/反英雄。"
+  },
+  {
+   "id": "V-154",
+   "en": "Exodus",
+   "zh": "出埃及记",
+   "alt_zh": [
+    "埃克索德斯（音译）"
+   ],
+   "category": "反派",
+   "priority": 3,
+   "aliases": [
+    "Bennet du Paris"
+   ],
+   "note": "本名贝内特·杜巴黎，克拉科寂静议会成员；代号直译自《出埃及记》，中文译名不统一。"
+  },
+  {
+   "id": "V-155",
+   "en": "Omega Sentinel",
+   "zh": "欧米伽哨兵",
+   "alt_zh": [],
+   "category": "反派",
+   "priority": 3,
+   "aliases": [
+    "Karima Shapandar"
+   ],
+   "note": "卡里玛·沙潘达被改造后的形态；奥奇斯高层。"
+  },
+  {
+   "id": "T-001",
+   "en": "Avengers",
+   "zh": "复仇者联盟",
+   "alt_zh": [
+    "复仇者（简称）"
+   ],
+   "category": "团队与组织",
+   "priority": 1,
+   "aliases": [],
+   "note": "团队全称用“复仇者联盟”，叙述/对白中可简称“复仇者”；亦为刊名。"
+  },
+  {
+   "id": "T-002",
+   "en": "New Avengers",
+   "zh": "新复仇者",
+   "alt_zh": [],
+   "category": "团队与组织",
+   "priority": 2,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "T-003",
+   "en": "Mighty Avengers",
+   "zh": "强大复仇者",
+   "alt_zh": [],
+   "category": "团队与组织",
+   "priority": 3,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "T-004",
+   "en": "Secret Avengers",
+   "zh": "秘密复仇者",
+   "alt_zh": [],
+   "category": "团队与组织",
+   "priority": 2,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "T-005",
+   "en": "Young Avengers",
+   "zh": "少年复仇者",
+   "alt_zh": [],
+   "category": "团队与组织",
+   "priority": 2,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "T-006",
+   "en": "Dark Avengers",
+   "zh": "黑暗复仇者",
+   "alt_zh": [],
+   "category": "团队与组织",
+   "priority": 2,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "T-007",
+   "en": "West Coast Avengers",
+   "zh": "西海岸复仇者",
+   "alt_zh": [],
+   "category": "团队与组织",
+   "priority": 3,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "T-008",
+   "en": "Great Lakes Avengers",
+   "zh": "大湖复仇者",
+   "alt_zh": [],
+   "category": "团队与组织",
+   "priority": 3,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "T-009",
+   "en": "Avengers Unity Squad",
+   "zh": "复仇者团结小队",
+   "alt_zh": [
+    "团结小队"
+   ],
+   "category": "团队与组织",
+   "priority": 2,
+   "aliases": [],
+   "note": "《非凡复仇者》中的复仇者分队；现有流水线简称“团结小队”。"
+  },
+  {
+   "id": "T-010",
+   "en": "Uncanny Avengers",
+   "zh": "非凡复仇者",
+   "alt_zh": [],
+   "category": "团队与组织",
+   "priority": 2,
+   "aliases": [],
+   "note": "复仇者与X战警混编团队；亦为刊名。"
+  },
+  {
+   "id": "T-011",
+   "en": "S.H.I.E.L.D.",
+   "zh": "神盾局",
+   "alt_zh": [],
+   "category": "团队与组织",
+   "priority": 1,
+   "aliases": [
+    "SHIELD"
+   ],
+   "note": "全称 Strategic Homeland Intervention, Enforcement and Logistics Division；电影全称“国土战略防御攻击与后勤保障局”。不要音译成“盾牌”。"
+  },
+  {
+   "id": "T-012",
+   "en": "S.W.O.R.D.",
+   "zh": "天剑局",
+   "alt_zh": [],
+   "category": "团队与组织",
+   "priority": 2,
+   "aliases": [
+    "SWORD"
+   ],
+   "note": "全称 Sentient World Observation and Response Department，负责外星及变种人事务。"
+  },
+  {
+   "id": "T-013",
+   "en": "H.Y.D.R.A.",
+   "zh": "九头蛇",
+   "alt_zh": [
+    "海德拉（音译）"
+   ],
+   "category": "团队与组织",
+   "priority": 1,
+   "aliases": [
+    "HYDRA",
+    "Hydra"
+   ],
+   "note": "漫威经典反派组织；口号 Hail Hydra 译“九头蛇万岁”。"
+  },
+  {
+   "id": "T-014",
+   "en": "A.I.M.",
+   "zh": "先锋科技",
+   "alt_zh": [
+    "高级理念机械（直译）"
+   ],
+   "category": "团队与组织",
+   "priority": 2,
+   "aliases": [
+    "AIM"
+   ],
+   "note": "全称 Advanced Idea Mechanics；常见译名“先锋科技”。"
+  },
+  {
+   "id": "T-015",
+   "en": "Leviathan",
+   "zh": "利维坦",
+   "alt_zh": [],
+   "category": "团队与组织",
+   "priority": 3,
+   "aliases": [],
+   "note": "苏联秘密情报机构，在《秘密帝国》等故事中登场。"
+  },
+  {
+   "id": "T-016",
+   "en": "Winter Guard",
+   "zh": "冬日卫队",
+   "alt_zh": [],
+   "category": "团队与组织",
+   "priority": 3,
+   "aliases": [],
+   "note": "俄罗斯超级英雄团队。"
+  },
+  {
+   "id": "T-017",
+   "en": "Soviet Super-Soldiers",
+   "zh": "苏联超级士兵",
+   "alt_zh": [
+    "苏联超级战士队"
+   ],
+   "category": "团队与组织",
+   "priority": 3,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "T-018",
+   "en": "Alpha Flight",
+   "zh": "阿尔法飞行队",
+   "alt_zh": [
+    "阿尔法战队"
+   ],
+   "category": "团队与组织",
+   "priority": 3,
+   "aliases": [],
+   "note": "加拿大超级英雄团队。"
+  },
+  {
+   "id": "T-019",
+   "en": "Damage Control",
+   "zh": "伤害控制公司",
+   "alt_zh": [
+    "损害控制公司"
+   ],
+   "category": "团队与组织",
+   "priority": 3,
+   "aliases": [],
+   "note": "负责超级英雄战斗后的重建与善后。"
+  },
+  {
+   "id": "T-020",
+   "en": "Roxxon",
+   "zh": "罗克森",
+   "alt_zh": [
+    "罗克森石油公司"
+   ],
+   "category": "团队与组织",
+   "priority": 3,
+   "aliases": [],
+   "note": "Roxxon Energy Corporation，漫威虚构能源巨头。"
+  },
+  {
+   "id": "T-021",
+   "en": "Oscorp",
+   "zh": "奥斯本集团",
+   "alt_zh": [
+    "奥斯本企业"
+   ],
+   "category": "团队与组织",
+   "priority": 2,
+   "aliases": [],
+   "note": "诺曼·奥斯本的公司。"
+  },
+  {
+   "id": "T-022",
+   "en": "Stark Industries",
+   "zh": "斯塔克工业",
+   "alt_zh": [],
+   "category": "团队与组织",
+   "priority": 2,
+   "aliases": [],
+   "note": "托尼·斯塔克的公司。"
+  },
+  {
+   "id": "T-023",
+   "en": "Hammer Industries",
+   "zh": "汉默工业",
+   "alt_zh": [],
+   "category": "团队与组织",
+   "priority": 3,
+   "aliases": [],
+   "note": "贾斯汀·汉默的公司。"
+  },
+  {
+   "id": "T-024",
+   "en": "Pym Technologies",
+   "zh": "皮姆科技",
+   "alt_zh": [],
+   "category": "团队与组织",
+   "priority": 3,
+   "aliases": [],
+   "note": "汉克·皮姆的公司。"
+  },
+  {
+   "id": "T-025",
+   "en": "Future Foundation",
+   "zh": "未来基金会",
+   "alt_zh": [],
+   "category": "团队与组织",
+   "priority": 3,
+   "aliases": [],
+   "note": "神奇四侠相关科学与慈善组织。"
+  },
+  {
+   "id": "T-026",
+   "en": "Fantastic Four",
+   "zh": "神奇四侠",
+   "alt_zh": [],
+   "category": "团队与组织",
+   "priority": 1,
+   "aliases": [
+    "FF"
+   ],
+   "note": "团队亦为刊名。"
+  },
+  {
+   "id": "T-027",
+   "en": "Guardians of the Galaxy",
+   "zh": "银河护卫队",
+   "alt_zh": [],
+   "category": "团队与组织",
+   "priority": 1,
+   "aliases": [],
+   "note": "团队亦为刊名。"
+  },
+  {
+   "id": "T-028",
+   "en": "Nova Corps",
+   "zh": "新星军团",
+   "alt_zh": [],
+   "category": "团队与组织",
+   "priority": 2,
+   "aliases": [],
+   "note": "山达尔星的宇宙维和部队。"
+  },
+  {
+   "id": "T-029",
+   "en": "Ravagers",
+   "zh": "掠夺者",
+   "alt_zh": [],
+   "category": "团队与组织",
+   "priority": 3,
+   "aliases": [],
+   "note": "勇度率领的太空海盗团；与 X战警反派“Marauders（掠夺者）”中文同译，靠语境区分。"
+  },
+  {
+   "id": "T-030",
+   "en": "Kree Empire",
+   "zh": "克里帝国",
+   "alt_zh": [],
+   "category": "团队与组织",
+   "priority": 2,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "T-031",
+   "en": "Skrull Empire",
+   "zh": "斯克鲁帝国",
+   "alt_zh": [
+    "斯库鲁帝国"
+   ],
+   "category": "团队与组织",
+   "priority": 2,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "T-032",
+   "en": "Kree-Skrull Alliance",
+   "zh": "克里-斯克鲁同盟",
+   "alt_zh": [],
+   "category": "团队与组织",
+   "priority": 2,
+   "aliases": [],
+   "note": "《帝国》（Empyre）中由小浩克促成的联盟。"
+  },
+  {
+   "id": "T-033",
+   "en": "Shi'ar Empire",
+   "zh": "希阿帝国",
+   "alt_zh": [],
+   "category": "团队与组织",
+   "priority": 2,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "T-034",
+   "en": "Inhuman Royal Family",
+   "zh": "异人王族",
+   "alt_zh": [
+    "异人族王室"
+   ],
+   "category": "团队与组织",
+   "priority": 2,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "T-035",
+   "en": "Illuminati",
+   "zh": "光明会",
+   "alt_zh": [],
+   "category": "团队与组织",
+   "priority": 2,
+   "aliases": [],
+   "note": "由钢铁侠、奇异博士、X教授等领袖组成的秘密组织。"
+  },
+  {
+   "id": "T-036",
+   "en": "Defenders",
+   "zh": "捍卫者联盟",
+   "alt_zh": [
+    "捍卫者"
+   ],
+   "category": "团队与组织",
+   "priority": 2,
+   "aliases": [],
+   "note": "亦为刊名。"
+  },
+  {
+   "id": "T-037",
+   "en": "Heroes for Hire",
+   "zh": "雇佣英雄",
+   "alt_zh": [],
+   "category": "团队与组织",
+   "priority": 3,
+   "aliases": [],
+   "note": "卢克·凯奇与铁拳等人的雇佣英雄团队。"
+  },
+  {
+   "id": "T-038",
+   "en": "Midnight Sons",
+   "zh": "午夜之子",
+   "alt_zh": [
+    "暗夜之子"
+   ],
+   "category": "团队与组织",
+   "priority": 2,
+   "aliases": [],
+   "note": "奇异博士、恶灵骑士、刀锋战士等组成的超自然英雄团队。"
+  },
+  {
+   "id": "T-039",
+   "en": "Howling Commandos",
+   "zh": "嚎叫突击队",
+   "alt_zh": [
+    "咆哮突击队"
+   ],
+   "category": "团队与组织",
+   "priority": 3,
+   "aliases": [],
+   "note": "尼克·弗瑞的二战部队；电影译名有“嚎叫突击队”。"
+  },
+  {
+   "id": "T-040",
+   "en": "Invaders",
+   "zh": "侵略者",
+   "alt_zh": [
+    "入侵者"
+   ],
+   "category": "团队与组织",
+   "priority": 3,
+   "aliases": [],
+   "note": "二战时期的英雄团队；因“侵略者”含贬义，部分译作“入侵者”。"
+  },
+  {
+   "id": "T-041",
+   "en": "Thunderbolts",
+   "zh": "雷霆特工队",
+   "alt_zh": [
+    "雷霆特攻队（电影译名）"
+   ],
+   "category": "团队与组织",
+   "priority": 2,
+   "aliases": [],
+   "note": "前身为反派伪装英雄的团队；电影《雷霆特攻队*》。"
+  },
+  {
+   "id": "T-042",
+   "en": "Masters of Evil",
+   "zh": "邪恶大师",
+   "alt_zh": [],
+   "category": "团队与组织",
+   "priority": 3,
+   "aliases": [],
+   "note": "复仇者宿敌组成的反派团队。"
+  },
+  {
+   "id": "T-043",
+   "en": "Lethal Legion",
+   "zh": "致命军团",
+   "alt_zh": [],
+   "category": "团队与组织",
+   "priority": 3,
+   "aliases": [],
+   "note": "反派团队。"
+  },
+  {
+   "id": "T-044",
+   "en": "Squadron Supreme",
+   "zh": "至高中队",
+   "alt_zh": [],
+   "category": "团队与组织",
+   "priority": 3,
+   "aliases": [],
+   "note": "漫威多元宇宙中的“正义联盟”对应团队。"
+  },
+  {
+   "id": "T-045",
+   "en": "The Ultimates",
+   "zh": "终极战队",
+   "alt_zh": [],
+   "category": "团队与组织",
+   "priority": 2,
+   "aliases": [],
+   "note": "终极宇宙版复仇者；2015年主宇宙亦有同名团队。"
+  },
+  {
+   "id": "T-046",
+   "en": "Champions",
+   "zh": "冠军小队",
+   "alt_zh": [
+    "冠军"
+   ],
+   "category": "团队与组织",
+   "priority": 3,
+   "aliases": [],
+   "note": "由惊奇少女、蜘蛛侠迈尔斯等少年英雄组成的团队。"
+  },
+  {
+   "id": "T-047",
+   "en": "Runaways",
+   "zh": "离家童盟",
+   "alt_zh": [
+    "逃亡童盟"
+   ],
+   "category": "团队与组织",
+   "priority": 3,
+   "aliases": [],
+   "note": "发现父母是反派的少年英雄团队。"
+  },
+  {
+   "id": "T-048",
+   "en": "New Warriors",
+   "zh": "新勇士",
+   "alt_zh": [],
+   "category": "团队与组织",
+   "priority": 3,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "T-049",
+   "en": "The Hand",
+   "zh": "手合会",
+   "alt_zh": [
+    "手会"
+   ],
+   "category": "团队与组织",
+   "priority": 2,
+   "aliases": [],
+   "note": "忍者刺客组织，夜魔侠与金刚狼的宿敌。"
+  },
+  {
+   "id": "T-050",
+   "en": "Hellfire Club",
+   "zh": "地狱火俱乐部",
+   "alt_zh": [],
+   "category": "团队与组织",
+   "priority": 2,
+   "aliases": [],
+   "note": "精英秘密社团，内圈设黑王、白皇后等头衔。"
+  },
+  {
+   "id": "T-051",
+   "en": "Hellfire Trading Company",
+   "zh": "地狱火贸易公司",
+   "alt_zh": [],
+   "category": "团队与组织",
+   "priority": 3,
+   "aliases": [],
+   "note": "克拉科时代地狱火俱乐部转型的企业。"
+  },
+  {
+   "id": "T-052",
+   "en": "X-Men",
+   "zh": "X战警",
+   "alt_zh": [],
+   "category": "团队与组织",
+   "priority": 1,
+   "aliases": [],
+   "note": "保留字母 X，后接“战警”；亦为刊名。"
+  },
+  {
+   "id": "T-053",
+   "en": "X-Force",
+   "zh": "X特攻队",
+   "alt_zh": [],
+   "category": "团队与组织",
+   "priority": 2,
+   "aliases": [],
+   "note": "X战警的黑色行动分队；亦为刊名。"
+  },
+  {
+   "id": "T-054",
+   "en": "X-Factor",
+   "zh": "X因子",
+   "alt_zh": [],
+   "category": "团队与组织",
+   "priority": 2,
+   "aliases": [],
+   "note": "X战警相关团队；亦为刊名。"
+  },
+  {
+   "id": "T-055",
+   "en": "New Mutants",
+   "zh": "新变种人",
+   "alt_zh": [],
+   "category": "团队与组织",
+   "priority": 2,
+   "aliases": [],
+   "note": "亦为刊名。"
+  },
+  {
+   "id": "T-056",
+   "en": "Generation X",
+   "zh": "X世代",
+   "alt_zh": [],
+   "category": "团队与组织",
+   "priority": 3,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "T-057",
+   "en": "Excalibur",
+   "zh": "神剑",
+   "alt_zh": [],
+   "category": "团队与组织",
+   "priority": 2,
+   "aliases": [],
+   "note": "英国版X战警分队；亦为刊名。"
+  },
+  {
+   "id": "T-058",
+   "en": "Exiles",
+   "zh": "流亡者",
+   "alt_zh": [],
+   "category": "团队与组织",
+   "priority": 3,
+   "aliases": [],
+   "note": "穿梭多元宇宙的X战警团队。"
+  },
+  {
+   "id": "T-059",
+   "en": "X-Corporation",
+   "zh": "X公司",
+   "alt_zh": [],
+   "category": "团队与组织",
+   "priority": 3,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "T-060",
+   "en": "Xavier Institute",
+   "zh": "泽维尔学院",
+   "alt_zh": [
+    "泽维尔天才少年学校"
+   ],
+   "category": "团队与组织",
+   "priority": 2,
+   "aliases": [],
+   "note": "全称 Xavier's School for Gifted Youngsters。"
+  },
+  {
+   "id": "T-061",
+   "en": "Xavier's School for Gifted Youngsters",
+   "zh": "泽维尔天才少年学校",
+   "alt_zh": [
+    "泽维尔学院"
+   ],
+   "category": "团队与组织",
+   "priority": 2,
+   "aliases": [
+    "Xavier Institute"
+   ],
+   "note": ""
+  },
+  {
+   "id": "T-062",
+   "en": "Brotherhood of Evil Mutants",
+   "zh": "邪恶变种人兄弟会",
+   "alt_zh": [],
+   "category": "团队与组织",
+   "priority": 2,
+   "aliases": [],
+   "note": "万磁王创立的变种人团队。"
+  },
+  {
+   "id": "T-063",
+   "en": "Brotherhood of Mutants",
+   "zh": "变种人兄弟会",
+   "alt_zh": [],
+   "category": "团队与组织",
+   "priority": 2,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "T-064",
+   "en": "Marauders",
+   "zh": "掠夺者",
+   "alt_zh": [],
+   "category": "团队与组织",
+   "priority": 3,
+   "aliases": [],
+   "note": "凶兆先生麾下的变种人雇佣兵；与银河护卫队相关“Ravagers（掠夺者）”中文同译，靠语境区分。"
+  },
+  {
+   "id": "T-065",
+   "en": "Purifiers",
+   "zh": "净化者",
+   "alt_zh": [],
+   "category": "团队与组织",
+   "priority": 3,
+   "aliases": [],
+   "note": "极端反变种人宗教组织。"
+  },
+  {
+   "id": "T-066",
+   "en": "Friends of Humanity",
+   "zh": "人类之友",
+   "alt_zh": [],
+   "category": "团队与组织",
+   "priority": 3,
+   "aliases": [],
+   "note": "反变种人政治组织。"
+  },
+  {
+   "id": "T-067",
+   "en": "Weapon X",
+   "zh": "X武器",
+   "alt_zh": [
+    "X武器计划"
+   ],
+   "category": "团队与组织",
+   "priority": 2,
+   "aliases": [],
+   "note": "变种人人体实验计划/组织，金刚狼的起源。"
+  },
+  {
+   "id": "T-068",
+   "en": "Orchis",
+   "zh": "奥奇斯",
+   "alt_zh": [
+    "兰花（直译，少用）"
+   ],
+   "category": "团队与组织",
+   "priority": 2,
+   "aliases": [],
+   "note": "克拉科时代反变种人组织，由神盾局、天剑局、A.I.M.、九头蛇等机构叛离人员组成。"
+  },
+  {
+   "id": "T-069",
+   "en": "Quiet Council",
+   "zh": "寂静议会",
+   "alt_zh": [
+    "宁静议会"
+   ],
+   "category": "团队与组织",
+   "priority": 2,
+   "aliases": [],
+   "note": "克拉科时代的变种人统治机构（Krakoa era）。"
+  },
+  {
+   "id": "T-070",
+   "en": "The Five",
+   "zh": "五人组",
+   "alt_zh": [],
+   "category": "团队与组织",
+   "priority": 2,
+   "aliases": [],
+   "note": "克拉科复活协议的执行者（霍普·萨默斯等五位变种人）；中文圈常译“五人组”。"
+  },
+  {
+   "id": "T-071",
+   "en": "The Great Ring",
+   "zh": "大环",
+   "alt_zh": [
+    "大圆环"
+   ],
+   "category": "团队与组织",
+   "priority": 3,
+   "aliases": [],
+   "note": "阿拉科（Arakko）的统治议会。"
+  },
+  {
+   "id": "T-072",
+   "en": "Time Variance Authority",
+   "zh": "时间变异管理局",
+   "alt_zh": [],
+   "category": "团队与组织",
+   "priority": 3,
+   "aliases": [
+    "TVA"
+   ],
+   "note": "剧集《洛基》中的时间管理机构，简称 TVA。"
+  },
+  {
+   "id": "T-073",
+   "en": "TVA",
+   "zh": "时间变异管理局",
+   "alt_zh": [],
+   "category": "团队与组织",
+   "priority": 3,
+   "aliases": [
+    "Time Variance Authority"
+   ],
+   "note": "Time Variance Authority 的缩写。"
+  },
+  {
+   "id": "T-074",
+   "en": "Daily Bugle",
+   "zh": "号角日报",
+   "alt_zh": [
+    "每日号角（直译）"
+   ],
+   "category": "团队与组织",
+   "priority": 2,
+   "aliases": [],
+   "note": "纽约报纸，彼得·帕克工作单位。"
+  },
+  {
+   "id": "T-075",
+   "en": "Empire State University",
+   "zh": "帝国州立大学",
+   "alt_zh": [],
+   "category": "团队与组织",
+   "priority": 3,
+   "aliases": [],
+   "note": "彼得·帕克就读的大学。"
+  },
+  {
+   "id": "T-076",
+   "en": "Midtown High School",
+   "zh": "中城高中",
+   "alt_zh": [],
+   "category": "团队与组织",
+   "priority": 3,
+   "aliases": [],
+   "note": "彼得·帕克的母校。"
+  },
+  {
+   "id": "T-077",
+   "en": "Ravencroft Institute",
+   "zh": "雷文克罗夫特学院",
+   "alt_zh": [
+    "雷文克罗夫特精神病院"
+   ],
+   "category": "团队与组织",
+   "priority": 3,
+   "aliases": [],
+   "note": "关押超能力罪犯的精神病院。"
+  },
+  {
+   "id": "T-078",
+   "en": "Strange Academy",
+   "zh": "奇异学院",
+   "alt_zh": [],
+   "category": "团队与组织",
+   "priority": 3,
+   "aliases": [],
+   "note": "奇异博士创办的魔法学校；亦为刊名。"
+  },
+  {
+   "id": "T-079",
+   "en": "The Chaste",
+   "zh": "纯正会",
+   "alt_zh": [],
+   "category": "团队与组织",
+   "priority": 3,
+   "aliases": [],
+   "note": "与手合会敌对的正道忍者组织。"
+  },
+  {
+   "id": "T-080",
+   "en": "Infinity Watch",
+   "zh": "无限守望者",
+   "alt_zh": [],
+   "category": "团队与组织",
+   "priority": 3,
+   "aliases": [],
+   "note": "守护无限宝石的团队；《无限战争》（2018）相关。"
+  },
+  {
+   "id": "T-081",
+   "en": "Children of the Vault",
+   "zh": "宝库之子",
+   "alt_zh": [],
+   "category": "团队与组织",
+   "priority": 3,
+   "aliases": [],
+   "note": "后人类族群，与变种人敌对。"
+  },
+  {
+   "id": "R-001",
+   "en": "Mutants",
+   "zh": "变种人",
+   "alt_zh": [],
+   "category": "种族与族群",
+   "priority": 1,
+   "aliases": [
+    "Mutant"
+   ],
+   "note": "携带X基因的人类分支；勿与“变异人（Mutates）”混淆。"
+  },
+  {
+   "id": "R-002",
+   "en": "Mutates",
+   "zh": "变异人",
+   "alt_zh": [
+    "变异体"
+   ],
+   "category": "种族与族群",
+   "priority": 3,
+   "aliases": [
+    "Mutate"
+   ],
+   "note": "后天获得超能力者，与变种人（Mutants）不同。"
+  },
+  {
+   "id": "R-003",
+   "en": "Inhumans",
+   "zh": "异人族",
+   "alt_zh": [],
+   "category": "种族与族群",
+   "priority": 1,
+   "aliases": [
+    "Inhuman"
+   ],
+   "note": "克里人实验产物，经泰瑞根迷雾觉醒；亦为刊名。"
+  },
+  {
+   "id": "R-004",
+   "en": "Eternals",
+   "zh": "永恒族",
+   "alt_zh": [],
+   "category": "种族与族群",
+   "priority": 2,
+   "aliases": [
+    "Eternal"
+   ],
+   "note": "天神组创造的永生种族；亦为刊名。"
+  },
+  {
+   "id": "R-005",
+   "en": "Deviants",
+   "zh": "异常族",
+   "alt_zh": [
+    "变异族",
+    "异变族"
+   ],
+   "category": "种族与族群",
+   "priority": 2,
+   "aliases": [
+    "Deviant"
+   ],
+   "note": "永恒族的宿敌；中文译名不统一，常见“异常族”“变异族”。"
+  },
+  {
+   "id": "R-006",
+   "en": "Kree",
+   "zh": "克里人",
+   "alt_zh": [
+    "克里族"
+   ],
+   "category": "种族与族群",
+   "priority": 1,
+   "aliases": [],
+   "note": "蓝色皮肤的外星帝国种族。"
+  },
+  {
+   "id": "R-007",
+   "en": "Skrulls",
+   "zh": "斯克鲁人",
+   "alt_zh": [
+    "斯库鲁人",
+    "斯克鲁尔人"
+   ],
+   "category": "种族与族群",
+   "priority": 1,
+   "aliases": [
+    "Skrull"
+   ],
+   "note": "可变形外星种族。"
+  },
+  {
+   "id": "R-008",
+   "en": "Shi'ar",
+   "zh": "希阿人",
+   "alt_zh": [
+    "希阿族"
+   ],
+   "category": "种族与族群",
+   "priority": 2,
+   "aliases": [],
+   "note": "鸟人特征的外星帝国种族。"
+  },
+  {
+   "id": "R-009",
+   "en": "Chitauri",
+   "zh": "齐塔瑞人",
+   "alt_zh": [
+    "奇塔瑞人"
+   ],
+   "category": "种族与族群",
+   "priority": 2,
+   "aliases": [],
+   "note": "电影《复仇者联盟》中的外星大军。"
+  },
+  {
+   "id": "R-010",
+   "en": "Badoon",
+   "zh": "巴东人",
+   "alt_zh": [],
+   "category": "种族与族群",
+   "priority": 3,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "R-011",
+   "en": "Brood",
+   "zh": "布鲁德",
+   "alt_zh": [
+    "布鲁德虫族"
+   ],
+   "category": "种族与族群",
+   "priority": 3,
+   "aliases": [],
+   "note": "寄生性昆虫外星种族。"
+  },
+  {
+   "id": "R-012",
+   "en": "Cotati",
+   "zh": "科塔提",
+   "alt_zh": [],
+   "category": "种族与族群",
+   "priority": 3,
+   "aliases": [],
+   "note": "植物智慧种族；《帝国》（Empyre）关键族群。"
+  },
+  {
+   "id": "R-013",
+   "en": "Klyntar",
+   "zh": "克林塔",
+   "alt_zh": [],
+   "category": "种族与族群",
+   "priority": 2,
+   "aliases": [],
+   "note": "共生体的母星/种族名。"
+  },
+  {
+   "id": "R-014",
+   "en": "Symbiotes",
+   "zh": "共生体",
+   "alt_zh": [],
+   "category": "种族与族群",
+   "priority": 1,
+   "aliases": [
+    "Symbiote"
+   ],
+   "note": "如毒液、屠杀等外星共生生物。"
+  },
+  {
+   "id": "R-015",
+   "en": "Asgardians",
+   "zh": "阿斯加德人",
+   "alt_zh": [],
+   "category": "种族与族群",
+   "priority": 2,
+   "aliases": [
+    "Asgardian"
+   ],
+   "note": ""
+  },
+  {
+   "id": "R-016",
+   "en": "Frost Giants",
+   "zh": "冰霜巨人",
+   "alt_zh": [],
+   "category": "种族与族群",
+   "priority": 2,
+   "aliases": [],
+   "note": "约顿海姆的巨人族。"
+  },
+  {
+   "id": "R-017",
+   "en": "Fire Giants",
+   "zh": "火焰巨人",
+   "alt_zh": [],
+   "category": "种族与族群",
+   "priority": 2,
+   "aliases": [],
+   "note": "穆斯贝尔海姆的巨人族。"
+  },
+  {
+   "id": "R-018",
+   "en": "Dark Elves",
+   "zh": "黑暗精灵",
+   "alt_zh": [],
+   "category": "种族与族群",
+   "priority": 2,
+   "aliases": [],
+   "note": "斯瓦泰夫海姆的精灵族。"
+  },
+  {
+   "id": "R-019",
+   "en": "Light Elves",
+   "zh": "光明精灵",
+   "alt_zh": [],
+   "category": "种族与族群",
+   "priority": 3,
+   "aliases": [],
+   "note": "亚尔夫海姆的精灵族。"
+  },
+  {
+   "id": "R-020",
+   "en": "Dwarves",
+   "zh": "矮人",
+   "alt_zh": [],
+   "category": "种族与族群",
+   "priority": 3,
+   "aliases": [],
+   "note": "尼达维勒的矮人工匠。"
+  },
+  {
+   "id": "R-021",
+   "en": "Trolls",
+   "zh": "巨魔",
+   "alt_zh": [],
+   "category": "种族与族群",
+   "priority": 3,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "R-022",
+   "en": "Atlanteans",
+   "zh": "亚特兰蒂斯人",
+   "alt_zh": [],
+   "category": "种族与族群",
+   "priority": 2,
+   "aliases": [],
+   "note": "纳摩统辖的水下种族。"
+  },
+  {
+   "id": "R-023",
+   "en": "Lemurians",
+   "zh": "利莫里亚人",
+   "alt_zh": [],
+   "category": "种族与族群",
+   "priority": 2,
+   "aliases": [],
+   "note": "另一支水下种族。"
+  },
+  {
+   "id": "R-024",
+   "en": "Titans",
+   "zh": "泰坦人",
+   "alt_zh": [
+    "泰坦星人"
+   ],
+   "category": "种族与族群",
+   "priority": 3,
+   "aliases": [],
+   "note": "灭霸的族裔，来自土星卫星泰坦。"
+  },
+  {
+   "id": "R-025",
+   "en": "Kronans",
+   "zh": "克罗南人",
+   "alt_zh": [],
+   "category": "种族与族群",
+   "priority": 3,
+   "aliases": [],
+   "note": "石头人种族，如寇格。"
+  },
+  {
+   "id": "R-026",
+   "en": "Sakaarans",
+   "zh": "萨卡星人",
+   "alt_zh": [],
+   "category": "种族与族群",
+   "priority": 3,
+   "aliases": [],
+   "note": "萨卡星的种族。"
+  },
+  {
+   "id": "R-027",
+   "en": "Flora Colossus",
+   "zh": "弗洛拉巨像",
+   "alt_zh": [],
+   "category": "种族与族群",
+   "priority": 3,
+   "aliases": [],
+   "note": "格鲁特的种族。"
+  },
+  {
+   "id": "R-028",
+   "en": "Vampires",
+   "zh": "吸血鬼",
+   "alt_zh": [],
+   "category": "种族与族群",
+   "priority": 2,
+   "aliases": [
+    "Vampire"
+   ],
+   "note": "《血猎》事件的核心族群。"
+  },
+  {
+   "id": "R-029",
+   "en": "Werewolves",
+   "zh": "狼人",
+   "alt_zh": [],
+   "category": "种族与族群",
+   "priority": 3,
+   "aliases": [
+    "Werewolf"
+   ],
+   "note": ""
+  },
+  {
+   "id": "R-030",
+   "en": "Zombies",
+   "zh": "丧尸",
+   "alt_zh": [],
+   "category": "种族与族群",
+   "priority": 3,
+   "aliases": [
+    "Zombie"
+   ],
+   "note": "《漫威丧尸》等平行宇宙故事中的怪物。"
+  },
+  {
+   "id": "R-031",
+   "en": "Mindless Ones",
+   "zh": "无脑者",
+   "alt_zh": [],
+   "category": "种族与族群",
+   "priority": 3,
+   "aliases": [],
+   "note": "黑暗维度的生物。"
+  },
+  {
+   "id": "G-001",
+   "en": "One-Above-All",
+   "zh": "至高无上者",
+   "alt_zh": [
+    "万物之上",
+    "OAA"
+   ],
+   "category": "宇宙存在与神祇",
+   "priority": 3,
+   "aliases": [
+    "OAA"
+   ],
+   "note": "漫威宇宙的最高存在，粉丝常简称 OAA。"
+  },
+  {
+   "id": "G-002",
+   "en": "Living Tribunal",
+   "zh": "生命法庭",
+   "alt_zh": [],
+   "category": "宇宙存在与神祇",
+   "priority": 3,
+   "aliases": [],
+   "note": "多元宇宙的裁决者。"
+  },
+  {
+   "id": "G-003",
+   "en": "Eternity",
+   "zh": "永恒",
+   "alt_zh": [],
+   "category": "宇宙存在与神祇",
+   "priority": 2,
+   "aliases": [],
+   "note": "宇宙的拟人化抽象实体。"
+  },
+  {
+   "id": "G-004",
+   "en": "Infinity",
+   "zh": "无限",
+   "alt_zh": [],
+   "category": "宇宙存在与神祇",
+   "priority": 2,
+   "aliases": [],
+   "note": "与“永恒”对应的宇宙抽象实体。"
+  },
+  {
+   "id": "G-005",
+   "en": "Death",
+   "zh": "死亡",
+   "alt_zh": [],
+   "category": "宇宙存在与神祇",
+   "priority": 2,
+   "aliases": [
+    "Mistress Death",
+    "Lady Death"
+   ],
+   "note": "宇宙抽象实体，灭霸爱慕的对象；与阿斯加德的海拉不同。"
+  },
+  {
+   "id": "G-006",
+   "en": "Mistress Death",
+   "zh": "死亡女神",
+   "alt_zh": [
+    "死亡"
+   ],
+   "category": "宇宙存在与神祇",
+   "priority": 3,
+   "aliases": [
+    "Death",
+    "Lady Death"
+   ],
+   "note": "宇宙“死亡”的化身，勿与海拉混淆。"
+  },
+  {
+   "id": "G-007",
+   "en": "Oblivion",
+   "zh": "湮灭",
+   "alt_zh": [
+    "虚无"
+   ],
+   "category": "宇宙存在与神祇",
+   "priority": 3,
+   "aliases": [],
+   "note": "非存在/虚无的化身。"
+  },
+  {
+   "id": "G-008",
+   "en": "Galactus",
+   "zh": "行星吞噬者",
+   "alt_zh": [
+    "吞星"
+   ],
+   "category": "宇宙存在与神祇",
+   "priority": 1,
+   "aliases": [
+    "Devourer of Worlds"
+   ],
+   "note": "世界吞噬者，粉丝常简称“吞星”。"
+  },
+  {
+   "id": "G-009",
+   "en": "Celestials",
+   "zh": "天神组",
+   "alt_zh": [
+    "天神族"
+   ],
+   "category": "宇宙存在与神祇",
+   "priority": 2,
+   "aliases": [
+    "Celestial"
+   ],
+   "note": "漫威宇宙的造物神族；电影《永恒族》译“天神族”。"
+  },
+  {
+   "id": "G-010",
+   "en": "Watcher",
+   "zh": "观察者",
+   "alt_zh": [],
+   "category": "宇宙存在与神祇",
+   "priority": 2,
+   "aliases": [
+    "Watchers"
+   ],
+   "note": "只观察不干涉的宇宙存在。"
+  },
+  {
+   "id": "G-011",
+   "en": "Uatu",
+   "zh": "乌阿图",
+   "alt_zh": [],
+   "category": "宇宙存在与神祇",
+   "priority": 3,
+   "aliases": [
+    "Uatu the Watcher"
+   ],
+   "note": "最著名的观察者。"
+  },
+  {
+   "id": "G-012",
+   "en": "Phoenix Force",
+   "zh": "凤凰之力",
+   "alt_zh": [],
+   "category": "宇宙存在与神祇",
+   "priority": 2,
+   "aliases": [
+    "Phoenix"
+   ],
+   "note": "宇宙生命力与心灵能量的化身。"
+  },
+  {
+   "id": "G-013",
+   "en": "Beyonder",
+   "zh": "超越者",
+   "alt_zh": [],
+   "category": "宇宙存在与神祇",
+   "priority": 3,
+   "aliases": [],
+   "note": "《秘密战争》的幕后存在。"
+  },
+  {
+   "id": "G-014",
+   "en": "Master Order",
+   "zh": "秩序之主",
+   "alt_zh": [],
+   "category": "宇宙存在与神祇",
+   "priority": 3,
+   "aliases": [],
+   "note": "与混沌之主对应的抽象存在。"
+  },
+  {
+   "id": "G-015",
+   "en": "Lord Chaos",
+   "zh": "混沌之主",
+   "alt_zh": [],
+   "category": "宇宙存在与神祇",
+   "priority": 3,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "G-016",
+   "en": "In-Betweener",
+   "zh": "中间人",
+   "alt_zh": [],
+   "category": "宇宙存在与神祇",
+   "priority": 3,
+   "aliases": [],
+   "note": "秩序与混沌之间的存在。"
+  },
+  {
+   "id": "G-017",
+   "en": "Grandmaster",
+   "zh": "高天尊",
+   "alt_zh": [
+    "宗师（电影译名）",
+    "大师"
+   ],
+   "category": "宇宙存在与神祇",
+   "priority": 2,
+   "aliases": [
+    "En Dwi Gast"
+   ],
+   "note": "宇宙长者之一，游戏狂人；电影《雷神3》译“宗师”。"
+  },
+  {
+   "id": "G-018",
+   "en": "Collector",
+   "zh": "收藏家",
+   "alt_zh": [],
+   "category": "宇宙存在与神祇",
+   "priority": 2,
+   "aliases": [
+    "Taneleer Tivan"
+   ],
+   "note": "本名坦利亚·蒂万，宇宙长者之一。"
+  },
+  {
+   "id": "G-019",
+   "en": "Taneleer Tivan",
+   "zh": "坦利亚·蒂万",
+   "alt_zh": [],
+   "category": "宇宙存在与神祇",
+   "priority": 3,
+   "aliases": [
+    "Collector"
+   ],
+   "note": ""
+  },
+  {
+   "id": "G-020",
+   "en": "Champion",
+   "zh": "冠军",
+   "alt_zh": [],
+   "category": "宇宙存在与神祇",
+   "priority": 3,
+   "aliases": [],
+   "note": "宇宙长者之一，格斗狂人。"
+  },
+  {
+   "id": "G-021",
+   "en": "Gardener",
+   "zh": "园丁",
+   "alt_zh": [],
+   "category": "宇宙存在与神祇",
+   "priority": 3,
+   "aliases": [],
+   "note": "宇宙长者之一。"
+  },
+  {
+   "id": "G-022",
+   "en": "Runner",
+   "zh": "奔跑者",
+   "alt_zh": [],
+   "category": "宇宙存在与神祇",
+   "priority": 3,
+   "aliases": [],
+   "note": "宇宙长者之一。"
+  },
+  {
+   "id": "G-023",
+   "en": "Elders of the Universe",
+   "zh": "宇宙长者",
+   "alt_zh": [],
+   "category": "宇宙存在与神祇",
+   "priority": 3,
+   "aliases": [],
+   "note": "宇宙中最古老的一批永生者，包括高天尊、收藏家等。"
+  },
+  {
+   "id": "G-024",
+   "en": "Abraxas",
+   "zh": "阿布拉克萨斯",
+   "alt_zh": [],
+   "category": "宇宙存在与神祇",
+   "priority": 3,
+   "aliases": [],
+   "note": "宇宙毁灭的化身。"
+  },
+  {
+   "id": "G-025",
+   "en": "Chaos King",
+   "zh": "混沌之王",
+   "alt_zh": [],
+   "category": "宇宙存在与神祇",
+   "priority": 3,
+   "aliases": [
+    "Amatsu-Mikaboshi"
+   ],
+   "note": "《混沌之战》反派。"
+  },
+  {
+   "id": "G-026",
+   "en": "Amatsu-Mikaboshi",
+   "zh": "天津瓮星",
+   "alt_zh": [],
+   "category": "宇宙存在与神祇",
+   "priority": 3,
+   "aliases": [
+    "Chaos King"
+   ],
+   "note": "日本神话中的星神，即混沌之王。"
+  },
+  {
+   "id": "G-027",
+   "en": "Cyttorak",
+   "zh": "赛托拉克",
+   "alt_zh": [],
+   "category": "宇宙存在与神祇",
+   "priority": 3,
+   "aliases": [],
+   "note": "深红维度魔神，红坦克的力量来源。"
+  },
+  {
+   "id": "G-028",
+   "en": "Agamotto",
+   "zh": "阿戈摩托",
+   "alt_zh": [],
+   "category": "宇宙存在与神祇",
+   "priority": 2,
+   "aliases": [],
+   "note": "维山帝之一，“阿戈摩托之眼”名称来源。"
+  },
+  {
+   "id": "G-029",
+   "en": "Hoggoth",
+   "zh": "霍格斯",
+   "alt_zh": [],
+   "category": "宇宙存在与神祇",
+   "priority": 3,
+   "aliases": [],
+   "note": "维山帝之一。"
+  },
+  {
+   "id": "G-030",
+   "en": "Oshtur",
+   "zh": "奥什图尔",
+   "alt_zh": [],
+   "category": "宇宙存在与神祇",
+   "priority": 3,
+   "aliases": [],
+   "note": "维山帝之一。"
+  },
+  {
+   "id": "G-031",
+   "en": "Vishanti",
+   "zh": "维山帝",
+   "alt_zh": [],
+   "category": "宇宙存在与神祇",
+   "priority": 3,
+   "aliases": [],
+   "note": "阿戈摩托、霍格斯、奥什图尔三位一体的至上魔法存在。"
+  },
+  {
+   "id": "G-032",
+   "en": "Gaea",
+   "zh": "盖亚",
+   "alt_zh": [],
+   "category": "宇宙存在与神祇",
+   "priority": 3,
+   "aliases": [],
+   "note": "大地女神；漫画中为索尔之母。"
+  },
+  {
+   "id": "G-033",
+   "en": "Set",
+   "zh": "赛特",
+   "alt_zh": [],
+   "category": "宇宙存在与神祇",
+   "priority": 3,
+   "aliases": [],
+   "note": "蛇神/古神。"
+  },
+  {
+   "id": "G-034",
+   "en": "Khonshu",
+   "zh": "孔苏",
+   "alt_zh": [],
+   "category": "宇宙存在与神祇",
+   "priority": 2,
+   "aliases": [],
+   "note": "埃及月神，月光骑士的力量来源。"
+  },
+  {
+   "id": "G-035",
+   "en": "Bast",
+   "zh": "巴斯特",
+   "alt_zh": [],
+   "category": "宇宙存在与神祇",
+   "priority": 3,
+   "aliases": [],
+   "note": "瓦坎达的黑豹女神。"
+  },
+  {
+   "id": "G-036",
+   "en": "Ennead",
+   "zh": "九柱神",
+   "alt_zh": [],
+   "category": "宇宙存在与神祇",
+   "priority": 3,
+   "aliases": [],
+   "note": "赫利奥波利斯九柱神（埃及神系）。"
+  },
+  {
+   "id": "G-037",
+   "en": "Ymir",
+   "zh": "尤弥尔",
+   "alt_zh": [],
+   "category": "宇宙存在与神祇",
+   "priority": 3,
+   "aliases": [],
+   "note": "冰霜巨人始祖。"
+  },
+  {
+   "id": "G-038",
+   "en": "Jormungandr",
+   "zh": "耶梦加得",
+   "alt_zh": [],
+   "category": "宇宙存在与神祇",
+   "priority": 3,
+   "aliases": [],
+   "note": "尘世巨蟒。"
+  },
+  {
+   "id": "G-039",
+   "en": "Fenrir",
+   "zh": "芬里尔",
+   "alt_zh": [],
+   "category": "宇宙存在与神祇",
+   "priority": 3,
+   "aliases": [],
+   "note": "巨狼。"
+  },
+  {
+   "id": "G-040",
+   "en": "Nidhogg",
+   "zh": "尼德霍格",
+   "alt_zh": [],
+   "category": "宇宙存在与神祇",
+   "priority": 3,
+   "aliases": [],
+   "note": "啃噬世界树之龙。"
+  },
+  {
+   "id": "G-041",
+   "en": "Progenitor",
+   "zh": "始祖",
+   "alt_zh": [],
+   "category": "宇宙存在与神祇",
+   "priority": 3,
+   "aliases": [],
+   "note": "《A.X.E.：审判日》中重新诞生的天神，对地球降下审判。"
+  },
+  {
+   "id": "G-042",
+   "en": "Freyja",
+   "zh": "芙蕾雅",
+   "alt_zh": [],
+   "category": "宇宙存在与神祇",
+   "priority": 3,
+   "aliases": [],
+   "note": "北欧华纳神族女神；漫画中为索尔之母，与电影角色 Frigga（弗丽嘉）区分。"
+  },
+  {
+   "id": "G-043",
+   "en": "Zuras",
+   "zh": "祖拉斯",
+   "alt_zh": [],
+   "category": "宇宙存在与神祇",
+   "priority": 3,
+   "aliases": [],
+   "note": "永恒族至尊。"
+  },
+  {
+   "id": "G-044",
+   "en": "Arishem",
+   "zh": "阿里瑟姆",
+   "alt_zh": [
+    "阿里舍姆"
+   ],
+   "category": "宇宙存在与神祇",
+   "priority": 3,
+   "aliases": [
+    "Arishem the Judge"
+   ],
+   "note": "天神组审判者。"
+  },
+  {
+   "id": "G-045",
+   "en": "Tiamut",
+   "zh": "提亚穆特",
+   "alt_zh": [],
+   "category": "宇宙存在与神祇",
+   "priority": 3,
+   "aliases": [
+    "Tiamut the Communicator"
+   ],
+   "note": "沉睡在地球内部的天神（MCU《永恒族》中的“天神出世”）。"
+  },
+  {
+   "id": "G-046",
+   "en": "Enigma",
+   "zh": "英格玛",
+   "alt_zh": [
+    "谜团（直译）"
+   ],
+   "category": "宇宙存在与神祇",
+   "priority": 3,
+   "aliases": [],
+   "note": "克拉科时代终局反派，超越时间的支配体（Dominion）；中文译名尚未统一。"
+  },
+  {
+   "id": "G-047",
+   "en": "Dominion",
+   "zh": "支配体",
+   "alt_zh": [
+    "统治体"
+   ],
+   "category": "宇宙存在与神祇",
+   "priority": 3,
+   "aliases": [],
+   "note": "克拉科时代设定的高维机器智能存在；中文译名尚未统一。"
+  },
+  {
+   "id": "L-001",
+   "en": "Marvel Universe",
+   "zh": "漫威宇宙",
+   "alt_zh": [
+    "主宇宙（通常指 Earth-616）"
+   ],
+   "category": "地点与维度",
+   "priority": 2,
+   "aliases": [],
+   "note": "通常指 Earth-616 所在的主宇宙。"
+  },
+  {
+   "id": "L-002",
+   "en": "Earth-616",
+   "zh": "地球-616",
+   "alt_zh": [
+    "616宇宙"
+   ],
+   "category": "地点与维度",
+   "priority": 2,
+   "aliases": [],
+   "note": "漫威漫画主宇宙编号。"
+  },
+  {
+   "id": "L-003",
+   "en": "Earth-1610",
+   "zh": "地球-1610",
+   "alt_zh": [
+    "1610宇宙"
+   ],
+   "category": "地点与维度",
+   "priority": 2,
+   "aliases": [],
+   "note": "终极宇宙（Ultimate Universe）编号。"
+  },
+  {
+   "id": "L-004",
+   "en": "Ultimate Universe",
+   "zh": "终极宇宙",
+   "alt_zh": [
+    "终极漫威"
+   ],
+   "category": "地点与维度",
+   "priority": 2,
+   "aliases": [],
+   "note": "始于2000年的平行宇宙重启设定。"
+  },
+  {
+   "id": "L-005",
+   "en": "Asgard",
+   "zh": "阿斯加德",
+   "alt_zh": [
+    "仙宫（旧译）"
+   ],
+   "category": "地点与维度",
+   "priority": 1,
+   "aliases": [],
+   "note": "北欧神域。"
+  },
+  {
+   "id": "L-006",
+   "en": "Midgard",
+   "zh": "中庭",
+   "alt_zh": [
+    "米德加德（音译）"
+   ],
+   "category": "地点与维度",
+   "priority": 2,
+   "aliases": [],
+   "note": "北欧神话中对地球的称呼。"
+  },
+  {
+   "id": "L-007",
+   "en": "Jotunheim",
+   "zh": "约顿海姆",
+   "alt_zh": [
+    "巨人国度"
+   ],
+   "category": "地点与维度",
+   "priority": 2,
+   "aliases": [],
+   "note": "冰霜巨人的国度。"
+  },
+  {
+   "id": "L-008",
+   "en": "Vanaheim",
+   "zh": "华纳海姆",
+   "alt_zh": [],
+   "category": "地点与维度",
+   "priority": 3,
+   "aliases": [],
+   "note": "华纳神族的国度。"
+  },
+  {
+   "id": "L-009",
+   "en": "Nidavellir",
+   "zh": "尼达维勒",
+   "alt_zh": [
+    "矮人国度"
+   ],
+   "category": "地点与维度",
+   "priority": 2,
+   "aliases": [],
+   "note": "矮人的国度。"
+  },
+  {
+   "id": "L-010",
+   "en": "Alfheim",
+   "zh": "亚尔夫海姆",
+   "alt_zh": [
+    "精灵国度"
+   ],
+   "category": "地点与维度",
+   "priority": 3,
+   "aliases": [],
+   "note": "光明精灵的国度。"
+  },
+  {
+   "id": "L-011",
+   "en": "Svartalfheim",
+   "zh": "斯瓦泰夫海姆",
+   "alt_zh": [
+    "斯瓦塔尔法海姆"
+   ],
+   "category": "地点与维度",
+   "priority": 2,
+   "aliases": [],
+   "note": "黑暗精灵的国度。"
+  },
+  {
+   "id": "L-012",
+   "en": "Muspelheim",
+   "zh": "穆斯贝尔海姆",
+   "alt_zh": [],
+   "category": "地点与维度",
+   "priority": 2,
+   "aliases": [],
+   "note": "火焰巨人的国度。"
+  },
+  {
+   "id": "L-013",
+   "en": "Niflheim",
+   "zh": "尼福尔海姆",
+   "alt_zh": [],
+   "category": "地点与维度",
+   "priority": 3,
+   "aliases": [],
+   "note": "雾之国度。"
+  },
+  {
+   "id": "L-014",
+   "en": "Hel",
+   "zh": "海姆冥界",
+   "alt_zh": [
+    "赫尔"
+   ],
+   "category": "地点与维度",
+   "priority": 2,
+   "aliases": [],
+   "note": "死亡国度，海拉统治；注意与女神 Hela（海拉）区分。"
+  },
+  {
+   "id": "L-015",
+   "en": "Valhalla",
+   "zh": "英灵殿",
+   "alt_zh": [
+    "瓦尔哈拉（音译）"
+   ],
+   "category": "地点与维度",
+   "priority": 2,
+   "aliases": [],
+   "note": "阵亡勇士的殿堂。"
+  },
+  {
+   "id": "L-016",
+   "en": "Bifrost",
+   "zh": "彩虹桥",
+   "alt_zh": [
+    "比弗罗斯特（音译）"
+   ],
+   "category": "地点与维度",
+   "priority": 2,
+   "aliases": [],
+   "note": "连接阿斯加德与其他国度的彩虹桥。"
+  },
+  {
+   "id": "L-017",
+   "en": "Yggdrasil",
+   "zh": "世界树",
+   "alt_zh": [
+    "伊格德拉修"
+   ],
+   "category": "地点与维度",
+   "priority": 3,
+   "aliases": [],
+   "note": "连接九界的世界之树。"
+  },
+  {
+   "id": "L-018",
+   "en": "Wakanda",
+   "zh": "瓦坎达",
+   "alt_zh": [],
+   "category": "地点与维度",
+   "priority": 1,
+   "aliases": [],
+   "note": "振金产地，黑豹的国家。"
+  },
+  {
+   "id": "L-019",
+   "en": "Latveria",
+   "zh": "拉托维尼亚",
+   "alt_zh": [
+    "拉脱维尼亚"
+   ],
+   "category": "地点与维度",
+   "priority": 2,
+   "aliases": [],
+   "note": "毁灭博士统治的东欧国家。"
+  },
+  {
+   "id": "L-020",
+   "en": "Sokovia",
+   "zh": "索科维亚",
+   "alt_zh": [],
+   "category": "地点与维度",
+   "priority": 2,
+   "aliases": [],
+   "note": "电影《复仇者联盟2》中的虚构东欧国家。"
+  },
+  {
+   "id": "L-021",
+   "en": "Genosha",
+   "zh": "基诺沙",
+   "alt_zh": [
+    "吉诺沙"
+   ],
+   "category": "地点与维度",
+   "priority": 2,
+   "aliases": [],
+   "note": "曾为变种人国家的岛国。"
+  },
+  {
+   "id": "L-022",
+   "en": "Krakoa",
+   "zh": "克拉科",
+   "alt_zh": [
+    "克拉科阿",
+    "克拉科亚"
+   ],
+   "category": "地点与维度",
+   "priority": 2,
+   "aliases": [],
+   "note": "活体岛屿，克拉科时代变种人国家；又译“克拉科阿”。"
+  },
+  {
+   "id": "L-023",
+   "en": "Arakko",
+   "zh": "阿拉科",
+   "alt_zh": [
+    "阿拉寇"
+   ],
+   "category": "地点与维度",
+   "priority": 2,
+   "aliases": [],
+   "note": "克拉科的姐妹岛，后成为阿拉科变种人的家园。"
+  },
+  {
+   "id": "L-024",
+   "en": "Madripoor",
+   "zh": "马德里坡",
+   "alt_zh": [],
+   "category": "地点与维度",
+   "priority": 2,
+   "aliases": [],
+   "note": "东南亚海盗/犯罪天堂。"
+  },
+  {
+   "id": "L-025",
+   "en": "Savage Land",
+   "zh": "蛮荒之地",
+   "alt_zh": [
+    "野蛮之地"
+   ],
+   "category": "地点与维度",
+   "priority": 2,
+   "aliases": [],
+   "note": "南极史前恐龙秘境。"
+  },
+  {
+   "id": "L-026",
+   "en": "Attilan",
+   "zh": "阿提兰",
+   "alt_zh": [],
+   "category": "地点与维度",
+   "priority": 2,
+   "aliases": [],
+   "note": "异人族的移动都城。"
+  },
+  {
+   "id": "L-027",
+   "en": "Blue Area of the Moon",
+   "zh": "月球蓝区",
+   "alt_zh": [],
+   "category": "地点与维度",
+   "priority": 3,
+   "aliases": [],
+   "note": "月球上的可居住区域，异人族旧都曾位于此。"
+  },
+  {
+   "id": "L-028",
+   "en": "Atlantis",
+   "zh": "亚特兰蒂斯",
+   "alt_zh": [],
+   "category": "地点与维度",
+   "priority": 2,
+   "aliases": [],
+   "note": "纳摩统辖的水下王国。"
+  },
+  {
+   "id": "L-029",
+   "en": "Lemuria",
+   "zh": "利莫里亚",
+   "alt_zh": [],
+   "category": "地点与维度",
+   "priority": 2,
+   "aliases": [],
+   "note": "另一水下文明。"
+  },
+  {
+   "id": "L-030",
+   "en": "K'un-Lun",
+   "zh": "昆仑",
+   "alt_zh": [],
+   "category": "地点与维度",
+   "priority": 2,
+   "aliases": [],
+   "note": "铁拳修行的神秘城邦。"
+  },
+  {
+   "id": "L-031",
+   "en": "Ta-Lo",
+   "zh": "塔罗",
+   "alt_zh": [],
+   "category": "地点与维度",
+   "priority": 3,
+   "aliases": [],
+   "note": "电影《尚气》中的神秘村落。"
+  },
+  {
+   "id": "L-032",
+   "en": "Kamar-Taj",
+   "zh": "卡玛泰姬",
+   "alt_zh": [],
+   "category": "地点与维度",
+   "priority": 2,
+   "aliases": [],
+   "note": "秘术大师的修行地。"
+  },
+  {
+   "id": "L-033",
+   "en": "Sanctum Sanctorum",
+   "zh": "至圣所",
+   "alt_zh": [
+    "至圣之所（直译）"
+   ],
+   "category": "地点与维度",
+   "priority": 2,
+   "aliases": [],
+   "note": "奇异博士的纽约据点。"
+  },
+  {
+   "id": "L-034",
+   "en": "Dark Dimension",
+   "zh": "黑暗维度",
+   "alt_zh": [],
+   "category": "地点与维度",
+   "priority": 2,
+   "aliases": [],
+   "note": "多玛姆统治的维度。"
+  },
+  {
+   "id": "L-035",
+   "en": "Mirror Dimension",
+   "zh": "镜像空间",
+   "alt_zh": [
+    "镜像维度"
+   ],
+   "category": "地点与维度",
+   "priority": 2,
+   "aliases": [],
+   "note": "电影《奇异博士》中的镜像维度。"
+  },
+  {
+   "id": "L-036",
+   "en": "Astral Plane",
+   "zh": "星界",
+   "alt_zh": [
+    "星体界",
+    "灵魂位面"
+   ],
+   "category": "地点与维度",
+   "priority": 3,
+   "aliases": [],
+   "note": "灵魂/星体投射所至的维度。"
+  },
+  {
+   "id": "L-037",
+   "en": "Quantum Realm",
+   "zh": "量子领域",
+   "alt_zh": [],
+   "category": "地点与维度",
+   "priority": 2,
+   "aliases": [],
+   "note": "电影《蚁人》系列中的亚原子维度。"
+  },
+  {
+   "id": "L-038",
+   "en": "Microverse",
+   "zh": "微宇宙",
+   "alt_zh": [],
+   "category": "地点与维度",
+   "priority": 3,
+   "aliases": [],
+   "note": "微观宇宙维度。"
+  },
+  {
+   "id": "L-039",
+   "en": "Negative Zone",
+   "zh": "负空间",
+   "alt_zh": [
+    "负区"
+   ],
+   "category": "地点与维度",
+   "priority": 2,
+   "aliases": [],
+   "note": "神奇四侠常去的反物质宇宙。"
+  },
+  {
+   "id": "L-040",
+   "en": "Limbo",
+   "zh": "地狱边境",
+   "alt_zh": [
+    "灵薄狱",
+    "地狱边缘"
+   ],
+   "category": "地点与维度",
+   "priority": 2,
+   "aliases": [],
+   "note": "秘客与恶魔统治的维度，《暗网》事件关键地点。"
+  },
+  {
+   "id": "L-041",
+   "en": "White Hot Room",
+   "zh": "白热室",
+   "alt_zh": [
+    "白热之室"
+   ],
+   "category": "地点与维度",
+   "priority": 3,
+   "aliases": [],
+   "note": "凤凰之力的领域。"
+  },
+  {
+   "id": "L-042",
+   "en": "Soul World",
+   "zh": "灵魂世界",
+   "alt_zh": [],
+   "category": "地点与维度",
+   "priority": 3,
+   "aliases": [],
+   "note": "灵魂宝石内部的世界。"
+  },
+  {
+   "id": "L-043",
+   "en": "Otherworld",
+   "zh": "异界",
+   "alt_zh": [],
+   "category": "地点与维度",
+   "priority": 3,
+   "aliases": [],
+   "note": "英国队长及克拉科时代相关维度。"
+  },
+  {
+   "id": "L-044",
+   "en": "Avalon",
+   "zh": "阿瓦隆",
+   "alt_zh": [],
+   "category": "地点与维度",
+   "priority": 3,
+   "aliases": [],
+   "note": "凯尔特神话中的理想乡。"
+  },
+  {
+   "id": "L-045",
+   "en": "Knowhere",
+   "zh": "虚无知地",
+   "alt_zh": [
+    "知无领域",
+    "虚无之地"
+   ],
+   "category": "地点与维度",
+   "priority": 2,
+   "aliases": [],
+   "note": "天神组头颅内的采矿站/空间站；常见译名“虚无知地”。"
+  },
+  {
+   "id": "L-046",
+   "en": "Xandar",
+   "zh": "山达尔",
+   "alt_zh": [
+    "山达尔星"
+   ],
+   "category": "地点与维度",
+   "priority": 2,
+   "aliases": [],
+   "note": "新星军团所在星球。"
+  },
+  {
+   "id": "L-047",
+   "en": "Hala",
+   "zh": "哈拉",
+   "alt_zh": [
+    "哈拉星"
+   ],
+   "category": "地点与维度",
+   "priority": 2,
+   "aliases": [],
+   "note": "克里帝国首都。"
+  },
+  {
+   "id": "L-048",
+   "en": "Titan",
+   "zh": "泰坦",
+   "alt_zh": [
+    "泰坦星"
+   ],
+   "category": "地点与维度",
+   "priority": 2,
+   "aliases": [],
+   "note": "土星卫星，灭霸的故乡。"
+  },
+  {
+   "id": "L-049",
+   "en": "Sakaar",
+   "zh": "萨卡星",
+   "alt_zh": [],
+   "category": "地点与维度",
+   "priority": 2,
+   "aliases": [],
+   "note": "角斗场星球。"
+  },
+  {
+   "id": "L-050",
+   "en": "Vormir",
+   "zh": "沃米尔",
+   "alt_zh": [
+    "沃米尔星"
+   ],
+   "category": "地点与维度",
+   "priority": 2,
+   "aliases": [],
+   "note": "灵魂宝石所在地。"
+  },
+  {
+   "id": "L-051",
+   "en": "The Peak",
+   "zh": "巅峰站",
+   "alt_zh": [],
+   "category": "地点与维度",
+   "priority": 3,
+   "aliases": [],
+   "note": "天剑局的轨道基地。"
+  },
+  {
+   "id": "L-052",
+   "en": "The Raft",
+   "zh": "木筏",
+   "alt_zh": [
+    "木筏监狱"
+   ],
+   "category": "地点与维度",
+   "priority": 2,
+   "aliases": [],
+   "note": "关押超能力罪犯的海上监狱。"
+  },
+  {
+   "id": "L-053",
+   "en": "Ryker's Island",
+   "zh": "赖克斯岛",
+   "alt_zh": [],
+   "category": "地点与维度",
+   "priority": 3,
+   "aliases": [],
+   "note": "纽约监狱。"
+  },
+  {
+   "id": "L-054",
+   "en": "Hell's Kitchen",
+   "zh": "地狱厨房",
+   "alt_zh": [],
+   "category": "地点与维度",
+   "priority": 2,
+   "aliases": [],
+   "note": "纽约曼哈顿街区，夜魔侠的活动范围。"
+  },
+  {
+   "id": "L-055",
+   "en": "Harlem",
+   "zh": "哈莱姆",
+   "alt_zh": [],
+   "category": "地点与维度",
+   "priority": 3,
+   "aliases": [],
+   "note": "纽约曼哈顿街区。"
+  },
+  {
+   "id": "L-056",
+   "en": "Queens",
+   "zh": "皇后区",
+   "alt_zh": [],
+   "category": "地点与维度",
+   "priority": 2,
+   "aliases": [],
+   "note": "彼得·帕克成长的地方。"
+  },
+  {
+   "id": "L-057",
+   "en": "Brooklyn",
+   "zh": "布鲁克林",
+   "alt_zh": [],
+   "category": "地点与维度",
+   "priority": 3,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "L-058",
+   "en": "Manhattan",
+   "zh": "曼哈顿",
+   "alt_zh": [],
+   "category": "地点与维度",
+   "priority": 2,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "L-059",
+   "en": "Bronx",
+   "zh": "布朗克斯",
+   "alt_zh": [],
+   "category": "地点与维度",
+   "priority": 3,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "L-060",
+   "en": "Baxter Building",
+   "zh": "巴克斯特大厦",
+   "alt_zh": [],
+   "category": "地点与维度",
+   "priority": 2,
+   "aliases": [],
+   "note": "神奇四侠总部。"
+  },
+  {
+   "id": "L-061",
+   "en": "Avengers Mansion",
+   "zh": "复仇者公馆",
+   "alt_zh": [
+    "复仇者庄园"
+   ],
+   "category": "地点与维度",
+   "priority": 2,
+   "aliases": [],
+   "note": "早期复仇者总部。"
+  },
+  {
+   "id": "L-062",
+   "en": "Avengers Tower",
+   "zh": "复仇者大厦",
+   "alt_zh": [],
+   "category": "地点与维度",
+   "priority": 2,
+   "aliases": [],
+   "note": "原斯塔克大厦。"
+  },
+  {
+   "id": "L-063",
+   "en": "Stark Tower",
+   "zh": "斯塔克大厦",
+   "alt_zh": [],
+   "category": "地点与维度",
+   "priority": 2,
+   "aliases": [],
+   "note": "复仇者大厦前身。"
+  },
+  {
+   "id": "L-064",
+   "en": "Avengers Compound",
+   "zh": "复仇者基地",
+   "alt_zh": [],
+   "category": "地点与维度",
+   "priority": 3,
+   "aliases": [],
+   "note": "电影中的复仇者新总部。"
+  },
+  {
+   "id": "L-065",
+   "en": "Triskelion",
+   "zh": "三曲翼大楼",
+   "alt_zh": [
+    "三叉戟大楼"
+   ],
+   "category": "地点与维度",
+   "priority": 3,
+   "aliases": [],
+   "note": "神盾局总部大楼（电影《美国队长2》）。"
+  },
+  {
+   "id": "L-066",
+   "en": "Mount Wundagore",
+   "zh": "旺达戈尔山",
+   "alt_zh": [],
+   "category": "地点与维度",
+   "priority": 3,
+   "aliases": [],
+   "note": "绯红女巫与快银的出生地（漫画设定）。"
+  },
+  {
+   "id": "L-067",
+   "en": "The Vault",
+   "zh": "宝库",
+   "alt_zh": [],
+   "category": "地点与维度",
+   "priority": 3,
+   "aliases": [],
+   "note": "宝库之子的基地，内部时间流速与外界不同。"
+  },
+  {
+   "id": "I-001",
+   "en": "Infinity Stones",
+   "zh": "无限宝石",
+   "alt_zh": [
+    "无限原石（部分影视译名）"
+   ],
+   "category": "物品与装备",
+   "priority": 1,
+   "aliases": [
+    "Infinity Gems"
+   ],
+   "note": "空间、时间、现实、力量、心灵、灵魂六颗宝石。"
+  },
+  {
+   "id": "I-002",
+   "en": "Infinity Gems",
+   "zh": "无限宝石",
+   "alt_zh": [],
+   "category": "物品与装备",
+   "priority": 2,
+   "aliases": [],
+   "note": "漫画旧称，对应电影中的 Infinity Stones。"
+  },
+  {
+   "id": "I-003",
+   "en": "Infinity Gauntlet",
+   "zh": "无限手套",
+   "alt_zh": [],
+   "category": "物品与装备",
+   "priority": 1,
+   "aliases": [],
+   "note": "镶嵌六颗无限宝石的手套；亦为1991年同名大事件。"
+  },
+  {
+   "id": "I-004",
+   "en": "Cosmic Cube",
+   "zh": "宇宙魔方",
+   "alt_zh": [
+    "宇宙立方（直译）"
+   ],
+   "category": "物品与装备",
+   "priority": 2,
+   "aliases": [],
+   "note": "能改写现实的立方体设备；直译“宇宙立方”，通行译名为“宇宙魔方”。"
+  },
+  {
+   "id": "I-005",
+   "en": "Tesseract",
+   "zh": "宇宙魔方",
+   "alt_zh": [],
+   "category": "物品与装备",
+   "priority": 2,
+   "aliases": [],
+   "note": "电影中空间宝石的容器。"
+  },
+  {
+   "id": "I-006",
+   "en": "Space Stone",
+   "zh": "空间宝石",
+   "alt_zh": [],
+   "category": "物品与装备",
+   "priority": 2,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "I-007",
+   "en": "Time Stone",
+   "zh": "时间宝石",
+   "alt_zh": [],
+   "category": "物品与装备",
+   "priority": 2,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "I-008",
+   "en": "Reality Stone",
+   "zh": "现实宝石",
+   "alt_zh": [],
+   "category": "物品与装备",
+   "priority": 2,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "I-009",
+   "en": "Power Stone",
+   "zh": "力量宝石",
+   "alt_zh": [],
+   "category": "物品与装备",
+   "priority": 2,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "I-010",
+   "en": "Mind Stone",
+   "zh": "心灵宝石",
+   "alt_zh": [],
+   "category": "物品与装备",
+   "priority": 2,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "I-011",
+   "en": "Soul Stone",
+   "zh": "灵魂宝石",
+   "alt_zh": [],
+   "category": "物品与装备",
+   "priority": 2,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "I-012",
+   "en": "Aether",
+   "zh": "以太",
+   "alt_zh": [],
+   "category": "物品与装备",
+   "priority": 3,
+   "aliases": [],
+   "note": "电影《雷神2》中的现实宝石载体。"
+  },
+  {
+   "id": "I-013",
+   "en": "Orb",
+   "zh": "宇宙灵球",
+   "alt_zh": [],
+   "category": "物品与装备",
+   "priority": 3,
+   "aliases": [],
+   "note": "电影《银河护卫队》中力量宝石的容器。"
+  },
+  {
+   "id": "I-014",
+   "en": "Scepter",
+   "zh": "心灵权杖",
+   "alt_zh": [
+    "权杖"
+   ],
+   "category": "物品与装备",
+   "priority": 3,
+   "aliases": [],
+   "note": "洛基/九头蛇使用过的心灵宝石权杖。"
+  },
+  {
+   "id": "I-015",
+   "en": "Mjolnir",
+   "zh": "姆乔尔尼尔",
+   "alt_zh": [
+    "雷神之锤",
+    "妙尔尼尔"
+   ],
+   "category": "物品与装备",
+   "priority": 1,
+   "aliases": [],
+   "note": "索尔的雷神之锤；音译“姆乔尔尼尔”，通称“雷神之锤”。"
+  },
+  {
+   "id": "I-016",
+   "en": "Stormbreaker",
+   "zh": "风暴战斧",
+   "alt_zh": [
+    "风暴破坏者"
+   ],
+   "category": "物品与装备",
+   "priority": 2,
+   "aliases": [],
+   "note": "电影中为索尔的战斧；漫画中为贝塔·雷·比尔的锤子，注意区分。"
+  },
+  {
+   "id": "I-017",
+   "en": "Gungnir",
+   "zh": "永恒之枪",
+   "alt_zh": [
+    "冈格尼尔"
+   ],
+   "category": "物品与装备",
+   "priority": 3,
+   "aliases": [],
+   "note": "奥丁的武器。"
+  },
+  {
+   "id": "I-018",
+   "en": "Casket of Ancient Winters",
+   "zh": "远古冬棺",
+   "alt_zh": [],
+   "category": "物品与装备",
+   "priority": 3,
+   "aliases": [],
+   "note": "冰霜巨人的神器。"
+  },
+  {
+   "id": "I-019",
+   "en": "Eternal Flame",
+   "zh": "永恒之火",
+   "alt_zh": [],
+   "category": "物品与装备",
+   "priority": 3,
+   "aliases": [],
+   "note": "穆斯贝尔海姆的火焰，可复活苏尔特尔。"
+  },
+  {
+   "id": "I-020",
+   "en": "Arc Reactor",
+   "zh": "方舟反应堆",
+   "alt_zh": [
+    "弧形反应堆"
+   ],
+   "category": "物品与装备",
+   "priority": 2,
+   "aliases": [],
+   "note": "钢铁侠战甲的动力源。"
+  },
+  {
+   "id": "I-021",
+   "en": "Iron Man Armor",
+   "zh": "钢铁侠装甲",
+   "alt_zh": [
+    "钢铁侠战甲"
+   ],
+   "category": "物品与装备",
+   "priority": 2,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "I-022",
+   "en": "War Machine Armor",
+   "zh": "战争机器装甲",
+   "alt_zh": [],
+   "category": "物品与装备",
+   "priority": 3,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "I-023",
+   "en": "Vibranium",
+   "zh": "振金",
+   "alt_zh": [],
+   "category": "物品与装备",
+   "priority": 1,
+   "aliases": [],
+   "note": "瓦坎达特产吸音金属。"
+  },
+  {
+   "id": "I-024",
+   "en": "Adamantium",
+   "zh": "艾德曼合金",
+   "alt_zh": [
+    "亚德曼合金"
+   ],
+   "category": "物品与装备",
+   "priority": 1,
+   "aliases": [],
+   "note": "金刚狼骨爪与部分武器的材质。"
+  },
+  {
+   "id": "I-025",
+   "en": "Uru",
+   "zh": "乌鲁金属",
+   "alt_zh": [
+    "乌鲁"
+   ],
+   "category": "物品与装备",
+   "priority": 3,
+   "aliases": [],
+   "note": "阿斯加德神金属，雷神之锤的材质。"
+  },
+  {
+   "id": "I-026",
+   "en": "Pym Particles",
+   "zh": "皮姆粒子",
+   "alt_zh": [],
+   "category": "物品与装备",
+   "priority": 2,
+   "aliases": [],
+   "note": "蚁人缩小/放大的关键科技。"
+  },
+  {
+   "id": "I-027",
+   "en": "Super-Soldier Serum",
+   "zh": "超级士兵血清",
+   "alt_zh": [
+    "超级战士血清"
+   ],
+   "category": "物品与装备",
+   "priority": 1,
+   "aliases": [],
+   "note": "创造美国队长的血清。"
+  },
+  {
+   "id": "I-028",
+   "en": "Extremis",
+   "zh": "绝境病毒",
+   "alt_zh": [
+    "绝境"
+   ],
+   "category": "物品与装备",
+   "priority": 2,
+   "aliases": [],
+   "note": "电影《钢铁侠3》的绝境病毒；漫画中为生物科技。"
+  },
+  {
+   "id": "I-029",
+   "en": "Heart-Shaped Herb",
+   "zh": "心形草",
+   "alt_zh": [
+    "心形草药"
+   ],
+   "category": "物品与装备",
+   "priority": 3,
+   "aliases": [],
+   "note": "瓦坎达黑豹之力的来源。"
+  },
+  {
+   "id": "I-030",
+   "en": "Terrigen Mist",
+   "zh": "泰瑞根迷雾",
+   "alt_zh": [
+    "泰瑞根雾气"
+   ],
+   "category": "物品与装备",
+   "priority": 2,
+   "aliases": [],
+   "note": "使异人族觉醒能力的迷雾。"
+  },
+  {
+   "id": "I-031",
+   "en": "Terrigen Crystals",
+   "zh": "泰瑞根水晶",
+   "alt_zh": [],
+   "category": "物品与装备",
+   "priority": 3,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "I-032",
+   "en": "Web-Shooters",
+   "zh": "蛛丝发射器",
+   "alt_zh": [
+    "吐丝器"
+   ],
+   "category": "物品与装备",
+   "priority": 2,
+   "aliases": [],
+   "note": "蜘蛛侠的腕部发射装置。"
+  },
+  {
+   "id": "I-033",
+   "en": "Cerebro",
+   "zh": "脑波强化机",
+   "alt_zh": [
+    "脑波强化器"
+   ],
+   "category": "物品与装备",
+   "priority": 2,
+   "aliases": [],
+   "note": "X教授用来搜寻变种人的装置。"
+  },
+  {
+   "id": "I-034",
+   "en": "Danger Room",
+   "zh": "危境室",
+   "alt_zh": [
+    "危险室"
+   ],
+   "category": "物品与装备",
+   "priority": 2,
+   "aliases": [],
+   "note": "X战警的训练室。"
+  },
+  {
+   "id": "I-035",
+   "en": "Blackbird",
+   "zh": "黑鸟战机",
+   "alt_zh": [
+    "黑鸟"
+   ],
+   "category": "物品与装备",
+   "priority": 3,
+   "aliases": [],
+   "note": "X战警的喷气式战机。"
+  },
+  {
+   "id": "I-036",
+   "en": "X-Jet",
+   "zh": "X战机",
+   "alt_zh": [],
+   "category": "物品与装备",
+   "priority": 3,
+   "aliases": [
+    "Blackbird"
+   ],
+   "note": ""
+  },
+  {
+   "id": "I-037",
+   "en": "Helicarrier",
+   "zh": "空天母舰",
+   "alt_zh": [
+    "天空母舰"
+   ],
+   "category": "物品与装备",
+   "priority": 2,
+   "aliases": [],
+   "note": "神盾局的飞行航母。"
+  },
+  {
+   "id": "I-038",
+   "en": "Quinjet",
+   "zh": "昆式战机",
+   "alt_zh": [],
+   "category": "物品与装备",
+   "priority": 3,
+   "aliases": [],
+   "note": "复仇者/神盾局的垂直起降战机。"
+  },
+  {
+   "id": "I-039",
+   "en": "Quantum Bands",
+   "zh": "量子手环",
+   "alt_zh": [],
+   "category": "物品与装备",
+   "priority": 3,
+   "aliases": [],
+   "note": "量子（Quasar）的武器。"
+  },
+  {
+   "id": "I-040",
+   "en": "Ultimate Nullifier",
+   "zh": "终极抹除者",
+   "alt_zh": [],
+   "category": "物品与装备",
+   "priority": 3,
+   "aliases": [],
+   "note": "可抹除整个宇宙的装置，行星吞噬者克星。"
+  },
+  {
+   "id": "I-041",
+   "en": "Cosmic Control Rod",
+   "zh": "宇宙控制棒",
+   "alt_zh": [],
+   "category": "物品与装备",
+   "priority": 3,
+   "aliases": [],
+   "note": "歼灭者的武器。"
+  },
+  {
+   "id": "I-042",
+   "en": "Eye of Agamotto",
+   "zh": "阿戈摩托之眼",
+   "alt_zh": [],
+   "category": "物品与装备",
+   "priority": 2,
+   "aliases": [],
+   "note": "奇异博士的护符；电影中为时间宝石容器。"
+  },
+  {
+   "id": "I-043",
+   "en": "Cloak of Levitation",
+   "zh": "悬浮斗篷",
+   "alt_zh": [
+    "魔浮斗篷"
+   ],
+   "category": "物品与装备",
+   "priority": 2,
+   "aliases": [],
+   "note": "奇异博士的魔法斗篷。"
+  },
+  {
+   "id": "I-044",
+   "en": "Book of Cagliostro",
+   "zh": "卡里奥斯特罗之书",
+   "alt_zh": [],
+   "category": "物品与装备",
+   "priority": 3,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "I-045",
+   "en": "Darkhold",
+   "zh": "黑暗神书",
+   "alt_zh": [
+    "黑暗之书"
+   ],
+   "category": "物品与装备",
+   "priority": 2,
+   "aliases": [],
+   "note": "又称“罪恶之书”，漫威最危险的魔法书之一。"
+  },
+  {
+   "id": "I-046",
+   "en": "Book of the Vishanti",
+   "zh": "维山帝之书",
+   "alt_zh": [],
+   "category": "物品与装备",
+   "priority": 3,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "I-047",
+   "en": "Ebony Blade",
+   "zh": "乌木剑",
+   "alt_zh": [],
+   "category": "物品与装备",
+   "priority": 3,
+   "aliases": [],
+   "note": "黑骑士的剑。"
+  },
+  {
+   "id": "I-048",
+   "en": "Bloodstone",
+   "zh": "血石",
+   "alt_zh": [],
+   "category": "物品与装备",
+   "priority": 3,
+   "aliases": [],
+   "note": "艾尔莎·血石的家族传家宝/武器。"
+  },
+  {
+   "id": "I-049",
+   "en": "Serpent Crown",
+   "zh": "蛇冠",
+   "alt_zh": [],
+   "category": "物品与装备",
+   "priority": 3,
+   "aliases": [],
+   "note": "与蛇神赛特相关的控制王冠。"
+  },
+  {
+   "id": "I-050",
+   "en": "All-Black the Necrosword",
+   "zh": "全黑死灵剑",
+   "alt_zh": [
+    "黑死剑",
+    "死灵剑"
+   ],
+   "category": "物品与装备",
+   "priority": 2,
+   "aliases": [],
+   "note": "纳尔/格尔的黑色剑，又称“全黑之剑”。"
+  },
+  {
+   "id": "I-051",
+   "en": "Necrosword",
+   "zh": "死灵剑",
+   "alt_zh": [
+    "黑死剑"
+   ],
+   "category": "物品与装备",
+   "priority": 3,
+   "aliases": [
+    "All-Black the Necrosword"
+   ],
+   "note": "格尔/纳尔的武器，全称 All-Black the Necrosword。"
+  },
+  {
+   "id": "S-001",
+   "en": "Multiverse",
+   "zh": "多元宇宙",
+   "alt_zh": [],
+   "category": "能力与设定",
+   "priority": 2,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "S-002",
+   "en": "Parallel Universe",
+   "zh": "平行宇宙",
+   "alt_zh": [],
+   "category": "能力与设定",
+   "priority": 3,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "S-003",
+   "en": "Alternate Reality",
+   "zh": "平行现实",
+   "alt_zh": [
+    "替代现实"
+   ],
+   "category": "能力与设定",
+   "priority": 3,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "S-004",
+   "en": "Time Travel",
+   "zh": "时间旅行",
+   "alt_zh": [],
+   "category": "能力与设定",
+   "priority": 3,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "S-005",
+   "en": "X-Gene",
+   "zh": "X基因",
+   "alt_zh": [],
+   "category": "能力与设定",
+   "priority": 2,
+   "aliases": [],
+   "note": "赋予变种人超能力的基因。"
+  },
+  {
+   "id": "S-006",
+   "en": "Super-Soldier",
+   "zh": "超级士兵",
+   "alt_zh": [
+    "超级战士"
+   ],
+   "category": "能力与设定",
+   "priority": 1,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "S-007",
+   "en": "Superhuman",
+   "zh": "超人类",
+   "alt_zh": [],
+   "category": "能力与设定",
+   "priority": 2,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "S-008",
+   "en": "Power Cosmic",
+   "zh": "宇宙能量",
+   "alt_zh": [
+    "宇宙之力"
+   ],
+   "category": "能力与设定",
+   "priority": 3,
+   "aliases": [],
+   "note": "行星吞噬者赋予使者的力量。"
+  },
+  {
+   "id": "S-009",
+   "en": "Spider-Sense",
+   "zh": "蜘蛛感应",
+   "alt_zh": [
+    "蜘蛛直觉"
+   ],
+   "category": "能力与设定",
+   "priority": 2,
+   "aliases": [],
+   "note": "蜘蛛侠的危机预感。"
+  },
+  {
+   "id": "S-010",
+   "en": "Healing Factor",
+   "zh": "自愈因子",
+   "alt_zh": [
+    "再生能力"
+   ],
+   "category": "能力与设定",
+   "priority": 2,
+   "aliases": [],
+   "note": "金刚狼等的超强再生能力。"
+  },
+  {
+   "id": "S-011",
+   "en": "Telepathy",
+   "zh": "心灵感应",
+   "alt_zh": [],
+   "category": "能力与设定",
+   "priority": 3,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "S-012",
+   "en": "Telekinesis",
+   "zh": "念力",
+   "alt_zh": [
+    "意念移物"
+   ],
+   "category": "能力与设定",
+   "priority": 3,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "S-013",
+   "en": "Teleportation",
+   "zh": "瞬间移动",
+   "alt_zh": [
+    "传送"
+   ],
+   "category": "能力与设定",
+   "priority": 3,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "S-014",
+   "en": "Shapeshifting",
+   "zh": "变形",
+   "alt_zh": [
+    "易形"
+   ],
+   "category": "能力与设定",
+   "priority": 3,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "S-015",
+   "en": "Invisibility",
+   "zh": "隐形",
+   "alt_zh": [],
+   "category": "能力与设定",
+   "priority": 3,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "S-016",
+   "en": "Super Strength",
+   "zh": "超级力量",
+   "alt_zh": [],
+   "category": "能力与设定",
+   "priority": 3,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "S-017",
+   "en": "Sorcerer Supreme",
+   "zh": "至尊魔法师",
+   "alt_zh": [
+    "至尊法师"
+   ],
+   "category": "能力与设定",
+   "priority": 2,
+   "aliases": [],
+   "note": "地球魔法守护者的头衔，古一、奇异博士曾任。"
+  },
+  {
+   "id": "S-018",
+   "en": "Mystic Arts",
+   "zh": "秘术",
+   "alt_zh": [],
+   "category": "能力与设定",
+   "priority": 3,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "S-019",
+   "en": "Masters of the Mystic Arts",
+   "zh": "秘术大师",
+   "alt_zh": [],
+   "category": "能力与设定",
+   "priority": 3,
+   "aliases": [],
+   "note": "电影《奇异博士》中的秘术师组织。"
+  },
+  {
+   "id": "S-020",
+   "en": "Astral Projection",
+   "zh": "星体投射",
+   "alt_zh": [
+    "灵魂出窍"
+   ],
+   "category": "能力与设定",
+   "priority": 3,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "S-021",
+   "en": "Omega-level Mutant",
+   "zh": "欧米伽级变种人",
+   "alt_zh": [
+    "欧米茄级变种人"
+   ],
+   "category": "能力与设定",
+   "priority": 3,
+   "aliases": [],
+   "note": "变种人力量等级的最高级别。"
+  },
+  {
+   "id": "S-022",
+   "en": "Resurrection Protocols",
+   "zh": "复活协议",
+   "alt_zh": [],
+   "category": "能力与设定",
+   "priority": 2,
+   "aliases": [],
+   "note": "克拉科时代利用“五人组”与脑波备份复活变种人的机制。"
+  },
+  {
+   "id": "S-023",
+   "en": "No More Mutants",
+   "zh": "再无变种人",
+   "alt_zh": [],
+   "category": "能力与设定",
+   "priority": 3,
+   "aliases": [],
+   "note": "绯红女巫在《M氏家族》中的名言，引发 M 日事件。"
+  },
+  {
+   "id": "S-024",
+   "en": "Hail Hydra",
+   "zh": "九头蛇万岁",
+   "alt_zh": [],
+   "category": "能力与设定",
+   "priority": 2,
+   "aliases": [],
+   "note": "九头蛇的经典口号。"
+  },
+  {
+   "id": "S-025",
+   "en": "Avengers Assemble",
+   "zh": "复仇者集结",
+   "alt_zh": [],
+   "category": "能力与设定",
+   "priority": 3,
+   "aliases": [],
+   "note": "复仇者经典口号；电影常译“复仇者，集结！”。"
+  },
+  {
+   "id": "S-026",
+   "en": "Superhuman Registration Act",
+   "zh": "超人类注册法案",
+   "alt_zh": [
+    "超级英雄注册法案"
+   ],
+   "category": "能力与设定",
+   "priority": 2,
+   "aliases": [
+    "Registration Act"
+   ],
+   "note": "《内战》的核心法案。"
+  },
+  {
+   "id": "S-027",
+   "en": "Mutant Registration Act",
+   "zh": "变种人注册法案",
+   "alt_zh": [],
+   "category": "能力与设定",
+   "priority": 2,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "S-028",
+   "en": "Sokovia Accords",
+   "zh": "索科维亚协议",
+   "alt_zh": [
+    "索科维亚协定"
+   ],
+   "category": "能力与设定",
+   "priority": 2,
+   "aliases": [],
+   "note": "电影《美国队长3》中监管超级英雄的国际协议。"
+  },
+  {
+   "id": "S-029",
+   "en": "Project Insight",
+   "zh": "洞察计划",
+   "alt_zh": [],
+   "category": "能力与设定",
+   "priority": 3,
+   "aliases": [],
+   "note": "电影《美国队长2》中的空天母舰清除计划。"
+  },
+  {
+   "id": "S-030",
+   "en": "Project Rebirth",
+   "zh": "重生计划",
+   "alt_zh": [],
+   "category": "能力与设定",
+   "priority": 3,
+   "aliases": [],
+   "note": "创造美国队长的超级士兵计划。"
+  },
+  {
+   "id": "S-031",
+   "en": "Weapon X Program",
+   "zh": "X武器计划",
+   "alt_zh": [],
+   "category": "能力与设定",
+   "priority": 2,
+   "aliases": [
+    "Weapon X"
+   ],
+   "note": "金刚狼等变种人的人体实验计划。"
+  },
+  {
+   "id": "S-032",
+   "en": "Sentinel Program",
+   "zh": "哨兵计划",
+   "alt_zh": [],
+   "category": "能力与设定",
+   "priority": 3,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "S-033",
+   "en": "Avengers Initiative",
+   "zh": "复仇者联盟计划",
+   "alt_zh": [],
+   "category": "能力与设定",
+   "priority": 3,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "S-034",
+   "en": "Fifty-State Initiative",
+   "zh": "五十州倡议",
+   "alt_zh": [],
+   "category": "能力与设定",
+   "priority": 3,
+   "aliases": [],
+   "note": "《内战》后在全美各州部署英雄团队的政府计划。"
+  },
+  {
+   "id": "S-035",
+   "en": "Montesi Formula",
+   "zh": "蒙特西公式",
+   "alt_zh": [],
+   "category": "能力与设定",
+   "priority": 3,
+   "aliases": [],
+   "note": "《黑暗神书》中能够消灭所有吸血鬼的魔法咒语；《血猎》相关。"
+  },
+  {
+   "id": "E-001",
+   "en": "Secret Empire",
+   "zh": "秘密帝国",
+   "alt_zh": [],
+   "category": "大事件与故事线",
+   "priority": 2,
+   "aliases": [],
+   "note": "2017年线级大事件（2017年4–8月）：九头蛇版美国队长统治美国；前承《复仇者：对峙》与《史蒂夫·罗杰斯：美国队长》。"
+  },
+  {
+   "id": "E-002",
+   "en": "Secret Wars",
+   "zh": "秘密战争",
+   "alt_zh": [],
+   "category": "大事件与故事线",
+   "priority": 2,
+   "aliases": [],
+   "note": "1984年与2015年同名大事件；2015年版为线级大事件（2015年5月–2016年1月），导致多元宇宙重启，前奏为《复仇者：时间耗尽》。"
+  },
+  {
+   "id": "E-003",
+   "en": "Civil War",
+   "zh": "内战",
+   "alt_zh": [],
+   "category": "大事件与故事线",
+   "priority": 2,
+   "aliases": [],
+   "note": "2006–2007年大事件；电影《美国队长3：内战》改编自本事件。"
+  },
+  {
+   "id": "E-004",
+   "en": "Civil War II",
+   "zh": "内战II",
+   "alt_zh": [],
+   "category": "大事件与故事线",
+   "priority": 3,
+   "aliases": [],
+   "note": "2016年线级大事件（2016年5–12月）：异人族尤利西斯预见未来，英雄围绕“能否预判犯罪”分裂为钢铁侠与惊奇队长两派。"
+  },
+  {
+   "id": "E-005",
+   "en": "Avengers vs. X-Men",
+   "zh": "复仇者大战X战警",
+   "alt_zh": [
+    "复仇者VS X战警"
+   ],
+   "category": "大事件与故事线",
+   "priority": 3,
+   "aliases": [
+    "AvX"
+   ],
+   "note": "2012年大事件，常简称 AvX。"
+  },
+  {
+   "id": "E-006",
+   "en": "House of M",
+   "zh": "M氏家族",
+   "alt_zh": [
+    "M皇室",
+    "M之屋"
+   ],
+   "category": "大事件与故事线",
+   "priority": 3,
+   "aliases": [],
+   "note": "2005年大事件：绯红女巫改写现实，创造变种人统治的世界。"
+  },
+  {
+   "id": "E-007",
+   "en": "M-Day",
+   "zh": "M日",
+   "alt_zh": [],
+   "category": "大事件与故事线",
+   "priority": 3,
+   "aliases": [],
+   "note": "《M氏家族》结尾绯红女巫说出“再无变种人”后，绝大多数变种人失去能力之日。"
+  },
+  {
+   "id": "E-008",
+   "en": "Infinity War",
+   "zh": "无限战争",
+   "alt_zh": [],
+   "category": "大事件与故事线",
+   "priority": 2,
+   "aliases": [],
+   "note": "1992年漫画大事件（与2018年同名电影剧情不同）。"
+  },
+  {
+   "id": "E-009",
+   "en": "Infinity Wars",
+   "zh": "无限战争（2018）",
+   "alt_zh": [],
+   "category": "大事件与故事线",
+   "priority": 3,
+   "aliases": [],
+   "note": "2018年漫画大事件（Gerry Duggan），与1992年《无限战争》同名；包含“安魂曲”卡魔拉等角色。"
+  },
+  {
+   "id": "E-010",
+   "en": "Infinity Countdown",
+   "zh": "无限倒计时",
+   "alt_zh": [],
+   "category": "大事件与故事线",
+   "priority": 3,
+   "aliases": [],
+   "note": "2018年《无限战争》的前奏故事线。"
+  },
+  {
+   "id": "E-011",
+   "en": "Infinity (2013 event)",
+   "zh": "无限（2013年大事件）",
+   "alt_zh": [],
+   "category": "大事件与故事线",
+   "priority": 3,
+   "aliases": [],
+   "note": "2013年大事件；宇宙实体 Infinity 见“无限”。"
+  },
+  {
+   "id": "E-012",
+   "en": "Annihilation",
+   "zh": "湮灭",
+   "alt_zh": [],
+   "category": "大事件与故事线",
+   "priority": 2,
+   "aliases": [],
+   "note": "2006–2007年宇宙大事件。"
+  },
+  {
+   "id": "E-013",
+   "en": "Annihilation: Conquest",
+   "zh": "湮灭：征服",
+   "alt_zh": [],
+   "category": "大事件与故事线",
+   "priority": 3,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "E-014",
+   "en": "War of Kings",
+   "zh": "诸王之战",
+   "alt_zh": [
+    "诸王纷争"
+   ],
+   "category": "大事件与故事线",
+   "priority": 3,
+   "aliases": [],
+   "note": "2009年宇宙大事件。"
+  },
+  {
+   "id": "E-015",
+   "en": "Realm of Kings",
+   "zh": "诸王领域",
+   "alt_zh": [],
+   "category": "大事件与故事线",
+   "priority": 3,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "E-016",
+   "en": "Age of Ultron",
+   "zh": "奥创纪元",
+   "alt_zh": [],
+   "category": "大事件与故事线",
+   "priority": 3,
+   "aliases": [],
+   "note": "2013年大事件（与同名电影剧情不同）。"
+  },
+  {
+   "id": "E-017",
+   "en": "Age of Apocalypse",
+   "zh": "天启时代",
+   "alt_zh": [],
+   "category": "大事件与故事线",
+   "priority": 2,
+   "aliases": [],
+   "note": "1995–1996年X战警大事件。"
+  },
+  {
+   "id": "E-018",
+   "en": "Days of Future Past",
+   "zh": "未来昔日",
+   "alt_zh": [
+    "逆转未来（电影译名）"
+   ],
+   "category": "大事件与故事线",
+   "priority": 2,
+   "aliases": [],
+   "note": "1981年X战警经典故事线；电影《X战警：逆转未来》。"
+  },
+  {
+   "id": "E-019",
+   "en": "Dark Phoenix Saga",
+   "zh": "黑凤凰传奇",
+   "alt_zh": [
+    "黑凤凰传说"
+   ],
+   "category": "大事件与故事线",
+   "priority": 2,
+   "aliases": [],
+   "note": "1980年X战警经典故事线。"
+  },
+  {
+   "id": "E-020",
+   "en": "Demon in a Bottle",
+   "zh": "瓶中恶魔",
+   "alt_zh": [],
+   "category": "大事件与故事线",
+   "priority": 3,
+   "aliases": [],
+   "note": "钢铁侠经典故事线（酗酒主题）。"
+  },
+  {
+   "id": "E-021",
+   "en": "Born Again",
+   "zh": "重生",
+   "alt_zh": [],
+   "category": "大事件与故事线",
+   "priority": 3,
+   "aliases": [],
+   "note": "夜魔侠经典故事线。"
+  },
+  {
+   "id": "E-022",
+   "en": "Kraven's Last Hunt",
+   "zh": "猎人克莱文最后的狩猎",
+   "alt_zh": [
+    "克莱文最后的狩猎"
+   ],
+   "category": "大事件与故事线",
+   "priority": 3,
+   "aliases": [],
+   "note": "蜘蛛侠经典故事线。"
+  },
+  {
+   "id": "E-023",
+   "en": "The Death of Gwen Stacy",
+   "zh": "格温·斯黛西之死",
+   "alt_zh": [
+    "格温之死"
+   ],
+   "category": "大事件与故事线",
+   "priority": 3,
+   "aliases": [],
+   "note": "1973年蜘蛛侠经典故事线。"
+  },
+  {
+   "id": "E-024",
+   "en": "Maximum Carnage",
+   "zh": "最大屠杀",
+   "alt_zh": [],
+   "category": "大事件与故事线",
+   "priority": 3,
+   "aliases": [],
+   "note": "1993年蜘蛛侠系列联动。"
+  },
+  {
+   "id": "E-025",
+   "en": "Spider-Verse",
+   "zh": "蜘蛛宇宙",
+   "alt_zh": [
+    "蜘蛛侠宇宙"
+   ],
+   "category": "大事件与故事线",
+   "priority": 2,
+   "aliases": [],
+   "note": "2014年11月–2015年初的蜘蛛侠系大事件（跨年）；Marvel.com 标为 Event；后亦泛指多元宇宙蜘蛛侠系列。"
+  },
+  {
+   "id": "E-026",
+   "en": "Brand New Day",
+   "zh": "崭新的一天",
+   "alt_zh": [],
+   "category": "大事件与故事线",
+   "priority": 3,
+   "aliases": [],
+   "note": "2008年蜘蛛侠重启故事线。"
+  },
+  {
+   "id": "E-027",
+   "en": "One More Day",
+   "zh": "多一天",
+   "alt_zh": [],
+   "category": "大事件与故事线",
+   "priority": 3,
+   "aliases": [],
+   "note": "蜘蛛侠经典故事线。"
+  },
+  {
+   "id": "E-028",
+   "en": "World War Hulk",
+   "zh": "绿巨人世界大战",
+   "alt_zh": [
+    "浩克世界大战"
+   ],
+   "category": "大事件与故事线",
+   "priority": 3,
+   "aliases": [],
+   "note": "2007年大事件。"
+  },
+  {
+   "id": "E-029",
+   "en": "Planet Hulk",
+   "zh": "绿巨人星球",
+   "alt_zh": [
+    "浩克星球"
+   ],
+   "category": "大事件与故事线",
+   "priority": 3,
+   "aliases": [],
+   "note": "2006–2007年故事线。"
+  },
+  {
+   "id": "E-030",
+   "en": "Secret Invasion",
+   "zh": "秘密入侵",
+   "alt_zh": [],
+   "category": "大事件与故事线",
+   "priority": 2,
+   "aliases": [],
+   "note": "2008年大事件：斯克鲁人潜入地球。"
+  },
+  {
+   "id": "E-031",
+   "en": "Dark Reign",
+   "zh": "黑暗统治",
+   "alt_zh": [],
+   "category": "大事件与故事线",
+   "priority": 3,
+   "aliases": [],
+   "note": "《秘密入侵》后诺曼·奥斯本掌权的时期。"
+  },
+  {
+   "id": "E-032",
+   "en": "Siege",
+   "zh": "围城",
+   "alt_zh": [],
+   "category": "大事件与故事线",
+   "priority": 3,
+   "aliases": [],
+   "note": "2010年大事件，终结黑暗统治。"
+  },
+  {
+   "id": "E-033",
+   "en": "Fear Itself",
+   "zh": "恐惧本源",
+   "alt_zh": [],
+   "category": "大事件与故事线",
+   "priority": 3,
+   "aliases": [],
+   "note": "2011年大事件。"
+  },
+  {
+   "id": "E-034",
+   "en": "Original Sin",
+   "zh": "原罪",
+   "alt_zh": [],
+   "category": "大事件与故事线",
+   "priority": 3,
+   "aliases": [],
+   "note": "2014年大事件；与角色 Sin（原罪）同名不同义，注意区分。"
+  },
+  {
+   "id": "E-035",
+   "en": "Axis",
+   "zh": "轴心",
+   "alt_zh": [
+    "善恶轴心"
+   ],
+   "category": "大事件与故事线",
+   "priority": 3,
+   "aliases": [],
+   "note": "2014年大事件（AXIS）。"
+  },
+  {
+   "id": "E-036",
+   "en": "Monsters Unleashed",
+   "zh": "怪兽出击",
+   "alt_zh": [
+    "怪物释放（直译）"
+   ],
+   "category": "大事件与故事线",
+   "priority": 3,
+   "aliases": [],
+   "note": "2017年怪兽题材事件（2017年1–3月，五期特刊加各刊 .MU 联动）；Marvel.com 称作 mega-event；中文译名尚未统一。"
+  },
+  {
+   "id": "E-037",
+   "en": "War of the Realms",
+   "zh": "诸界之战",
+   "alt_zh": [
+    "诸界战争",
+    "十界之战"
+   ],
+   "category": "大事件与故事线",
+   "priority": 2,
+   "aliases": [],
+   "note": "2019年大事件：玛勒基斯率黑暗精灵入侵中庭。"
+  },
+  {
+   "id": "E-038",
+   "en": "Empyre",
+   "zh": "帝国",
+   "alt_zh": [],
+   "category": "大事件与故事线",
+   "priority": 2,
+   "aliases": [],
+   "note": "2020年大事件：克里-斯克鲁同盟与科塔提之战；中文圈常直接用英文原名，或译作《帝国》，译名尚未统一。"
+  },
+  {
+   "id": "E-039",
+   "en": "King in Black",
+   "zh": "黑衣之王",
+   "alt_zh": [
+    "黑衣帝王"
+   ],
+   "category": "大事件与故事线",
+   "priority": 2,
+   "aliases": [],
+   "note": "2021年大事件：纳尔入侵地球。"
+  },
+  {
+   "id": "E-040",
+   "en": "Devil's Reign",
+   "zh": "魔鬼统治",
+   "alt_zh": [
+    "恶魔统治"
+   ],
+   "category": "大事件与故事线",
+   "priority": 2,
+   "aliases": [],
+   "note": "2022年大事件：金并任纽约市长，取缔超级英雄。"
+  },
+  {
+   "id": "E-041",
+   "en": "Dark Web",
+   "zh": "暗网",
+   "alt_zh": [],
+   "category": "大事件与故事线",
+   "priority": 2,
+   "aliases": [],
+   "note": "2023年大事件：深渊（本·莱利）与玛德琳·普赖尔联手。"
+  },
+  {
+   "id": "E-042",
+   "en": "Contest of Chaos",
+   "zh": "混沌之争",
+   "alt_zh": [
+    "混沌竞赛",
+    "混沌大乱斗"
+   ],
+   "category": "大事件与故事线",
+   "priority": 3,
+   "aliases": [],
+   "note": "2023年年度特刊联动；中文译名尚未统一。"
+  },
+  {
+   "id": "E-043",
+   "en": "A.X.E.: Judgment Day",
+   "zh": "A.X.E.：审判日",
+   "alt_zh": [
+    "审判日"
+   ],
+   "category": "大事件与故事线",
+   "priority": 2,
+   "aliases": [
+    "Judgment Day"
+   ],
+   "note": "2022年大事件：复仇者、永恒族与X战警三方冲突。"
+  },
+  {
+   "id": "E-044",
+   "en": "Sins of Sinister",
+   "zh": "凶兆之罪",
+   "alt_zh": [],
+   "category": "大事件与故事线",
+   "priority": 3,
+   "aliases": [],
+   "note": "2023年X战警故事线。"
+  },
+  {
+   "id": "E-045",
+   "en": "Hellfire Gala",
+   "zh": "地狱火盛会",
+   "alt_zh": [
+    "地狱火晚会"
+   ],
+   "category": "大事件与故事线",
+   "priority": 2,
+   "aliases": [],
+   "note": "克拉科时代年度变装盛会。"
+  },
+  {
+   "id": "E-046",
+   "en": "House of X",
+   "zh": "X皇室",
+   "alt_zh": [
+    "X之屋",
+    "X家族"
+   ],
+   "category": "大事件与故事线",
+   "priority": 2,
+   "aliases": [],
+   "note": "2019年X战警重启刊；中文圈常译《X皇室》。"
+  },
+  {
+   "id": "E-047",
+   "en": "Powers of X",
+   "zh": "X之力",
+   "alt_zh": [],
+   "category": "大事件与故事线",
+   "priority": 2,
+   "aliases": [],
+   "note": "与《X皇室》交替连载，共同开启克拉科时代。"
+  },
+  {
+   "id": "E-048",
+   "en": "Fall of X",
+   "zh": "X之陨落",
+   "alt_zh": [
+    "X陨落"
+   ],
+   "category": "大事件与故事线",
+   "priority": 2,
+   "aliases": [],
+   "note": "2023–2024年X战警线。"
+  },
+  {
+   "id": "E-049",
+   "en": "Fall of the House of X",
+   "zh": "X皇室陨落",
+   "alt_zh": [
+    "X之屋陨落",
+    "X皇室陷落"
+   ],
+   "category": "大事件与故事线",
+   "priority": 2,
+   "aliases": [],
+   "note": "2024年克拉科时代收官刊之一；中文译名尚未统一。"
+  },
+  {
+   "id": "E-050",
+   "en": "Rise of the Powers of X",
+   "zh": "X之力崛起",
+   "alt_zh": [],
+   "category": "大事件与故事线",
+   "priority": 2,
+   "aliases": [],
+   "note": "2024年克拉科时代收官刊之一；中文译名尚未统一。"
+  },
+  {
+   "id": "E-051",
+   "en": "X of Swords",
+   "zh": "X之剑",
+   "alt_zh": [],
+   "category": "大事件与故事线",
+   "priority": 3,
+   "aliases": [],
+   "note": "2020年X战警联动。"
+  },
+  {
+   "id": "E-052",
+   "en": "Blood Hunt",
+   "zh": "血猎",
+   "alt_zh": [],
+   "category": "大事件与故事线",
+   "priority": 2,
+   "aliases": [],
+   "note": "2024年大事件：吸血鬼全面袭击地球。"
+  },
+  {
+   "id": "E-053",
+   "en": "Contest of Champions",
+   "zh": "冠军争霸赛",
+   "alt_zh": [],
+   "category": "大事件与故事线",
+   "priority": 3,
+   "aliases": [],
+   "note": "1982年游戏主题限定系列，后多次重启；勿与手游《漫威：超级争霸战》混淆。"
+  },
+  {
+   "id": "E-054",
+   "en": "Inhumans vs. X-Men",
+   "zh": "异人族大战X战警",
+   "alt_zh": [],
+   "category": "大事件与故事线",
+   "priority": 3,
+   "aliases": [
+    "IvX"
+   ],
+   "note": "2016–2017年线级大事件（2016年11月–2017年3月；#0 2016年11月，#1 2016年12月–#6 2017年3月）：异人族与变种人围绕泰瑞根迷雾开战；前奏为《X之死》，后续为 ResurrXion。"
+  },
+  {
+   "id": "E-055",
+   "en": "Death of X",
+   "zh": "X之死",
+   "alt_zh": [],
+   "category": "大事件与故事线",
+   "priority": 3,
+   "aliases": [],
+   "note": "2016年10–11月限定系列，《异人族大战X战警》（IvX）的前奏；不计入线级大事件。"
+  },
+  {
+   "id": "E-056",
+   "en": "Avengers: Time Runs Out",
+   "zh": "复仇者：时间耗尽",
+   "alt_zh": [
+    "时间耗尽（简称）"
+   ],
+   "category": "大事件与故事线",
+   "priority": 3,
+   "aliases": [],
+   "note": "2014年10月–2015年4月，《复仇者》《新复仇者》中的《秘密战争》（2015）前奏；Marvel.com 阅读指南亦标为 Event。"
+  },
+  {
+   "id": "E-057",
+   "en": "The Black Vortex",
+   "zh": "黑漩涡",
+   "alt_zh": [
+    "黑色漩涡"
+   ],
+   "category": "大事件与故事线",
+   "priority": 3,
+   "aliases": [
+    "Black Vortex"
+   ],
+   "note": "2015年2–4月《银河护卫队》与《X战警》联动事件；Marvel.com 标为 Event；中文译名未统一。"
+  },
+  {
+   "id": "E-058",
+   "en": "Avengers: Standoff",
+   "zh": "复仇者：对峙",
+   "alt_zh": [
+    "对峙事件"
+   ],
+   "category": "大事件与故事线",
+   "priority": 3,
+   "aliases": [
+    "Avengers Standoff",
+    "Standoff"
+   ],
+   "note": "2016年3–5月“宜人丘（Pleasant Hill）”事件，复仇者系联动；《秘密帝国》的前奏之一；Marvel.com 标为 Event；中文译名未统一。"
+  },
+  {
+   "id": "E-059",
+   "en": "Dead No More: The Clone Conspiracy",
+   "zh": "克隆阴谋",
+   "alt_zh": [
+    "Dead No More：克隆阴谋",
+    "死不再来（直译）"
+   ],
+   "category": "大事件与故事线",
+   "priority": 3,
+   "aliases": [
+    "The Clone Conspiracy",
+    "Clone Conspiracy"
+   ],
+   "note": "2016年10月–2017年5月蜘蛛侠系事件（胡狼与本·莱利回归）；Marvel.com 标为 Event；中文常简称《克隆阴谋》，全名译法未统一。"
+  },
+  {
+   "id": "E-060",
+   "en": "Venomverse",
+   "zh": "毒液宇宙",
+   "alt_zh": [],
+   "category": "大事件与故事线",
+   "priority": 3,
+   "aliases": [
+    "Venomverse Saga",
+    "Edge of Venomverse"
+   ],
+   "note": "2017年毒液系联动事件（6月《Edge of Venomverse》引出《Venomverse》主线，秋季收尾）；Marvel.com 标为 Event；续篇《Venomized》在2018年；中文译名未统一。"
+  },
+  {
+   "id": "E-061",
+   "en": "Venom Inc.",
+   "zh": "毒液公司",
+   "alt_zh": [
+    "毒液联动（暂译）"
+   ],
+   "category": "大事件与故事线",
+   "priority": 3,
+   "aliases": [
+    "Venom Inc"
+   ],
+   "note": "2017年12月–2018年2月蜘蛛侠与毒液系联动事件（跨年）；Marvel.com 标为 Event；中文译名未统一。"
+  },
+  {
+   "id": "P-001",
+   "en": "Issue",
+   "zh": "期",
+   "alt_zh": [
+    "话"
+   ],
+   "category": "出版与创作术语",
+   "priority": 2,
+   "aliases": [],
+   "note": "英文漫画单期称 issue；出版信息中译“期”，读者口语常称“话”。"
+  },
+  {
+   "id": "P-002",
+   "en": "Annual",
+   "zh": "年刊",
+   "alt_zh": [],
+   "category": "出版与创作术语",
+   "priority": 2,
+   "aliases": [],
+   "note": "每年出版一次的特别刊。"
+  },
+  {
+   "id": "P-003",
+   "en": "One-Shot",
+   "zh": "单期特刊",
+   "alt_zh": [
+    "一话完结特刊"
+   ],
+   "category": "出版与创作术语",
+   "priority": 2,
+   "aliases": [],
+   "note": "一期讲完一个完整故事的独立特刊。"
+  },
+  {
+   "id": "P-004",
+   "en": "Limited Series",
+   "zh": "限定系列",
+   "alt_zh": [
+    "迷你系列（Mini-series）"
+   ],
+   "category": "出版与创作术语",
+   "priority": 2,
+   "aliases": [],
+   "note": "预定期数的短篇连载。"
+  },
+  {
+   "id": "P-005",
+   "en": "Ongoing Series",
+   "zh": "连载系列",
+   "alt_zh": [
+    "常驻刊"
+   ],
+   "category": "出版与创作术语",
+   "priority": 2,
+   "aliases": [],
+   "note": "长期连载的主刊。"
+  },
+  {
+   "id": "P-006",
+   "en": "Vol.",
+   "zh": "卷",
+   "alt_zh": [],
+   "category": "出版与创作术语",
+   "priority": 3,
+   "aliases": [],
+   "note": "Volume 的缩写，用于区分同一刊名的不同卷次。"
+  },
+  {
+   "id": "P-007",
+   "en": "Trade Paperback",
+   "zh": "平装合集",
+   "alt_zh": [
+    "合订本",
+    "TPB"
+   ],
+   "category": "出版与创作术语",
+   "priority": 2,
+   "aliases": [],
+   "note": "将若干单期合集出版的平装本。"
+  },
+  {
+   "id": "P-008",
+   "en": "Hardcover",
+   "zh": "精装本",
+   "alt_zh": [
+    "精装合集"
+   ],
+   "category": "出版与创作术语",
+   "priority": 3,
+   "aliases": [
+    "HC"
+   ],
+   "note": ""
+  },
+  {
+   "id": "P-009",
+   "en": "Omnibus",
+   "zh": "大全集",
+   "alt_zh": [
+    "综合合订本"
+   ],
+   "category": "出版与创作术语",
+   "priority": 2,
+   "aliases": [],
+   "note": "收录大量期数的精装合集。"
+  },
+  {
+   "id": "P-010",
+   "en": "Graphic Novel",
+   "zh": "图像小说",
+   "alt_zh": [],
+   "category": "出版与创作术语",
+   "priority": 2,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "P-011",
+   "en": "Variant Cover",
+   "zh": "变体封面",
+   "alt_zh": [
+    "异版封面"
+   ],
+   "category": "出版与创作术语",
+   "priority": 2,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "P-012",
+   "en": "Cover",
+   "zh": "封面",
+   "alt_zh": [],
+   "category": "出版与创作术语",
+   "priority": 3,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "P-013",
+   "en": "Cover Artist",
+   "zh": "封面画师",
+   "alt_zh": [],
+   "category": "出版与创作术语",
+   "priority": 3,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "P-014",
+   "en": "Story Arc",
+   "zh": "故事线",
+   "alt_zh": [
+    "篇章"
+   ],
+   "category": "出版与创作术语",
+   "priority": 2,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "P-015",
+   "en": "Crossover",
+   "zh": "联动",
+   "alt_zh": [
+    "跨界联动"
+   ],
+   "category": "出版与创作术语",
+   "priority": 2,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "P-016",
+   "en": "Event",
+   "zh": "大事件",
+   "alt_zh": [
+    "事件"
+   ],
+   "category": "出版与创作术语",
+   "priority": 2,
+   "aliases": [],
+   "note": "跨刊联动的大型故事。"
+  },
+  {
+   "id": "P-017",
+   "en": "Retcon",
+   "zh": "设定改写",
+   "alt_zh": [
+    "追溯性改写",
+    "吃书（口语）"
+   ],
+   "category": "出版与创作术语",
+   "priority": 3,
+   "aliases": [],
+   "note": "retroactive continuity 的缩写，指追溯修改既有设定。"
+  },
+  {
+   "id": "P-018",
+   "en": "Canon",
+   "zh": "正史",
+   "alt_zh": [
+    "正典"
+   ],
+   "category": "出版与创作术语",
+   "priority": 3,
+   "aliases": [],
+   "note": "官方认定属于正史的设定/事件。"
+  },
+  {
+   "id": "P-019",
+   "en": "Continuity",
+   "zh": "连续性",
+   "alt_zh": [
+    "世界观连贯性"
+   ],
+   "category": "出版与创作术语",
+   "priority": 3,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "P-020",
+   "en": "Reboot",
+   "zh": "重启",
+   "alt_zh": [],
+   "category": "出版与创作术语",
+   "priority": 3,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "P-021",
+   "en": "Imprint",
+   "zh": "副品牌",
+   "alt_zh": [
+    "出版子品牌"
+   ],
+   "category": "出版与创作术语",
+   "priority": 3,
+   "aliases": [],
+   "note": "如 Marvel MAX、Marvel Knights 等。"
+  },
+  {
+   "id": "P-022",
+   "en": "Writer",
+   "zh": "编剧",
+   "alt_zh": [],
+   "category": "出版与创作术语",
+   "priority": 2,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "P-023",
+   "en": "Penciller",
+   "zh": "铅笔稿画师",
+   "alt_zh": [
+    "线稿画师"
+   ],
+   "category": "出版与创作术语",
+   "priority": 2,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "P-024",
+   "en": "Inker",
+   "zh": "勾线师",
+   "alt_zh": [
+    "墨线师"
+   ],
+   "category": "出版与创作术语",
+   "priority": 2,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "P-025",
+   "en": "Colorist",
+   "zh": "上色师",
+   "alt_zh": [],
+   "category": "出版与创作术语",
+   "priority": 2,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "P-026",
+   "en": "Letterer",
+   "zh": "字母设计师",
+   "alt_zh": [
+    "文字排版师",
+    "嵌字（汉化组用语）"
+   ],
+   "category": "出版与创作术语",
+   "priority": 2,
+   "aliases": [],
+   "note": "原版漫画中负责对白文字、拟声字排布的设计者；汉化组中“嵌字”是另一工序。"
+  },
+  {
+   "id": "P-027",
+   "en": "Lettering",
+   "zh": "字母排布",
+   "alt_zh": [
+    "文字排版"
+   ],
+   "category": "出版与创作术语",
+   "priority": 3,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "P-028",
+   "en": "Editor",
+   "zh": "编辑",
+   "alt_zh": [],
+   "category": "出版与创作术语",
+   "priority": 2,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "P-029",
+   "en": "Editor-in-Chief",
+   "zh": "总编辑",
+   "alt_zh": [
+    "主编"
+   ],
+   "category": "出版与创作术语",
+   "priority": 3,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "P-030",
+   "en": "Speech Bubble",
+   "zh": "对话气泡",
+   "alt_zh": [
+    "对话框"
+   ],
+   "category": "出版与创作术语",
+   "priority": 2,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "P-031",
+   "en": "Caption",
+   "zh": "旁白框",
+   "alt_zh": [
+    "说明框"
+   ],
+   "category": "出版与创作术语",
+   "priority": 2,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "P-032",
+   "en": "Sound Effect",
+   "zh": "拟声词",
+   "alt_zh": [
+    "音效字",
+    "拟声字",
+    "SFX"
+   ],
+   "category": "出版与创作术语",
+   "priority": 2,
+   "aliases": [
+    "SFX"
+   ],
+   "note": ""
+  },
+  {
+   "id": "P-033",
+   "en": "Panel",
+   "zh": "画格",
+   "alt_zh": [
+    "分镜格"
+   ],
+   "category": "出版与创作术语",
+   "priority": 2,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "P-034",
+   "en": "Splash Page",
+   "zh": "整页大图",
+   "alt_zh": [
+    "满版大图"
+   ],
+   "category": "出版与创作术语",
+   "priority": 3,
+   "aliases": [],
+   "note": "整页由单幅画面构成的画格。"
+  },
+  {
+   "id": "P-035",
+   "en": "Spread",
+   "zh": "跨页",
+   "alt_zh": [
+    "双页跨页"
+   ],
+   "category": "出版与创作术语",
+   "priority": 3,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "P-036",
+   "en": "Gutter",
+   "zh": "格间空白",
+   "alt_zh": [],
+   "category": "出版与创作术语",
+   "priority": 3,
+   "aliases": [],
+   "note": "漫画画格之间的留白。"
+  },
+  {
+   "id": "P-037",
+   "en": "Script",
+   "zh": "剧本",
+   "alt_zh": [
+    "文字脚本"
+   ],
+   "category": "出版与创作术语",
+   "priority": 3,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "P-038",
+   "en": "Plot",
+   "zh": "情节",
+   "alt_zh": [
+    "剧情"
+   ],
+   "category": "出版与创作术语",
+   "priority": 3,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "P-039",
+   "en": "Golden Age",
+   "zh": "黄金时代",
+   "alt_zh": [],
+   "category": "出版与创作术语",
+   "priority": 3,
+   "aliases": [],
+   "note": "约1938–1950年的美国漫画时期。"
+  },
+  {
+   "id": "P-040",
+   "en": "Silver Age",
+   "zh": "白银时代",
+   "alt_zh": [],
+   "category": "出版与创作术语",
+   "priority": 3,
+   "aliases": [],
+   "note": "约1956–1970年的美国漫画时期。"
+  },
+  {
+   "id": "P-041",
+   "en": "Bronze Age",
+   "zh": "青铜时代",
+   "alt_zh": [],
+   "category": "出版与创作术语",
+   "priority": 3,
+   "aliases": [],
+   "note": "约1970–1985年的美国漫画时期。"
+  },
+  {
+   "id": "P-042",
+   "en": "Modern Age",
+   "zh": "现代",
+   "alt_zh": [
+    "现代漫画时期"
+   ],
+   "category": "出版与创作术语",
+   "priority": 3,
+   "aliases": [],
+   "note": "约1985年至今的美国漫画时期。"
+  },
+  {
+   "id": "P-043",
+   "en": "Comic Code Authority",
+   "zh": "漫画准则管理局",
+   "alt_zh": [
+    "漫画规范管理局"
+   ],
+   "category": "出版与创作术语",
+   "priority": 3,
+   "aliases": [],
+   "note": "美国漫画审查机构。"
+  },
+  {
+   "id": "P-044",
+   "en": "House of Ideas",
+   "zh": "创意之屋",
+   "alt_zh": [],
+   "category": "出版与创作术语",
+   "priority": 3,
+   "aliases": [],
+   "note": "漫威的别称。"
+  },
+  {
+   "id": "P-045",
+   "en": "Bullpen",
+   "zh": "牛棚",
+   "alt_zh": [],
+   "category": "出版与创作术语",
+   "priority": 3,
+   "aliases": [],
+   "note": "漫威编辑部/画师团队的俗称。"
+  },
+  {
+   "id": "P-046",
+   "en": "No-Prize",
+   "zh": "无奖",
+   "alt_zh": [],
+   "category": "出版与创作术语",
+   "priority": 3,
+   "aliases": [],
+   "note": "漫威颁发给指出设定错误读者的虚拟奖励。"
+  },
+  {
+   "id": "P-047",
+   "en": "Marvel Comics",
+   "zh": "漫威漫画",
+   "alt_zh": [
+    "漫威"
+   ],
+   "category": "出版与创作术语",
+   "priority": 1,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "P-048",
+   "en": "Marvel Entertainment",
+   "zh": "漫威娱乐",
+   "alt_zh": [],
+   "category": "出版与创作术语",
+   "priority": 3,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "P-049",
+   "en": "Marvel Studios",
+   "zh": "漫威影业",
+   "alt_zh": [],
+   "category": "出版与创作术语",
+   "priority": 2,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "P-050",
+   "en": "Marvel Television",
+   "zh": "漫威电视",
+   "alt_zh": [],
+   "category": "出版与创作术语",
+   "priority": 3,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "P-051",
+   "en": "Marvel Cinematic Universe",
+   "zh": "漫威电影宇宙",
+   "alt_zh": [],
+   "category": "出版与创作术语",
+   "priority": 2,
+   "aliases": [
+    "MCU"
+   ],
+   "note": "简称 MCU。"
+  },
+  {
+   "id": "P-052",
+   "en": "MCU",
+   "zh": "漫威电影宇宙",
+   "alt_zh": [],
+   "category": "出版与创作术语",
+   "priority": 2,
+   "aliases": [
+    "Marvel Cinematic Universe"
+   ],
+   "note": ""
+  },
+  {
+   "id": "P-053",
+   "en": "Marvel Knights",
+   "zh": "漫威骑士",
+   "alt_zh": [],
+   "category": "出版与创作术语",
+   "priority": 3,
+   "aliases": [],
+   "note": "1998年推出的成人向副品牌。"
+  },
+  {
+   "id": "P-054",
+   "en": "Marvel MAX",
+   "zh": "漫威MAX",
+   "alt_zh": [],
+   "category": "出版与创作术语",
+   "priority": 3,
+   "aliases": [],
+   "note": "面向成人读者的副品牌，保留 MAX 不译。"
+  },
+  {
+   "id": "P-055",
+   "en": "Ultimate Marvel",
+   "zh": "终极漫威",
+   "alt_zh": [],
+   "category": "出版与创作术语",
+   "priority": 2,
+   "aliases": [],
+   "note": "终极宇宙系列品牌。"
+  },
+  {
+   "id": "P-056",
+   "en": "Marvel 2099",
+   "zh": "漫威2099",
+   "alt_zh": [],
+   "category": "出版与创作术语",
+   "priority": 3,
+   "aliases": [],
+   "note": "未来主义平行时间线系列。"
+  },
+  {
+   "id": "P-057",
+   "en": "Marvel NOW!",
+   "zh": "漫威NOW!",
+   "alt_zh": [],
+   "category": "出版与创作术语",
+   "priority": 3,
+   "aliases": [],
+   "note": "2012年起的品牌/重启计划，NOW! 保留。"
+  },
+  {
+   "id": "P-058",
+   "en": "All-New, All-Different Marvel",
+   "zh": "全新全异漫威",
+   "alt_zh": [],
+   "category": "出版与创作术语",
+   "priority": 3,
+   "aliases": [],
+   "note": "2015年品牌计划。"
+  },
+  {
+   "id": "P-059",
+   "en": "Marvel Legacy",
+   "zh": "漫威传承",
+   "alt_zh": [],
+   "category": "出版与创作术语",
+   "priority": 3,
+   "aliases": [],
+   "note": "2017年品牌计划。"
+  },
+  {
+   "id": "P-060",
+   "en": "Fresh Start",
+   "zh": "全新起点",
+   "alt_zh": [],
+   "category": "出版与创作术语",
+   "priority": 3,
+   "aliases": [],
+   "note": "2018年品牌计划。"
+  },
+  {
+   "id": "P-061",
+   "en": "Dawn of X",
+   "zh": "X之黎明",
+   "alt_zh": [],
+   "category": "出版与创作术语",
+   "priority": 3,
+   "aliases": [],
+   "note": "2019年X战警线品牌。"
+  },
+  {
+   "id": "P-062",
+   "en": "Krakoa Era",
+   "zh": "克拉科时代",
+   "alt_zh": [
+    "克拉科亚时代"
+   ],
+   "category": "出版与创作术语",
+   "priority": 2,
+   "aliases": [],
+   "note": "2019–2024年X战警线以克拉科岛为核心的时期。"
+  },
+  {
+   "id": "K-001",
+   "en": "The Amazing Spider-Man",
+   "zh": "神奇蜘蛛侠",
+   "alt_zh": [
+    "超凡蜘蛛侠（电影译名）"
+   ],
+   "category": "系列与刊名",
+   "priority": 2,
+   "aliases": [
+    "Amazing Spider-Man"
+   ],
+   "note": "漫画刊名通行“神奇蜘蛛侠”；电影《超凡蜘蛛侠》英文同名。"
+  },
+  {
+   "id": "K-002",
+   "en": "Friendly Neighborhood Spider-Man",
+   "zh": "友好邻居蜘蛛侠",
+   "alt_zh": [
+    "邻家蜘蛛侠"
+   ],
+   "category": "系列与刊名",
+   "priority": 3,
+   "aliases": [
+    "The Friendly Neighborhood Spider-Man"
+   ],
+   "note": ""
+  },
+  {
+   "id": "K-003",
+   "en": "Superior Spider-Man",
+   "zh": "究极蜘蛛侠",
+   "alt_zh": [],
+   "category": "系列与刊名",
+   "priority": 2,
+   "aliases": [],
+   "note": "章鱼博士意识占据彼得·帕克身体时期的刊名/身份。"
+  },
+  {
+   "id": "K-004",
+   "en": "The Invincible Iron Man",
+   "zh": "无敌钢铁侠",
+   "alt_zh": [],
+   "category": "系列与刊名",
+   "priority": 2,
+   "aliases": [
+    "Invincible Iron Man"
+   ],
+   "note": ""
+  },
+  {
+   "id": "K-005",
+   "en": "The Mighty Thor",
+   "zh": "神威雷神",
+   "alt_zh": [
+    "强大的雷神（直译）"
+   ],
+   "category": "系列与刊名",
+   "priority": 3,
+   "aliases": [
+    "Mighty Thor"
+   ],
+   "note": "简·福斯特任雷神时期的刊名；中文译名有“神威雷神”“强大的雷神”等。"
+  },
+  {
+   "id": "K-006",
+   "en": "The Incredible Hulk",
+   "zh": "不可思议的浩克",
+   "alt_zh": [
+    "无敌浩克（电影译名）"
+   ],
+   "category": "系列与刊名",
+   "priority": 2,
+   "aliases": [
+    "Incredible Hulk"
+   ],
+   "note": "电影 The Incredible Hulk 在大陆译《无敌浩克》。"
+  },
+  {
+   "id": "K-007",
+   "en": "The Immortal Hulk",
+   "zh": "不朽浩克",
+   "alt_zh": [],
+   "category": "系列与刊名",
+   "priority": 2,
+   "aliases": [
+    "Immortal Hulk"
+   ],
+   "note": ""
+  },
+  {
+   "id": "K-008",
+   "en": "Uncanny X-Men",
+   "zh": "非凡X战警",
+   "alt_zh": [],
+   "category": "系列与刊名",
+   "priority": 2,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "K-009",
+   "en": "New X-Men",
+   "zh": "新X战警",
+   "alt_zh": [],
+   "category": "系列与刊名",
+   "priority": 3,
+   "aliases": [],
+   "note": "2001年格兰特·莫里森主笔的X战警刊名；注意与 New Mutants（新变种人）区分。"
+  },
+  {
+   "id": "K-010",
+   "en": "All-New X-Men",
+   "zh": "全新X战警",
+   "alt_zh": [],
+   "category": "系列与刊名",
+   "priority": 3,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "K-011",
+   "en": "Immortal X-Men",
+   "zh": "不朽X战警",
+   "alt_zh": [],
+   "category": "系列与刊名",
+   "priority": 3,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "K-012",
+   "en": "Ultimate Spider-Man",
+   "zh": "终极蜘蛛侠",
+   "alt_zh": [],
+   "category": "系列与刊名",
+   "priority": 3,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "K-013",
+   "en": "Ultimate X-Men",
+   "zh": "终极X战警",
+   "alt_zh": [],
+   "category": "系列与刊名",
+   "priority": 3,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "K-014",
+   "en": "Ultimate Fantastic Four",
+   "zh": "终极神奇四侠",
+   "alt_zh": [],
+   "category": "系列与刊名",
+   "priority": 3,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "K-015",
+   "en": "Old Man Logan",
+   "zh": "老罗根",
+   "alt_zh": [
+    "老年金刚狼"
+   ],
+   "category": "系列与刊名",
+   "priority": 3,
+   "aliases": [],
+   "note": "故事线/刊名。"
+  },
+  {
+   "id": "K-016",
+   "en": "Marvel Zombies",
+   "zh": "漫威丧尸",
+   "alt_zh": [],
+   "category": "系列与刊名",
+   "priority": 3,
+   "aliases": [],
+   "note": "平行宇宙系列。"
+  },
+  {
+   "id": "K-017",
+   "en": "Deadpool Kills the Marvel Universe",
+   "zh": "死侍屠杀漫威宇宙",
+   "alt_zh": [
+    "死侍杀死漫威宇宙"
+   ],
+   "category": "系列与刊名",
+   "priority": 3,
+   "aliases": [],
+   "note": ""
+  },
+  {
+   "id": "K-018",
+   "en": "What If?",
+   "zh": "假如？",
+   "alt_zh": [
+    "假如…？"
+   ],
+   "category": "系列与刊名",
+   "priority": 2,
+   "aliases": [
+    "What If"
+   ],
+   "note": "漫威平行宇宙系列；动画剧集译《假如…？》。"
+  },
+  {
+   "id": "K-019",
+   "en": "Steve Rogers: Captain America",
+   "zh": "史蒂夫·罗杰斯：美国队长",
+   "alt_zh": [],
+   "category": "系列与刊名",
+   "priority": 2,
+   "aliases": [],
+   "note": "2016–2017年连载刊名，与《秘密帝国》剧情直接相关。"
+  }
+ ]
+}

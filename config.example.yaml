@@ -1,0 +1,93 @@
+# 漫画 AI 自动汉化工具示例配置（复制为 config.yaml 或首次启动自动生成）
+device: "cuda"
+pipeline_overlap: true
+auto_hardware_profile: true
+hardware_fingerprint: ""
+
+paths:
+  models_dir: "./models"
+  glossary_path: "./glossary/local_glossary.json"
+  marvel_glossary_dir: "./glossary"
+  marvel_glossary_enabled: true
+  font_bold: "C:/Windows/Fonts/msyhbd.ttc"
+  font_regular: "C:/Windows/Fonts/msyh.ttc"
+
+archive:
+  sevenzip_exe: "7z"
+  skip_cover: true
+  ignore_patterns:
+    - "zwater"
+    - "zzz"
+    - "credit"
+    - "credits"
+    - "promo"
+
+detector:
+  onnx_path: "./models/comictextdetector.pt.onnx"
+  input_size: 1024
+  score_threshold: 0.35
+  iou_threshold: 0.30
+  min_box_area: 350
+  supplement_titles: true
+  recap_pages: ["p001", "p002"]
+  recap_min_high_conf: 3
+
+ocr:
+  engine: "qwen_vl"
+  qwen_model_id: "./models/Qwen3-VL-4B-Instruct"
+  hybrid_conf_threshold: 0.92
+  batch_size: 16
+  max_new_tokens: 160
+  crop_padding_px: 10
+
+translator:
+  provider: "openai_compatible"
+  chunk_size: 50
+  context_window: 4
+  max_retries: 2
+  timeout_s: 60.0
+  update_glossary: false
+  glossary_min_priority: 3
+  glossary_max_terms: 80
+  glossary_include_ambiguous: false
+  openai_base_url: "https://api.deepseek.com/v1"
+  openai_model: "deepseek-chat"
+  openai_api_key: ""
+  openai_reasoning_effort: ""
+  concurrency: 6
+  ollama_base_url: "http://localhost:11434"
+  ollama_model: "qwen2.5:14b"
+
+inpainter:
+  lama_model_path: "./models/big-lama.pt"
+  use_lama_for_complex: true
+  flat_std_threshold: 24.0
+  flat_ratio_threshold: 0.60
+  ink_dist_threshold: 58.0
+  erase_pad: 3
+  verify_residual: true
+  verify_ctd_mode: "auto"
+  residual_ratio: 0.30
+  min_erase_coverage: 0.06
+  plate_fallback: true
+
+typesetter:
+  font_size_hi_ratio: 0.0132
+  font_size_lo: 14
+  line_height_ratio: 1.16
+  contour_margin_ratio: 0.058
+  margin_preset: "standard"
+  text_free_stroke_width: 3
+  plate_mode: false
+  qa_min_font_size: 18
+  qa_save_crops: true
+
+output:
+  export_pdf: true
+  export_cbz: true
+  jpeg_quality: 94
+  pdf_dpi: 150
+  render_workers: 4
+  cover_credit_enabled: true
+  cover_credit_text: "AI翻译 by七夜（aigame.fan）"
+  cover_credit_corner: "bottom_right"
