@@ -122,7 +122,9 @@ class TypesetterConfig(BaseModel):
 class OutputConfig(BaseModel):
     export_pdf: bool = True
     export_cbz: bool = True
+    export_epub: bool = False  # Zero-dependency fixed-layout EPUB 3 (Kindle / Apple Books / Kobo)
     jpeg_quality: int = 94
+    output_scale: Literal[100, 80, 50] = 100  # Output resolution % of source image
     pdf_dpi: int = 150
     render_workers: int = 4  # 1=single-process, 2-8=CPU+GPU parallel rendering
     cover_credit_enabled: bool = True

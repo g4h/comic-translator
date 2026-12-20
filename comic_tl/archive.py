@@ -1,14 +1,18 @@
 from __future__ import annotations
 
+import datetime
+import html
 import os
 import re
 import shutil
 import subprocess
+import uuid
 import zipfile
 from pathlib import Path
 from typing import Iterable
 
 import pymupdf as fitz
+from PIL import Image
 
 IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".webp", ".bmp"}
 ARCHIVE_EXTS = {".cbr", ".cbz", ".rar", ".zip", ".7z"}
@@ -227,4 +231,155 @@ def export_pdf(page_paths: list[Path], out_pdf: str | Path) -> Path:
         doc.save(str(out), garbage=3, deflate=True)
     finally:
         doc.close()
+    return out
+
+
+def export_epub(
+    page_paths: list[Path],
+    out_epub: str | Path,
+    title: str | None = None,
+) -> Path:
+    """Package JPEG comic pages into a zero-dependency fixed-layout EPUB 3 archive.
+
+    Compatible with Kindle (Send to Kindle), Apple Books, Kobo, Calibre, and 微信读书.
+    Images are stored with ZIP_STORED (JPEG is already compressed) for CBZ-like speed.
+    """
+    out = Path(out_epub)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    sorted_pages = sorted(page_paths, key=lambda x: natural_key(x.name))
+    if not sorted_pages:
+        raise ValueError("Cannot export empty EPUB: no page images provided")
+
+    book_title = (title or out.stem).strip()
+    esc_title = html.escape(book_title, quote=True)
+    book_uuid = f"urn:uuid:{uuid.uuid4()}"
+    modified = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+    # Read dimensions from JPEG headers only (no pixel decode)
+    page_sizes: list[tuple[int, int]] = []
+    for p in sorted_pages:
+        with Image.open(p) as im:
+            page_sizes.append(im.size)
+    first_w, first_h = page_sizes[0]
+
+    def _mime(p: Path) -> str:
+        ext = p.suffix.lower()
+        if ext in {".jpg", ".jpeg"}:
+            return "image/jpeg"
+        if ext == ".png":
+            return "image/png"
+        if ext == ".webp":
+            return "image/webp"
+        return "image/jpeg"
+
+    container_xml = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container">\n'
+        '  <rootfiles>\n'
+        '    <rootfile full-path="OEBPS/content.opf" media-type="application/oebps-package+xml"/>\n'
+        '  </rootfiles>\n'
+        '</container>\n'
+    )
+
+    styles_css = (
+        "@page { margin: 0; padding: 0; }\n"
+        "html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: #000; overflow: hidden; }\n"
+        ".page { margin: 0; padding: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }\n"
+        ".page img { display: block; width: 100%; height: 100%; object-fit: contain; }\n"
+    )
+
+    manifest_items = [
+        '    <item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/>',
+        '    <item id="css" href="styles.css" media-type="text/css"/>',
+    ]
+    spine_items: list[str] = []
+    nav_items: list[str] = []
+
+    for i, p in enumerate(sorted_pages):
+        img_name = f"page_{i:04d}{p.suffix.lower() or '.jpg'}"
+        xhtml_name = f"page_{i:04d}.xhtml"
+        img_props = ' properties="cover-image"' if i == 0 else ""
+        manifest_items.append(
+            f'    <item id="img_{i:04d}" href="images/{img_name}" media-type="{_mime(p)}"{img_props}/>'
+        )
+        manifest_items.append(
+            f'    <item id="page_{i:04d}" href="pages/{xhtml_name}" media-type="application/xhtml+xml"/>'
+        )
+        spine_items.append(f'    <itemref idref="page_{i:04d}"/>')
+        if i == 0:
+            nav_items.append(f'        <li><a href="pages/{xhtml_name}">封面</a></li>')
+        elif i == 1:
+            nav_items.append(f'        <li><a href="pages/{xhtml_name}">正文开始</a></li>')
+
+    content_opf = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="bookid">\n'
+        '  <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">\n'
+        f'    <dc:identifier id="bookid">{book_uuid}</dc:identifier>\n'
+        f'    <dc:title>{esc_title}</dc:title>\n'
+        '    <dc:language>zh-CN</dc:language>\n'
+        f'    <meta property="dcterms:modified">{modified}</meta>\n'
+        '    <meta property="rendition:layout">pre-paginated</meta>\n'
+        '    <meta property="rendition:orientation">auto</meta>\n'
+        '    <meta property="rendition:spread">none</meta>\n'
+        '    <meta name="fixed-layout" content="true"/>\n'
+        f'    <meta name="original-resolution" content="{first_w}x{first_h}"/>\n'
+        '  </metadata>\n'
+        '  <manifest>\n'
+        + "\n".join(manifest_items)
+        + '\n  </manifest>\n'
+        '  <spine page-progression-direction="ltr">\n'
+        + "\n".join(spine_items)
+        + '\n  </spine>\n'
+        '</package>\n'
+    )
+
+    nav_xhtml = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<!DOCTYPE html>\n'
+        '<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="zh-CN">\n'
+        '  <head>\n'
+        '    <meta charset="utf-8"/>\n'
+        f'    <title>{esc_title}</title>\n'
+        '  </head>\n'
+        '  <body>\n'
+        '    <nav epub:type="toc" id="toc">\n'
+        '      <h1>目录</h1>\n'
+        '      <ol>\n'
+        + "\n".join(nav_items)
+        + '\n      </ol>\n'
+        '    </nav>\n'
+        '  </body>\n'
+        '</html>\n'
+    )
+
+    with zipfile.ZipFile(out, "w") as zf:
+        # EPUB spec: mimetype MUST be first and uncompressed (ZIP_STORED)
+        zf.writestr("mimetype", "application/epub+zip", compress_type=zipfile.ZIP_STORED)
+        zf.writestr("META-INF/container.xml", container_xml, compress_type=zipfile.ZIP_DEFLATED)
+        zf.writestr("OEBPS/styles.css", styles_css, compress_type=zipfile.ZIP_DEFLATED)
+        zf.writestr("OEBPS/content.opf", content_opf, compress_type=zipfile.ZIP_DEFLATED)
+        zf.writestr("OEBPS/nav.xhtml", nav_xhtml, compress_type=zipfile.ZIP_DEFLATED)
+
+        for i, (p, (pw, ph)) in enumerate(zip(sorted_pages, page_sizes)):
+            img_name = f"page_{i:04d}{p.suffix.lower() or '.jpg'}"
+            xhtml_name = f"page_{i:04d}.xhtml"
+            zf.write(p, arcname=f"OEBPS/images/{img_name}", compress_type=zipfile.ZIP_STORED)
+            page_xhtml = (
+                '<?xml version="1.0" encoding="UTF-8"?>\n'
+                '<!DOCTYPE html>\n'
+                '<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-CN">\n'
+                '  <head>\n'
+                '    <meta charset="utf-8"/>\n'
+                f'    <meta name="viewport" content="width={pw}, height={ph}"/>\n'
+                f'    <title>{esc_title} - {i + 1}</title>\n'
+                '    <link rel="stylesheet" type="text/css" href="../styles.css"/>\n'
+                '  </head>\n'
+                '  <body>\n'
+                f'    <div class="page"><img src="../images/{img_name}" alt="Page {i + 1}"/></div>\n'
+                '  </body>\n'
+                '</html>\n'
+            )
+            zf.writestr(f"OEBPS/pages/{xhtml_name}", page_xhtml, compress_type=zipfile.ZIP_DEFLATED)
+
     return out

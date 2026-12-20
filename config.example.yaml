@@ -85,7 +85,9 @@ typesetter:
 output:
   export_pdf: true
   export_cbz: true
+  export_epub: false
   jpeg_quality: 94
+  output_scale: 100
   pdf_dpi: 150
   render_workers: 4
   cover_credit_enabled: true

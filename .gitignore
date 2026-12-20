@@ -21,5 +21,6 @@ Thumbs.db
 *.cbz
 *.cbr
 *.pdf
+*.epub
 *.tmp
 _extracted_batch/

@@ -1401,17 +1401,26 @@
             </h3>
             <span class="card-sub">打包与术语库</span>
           </div>
-          <div class="row" style="gap:18px;margin-bottom:10px;">
-            <label class="toggle-row"><input type="checkbox" id="cfg_cbz" />导出 CBZ（高速 ZIP_STORED）</label>
+          <div class="row" style="gap:16px;margin-bottom:10px;">
+            <label class="toggle-row"><input type="checkbox" id="cfg_cbz" />导出 CBZ</label>
             <label class="toggle-row"><input type="checkbox" id="cfg_pdf" />导出 PDF</label>
+            <label class="toggle-row"><input type="checkbox" id="cfg_epub" />导出 EPUB（Kindle）</label>
           </div>
           <div class="row">
             <div class="field">
               <label>JPEG 画质 <span class="val-pill" id="lblJpeg">94</span></label>
               <input type="range" id="cfg_jpeg_q" min="75" max="98" step="1" oninput="lblJpeg.textContent=this.value" />
             </div>
-            <div class="field" style="max-width:165px;">
-              <label>渲染并行进程 (1–8)</label>
+            <div class="field" style="max-width:140px;">
+              <label>输出分辨率</label>
+              <select id="cfg_output_scale">
+                <option value="100">100%（原图）</option>
+                <option value="80">80%（省空间）</option>
+                <option value="50">50%（轻量便携）</option>
+              </select>
+            </div>
+            <div class="field" style="max-width:145px;">
+              <label>并行进程 (1–8)</label>
               <input type="number" id="cfg_render_workers" min="1" max="8" />
             </div>
           </div>
@@ -1679,8 +1688,10 @@ async function loadConfig() {
 
   $('cfg_cbz').checked = !!c.output.export_cbz;
   $('cfg_pdf').checked = !!c.output.export_pdf;
+  $('cfg_epub').checked = !!c.output.export_epub;
   $('cfg_jpeg_q').value = c.output.jpeg_quality;
   $('lblJpeg').textContent = c.output.jpeg_quality;
+  $('cfg_output_scale').value = String(c.output.output_scale || 100);
   $('cfg_render_workers').value = c.output.render_workers || 4;
   $('cfg_pipeline_overlap').checked = c.pipeline_overlap !== false;
   $('cfg_auto_hw').checked = c.auto_hardware_profile !== false;
@@ -1863,7 +1874,9 @@ async function saveConfig(silent = false) {
 
   c.output.export_cbz = $('cfg_cbz').checked;
   c.output.export_pdf = $('cfg_pdf').checked;
+  c.output.export_epub = $('cfg_epub').checked;
   c.output.jpeg_quality = parseInt($('cfg_jpeg_q').value) || 94;
+  c.output.output_scale = [100, 80, 50].includes(parseInt($('cfg_output_scale').value, 10)) ? parseInt($('cfg_output_scale').value, 10) : 100;
   c.output.render_workers = Math.max(1, Math.min(8, parseInt($('cfg_render_workers').value) || 4));
   c.pipeline_overlap = $('cfg_pipeline_overlap').checked;
   c.auto_hardware_profile = $('cfg_auto_hw').checked;

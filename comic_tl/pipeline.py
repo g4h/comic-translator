@@ -17,7 +17,7 @@ from PIL import Image, ImageFile
 
 ImageFile.LOAD_TRUNCATED_IMAGES = True
 
-from comic_tl.archive import discover_batch_inputs, export_cbz, export_pdf, extract_archive
+from comic_tl.archive import discover_batch_inputs, export_cbz, export_epub, export_pdf, extract_archive
 from comic_tl.config import AppConfig, InpainterConfig, TypesetterConfig
 from comic_tl.detector import ComicDetector
 from comic_tl.inpainter import ComicInpainter
@@ -202,6 +202,18 @@ def _prepare_active_blocks(
 _CPU_INPAINTER_CACHE: dict[str, ComicInpainter] = {}
 
 
+def _resize_for_output(arr_out: np.ndarray, scale_pct: int) -> Image.Image:
+    """Convert RGB array to PIL Image and optionally downscale with Lanczos."""
+    img = Image.fromarray(arr_out)
+    pct = int(scale_pct or 100)
+    if pct >= 100 or pct <= 0:
+        return img
+    w, h = img.size
+    nw = max(1, int(round(w * pct / 100.0)))
+    nh = max(1, int(round(h * pct / 100.0)))
+    return img.resize((nw, nh), Image.Resampling.LANCZOS)
+
+
 def _cpu_render_worker(job: dict[str, Any]) -> dict[str, Any]:
     """Attempt to render a single page purely on CPU without touching CUDA.
 
@@ -219,6 +231,7 @@ def _cpu_render_worker(job: dict[str, Any]) -> dict[str, Any]:
     ts_cfg_dict = job["typesetter_cfg"]
     font_bold = job["font_bold"]
     jpeg_quality = int(job["jpeg_quality"])
+    output_scale = int(job.get("output_scale", 100))
     save_crops = bool(job["save_crops"])
     verify = bool(job["verify"])
     cover_credit = job.get("cover_credit")
@@ -311,7 +324,7 @@ def _cpu_render_worker(job: dict[str, Any]) -> dict[str, Any]:
             corner=cover_credit["corner"],
         )
 
-    Image.fromarray(arr).save(out_img_path, quality=jpeg_quality, subsampling=0)
+    _resize_for_output(arr, output_scale).save(out_img_path, quality=jpeg_quality, subsampling=0)
     return {"idx": idx, "status": "done", "warnings": page_warnings, "repairs": page_repairs}
 
 
@@ -831,6 +844,7 @@ class ComicPipeline:
 
         n_pages = len(pages_trans)
         jq = self.cfg.output.jpeg_quality
+        output_scale = int(getattr(self.cfg.output, "output_scale", 100))
         verify = bool(self.cfg.inpainter.verify_residual)
         render_workers = max(1, int(getattr(self.cfg.output, "render_workers", 4)))
         use_parallel = render_workers > 1 and n_pages >= 16
@@ -850,7 +864,7 @@ class ComicPipeline:
         completed_cnt = 0
 
         def _save_jpeg(arr_out: np.ndarray, dest: Path) -> None:
-            Image.fromarray(arr_out).save(dest, quality=jq, subsampling=0)
+            _resize_for_output(arr_out, output_scale).save(dest, quality=jq, subsampling=0)
 
         cover_credit_payload = (
             {
@@ -934,6 +948,7 @@ class ComicPipeline:
                             "typesetter_cfg": ts_cfg_dict,
                             "font_bold": self.cfg.paths.font_bold,
                             "jpeg_quality": jq,
+                            "output_scale": output_scale,
                             "save_crops": save_crops,
                             "verify": verify,
                             "cover_credit": cover_credit_payload if idx == 0 else None,
@@ -1021,7 +1036,7 @@ class ComicPipeline:
         )
 
         # Stage 5: Packaging (pure CPU/disk, NO gpu_lock held!)
-        _emit("pack", f"[5. 打包] {work.name} 正在打包导出 CBZ/PDF...", 0, 1)
+        _emit("pack", f"[5. 打包] {work.name} 正在打包导出 CBZ/PDF/EPUB...", 0, 1)
         stem = self._output_stem(work)
         out_files: dict[str, str] = {}
         if self.cfg.output.export_cbz:
@@ -1030,6 +1045,9 @@ class ComicPipeline:
         if self.cfg.output.export_pdf:
             pdf_path = export_pdf(rendered_paths, work / f"{stem}.pdf")
             out_files["pdf"] = str(pdf_path)
+        if getattr(self.cfg.output, "export_epub", False):
+            epub_path = export_epub(rendered_paths, work / f"{stem}.epub", title=stem)
+            out_files["epub"] = str(epub_path)
 
         t_render = round(time.time() - t0, 2)
         self._write_json(work / "done.json", {"outputs": out_files, "finished": time.strftime("%Y-%m-%d %H:%M:%S")})
