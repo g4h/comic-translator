@@ -130,3 +130,8 @@ python cli.py render "D:\Comics_CN\book_CN"
 
 ## 七、免责声明
 > 本工具仅用于个人学习与阅读辅助，不提供或分发任何版权漫画资源，请使用您自行合法获取的 `.cbz / .cbr / .zip / .rar / .7z` 文件或图片文件夹。
+
+---
+
+## 友情链接
+- [LINUX DO](https://linux.do)
