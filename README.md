@@ -14,7 +14,7 @@
 ### 2. 连体气泡与黄色编辑注释 — *King In Black Omnibus* (p542 · 23 块 / 357 字)
 ![King In Black Preview](docs/preview_king_in_black.jpg)
 
-### 3. 场景背景横幅擦除重绘 — *Dark Web Omnibus* (p541 · 17 块 / 316 字)
+### 3. 排版与样式升级前后对比 — *Dark Web Omnibus* (p541 · 17 块 · 优化前 / 优化后 v2)
 ![Dark Web Preview](docs/preview_dark_web.jpg)
 
 ### 4. 深色旁白框与复杂背景排版 — *A.X.E.: Judgment Day* (p199 · 19 块 / 407 字)
