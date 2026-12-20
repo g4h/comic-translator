@@ -128,7 +128,7 @@ class OutputConfig(BaseModel):
     pdf_dpi: int = 150
     render_workers: int = 4  # 1=single-process, 2-8=CPU+GPU parallel rendering
     cover_credit_enabled: bool = True
-    cover_credit_text: str = "AI翻译 by Deepseek v4.1（aigame.fan）"
+    cover_credit_text: str = "AI翻译 by Deepseek，排版打包 by comic-translator (aigame.fan)"
     cover_credit_corner: Literal["bottom_right", "bottom_left", "top_right", "top_left"] = "bottom_right"
 
 
