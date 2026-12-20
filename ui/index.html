@@ -1387,6 +1387,9 @@
             <div class="field"><label>描边宽度</label><input type="number" id="cfg_stroke" min="0" max="6" /></div>
           </div>
           <div class="group-sep">背景擦除与质检</div>
+          <label class="toggle-row toggle-block"><input type="checkbox" id="cfg_style_fidelity" />原图样式还原（字色 / 描边 / 阴影 / 单行斜字）</label>
+          <label class="toggle-row toggle-block"><input type="checkbox" id="cfg_balance_lines" />智能孤行均衡换行（避免单字掉行）</label>
+          <label class="toggle-row toggle-block"><input type="checkbox" id="cfg_refined_mask" />复杂背景字形级精细掩膜（保护周围原画）</label>
           <label class="toggle-row toggle-block"><input type="checkbox" id="cfg_lama" />复杂背景启用 LaMa AI 补图</label>
           <label class="toggle-row toggle-block"><input type="checkbox" id="cfg_verify" />擦除后残留二次检测与自动修复</label>
           <label class="toggle-row toggle-block"><input type="checkbox" id="cfg_plate_fallback" />极难擦除区域启用深色圆角底板兜底</label>
@@ -1411,6 +1414,14 @@
               <label>JPEG 画质 <span class="val-pill" id="lblJpeg">94</span></label>
               <input type="range" id="cfg_jpeg_q" min="75" max="98" step="1" oninput="lblJpeg.textContent=this.value" />
             </div>
+            <div class="field" style="max-width:118px;">
+              <label>图片格式</label>
+              <select id="cfg_image_format">
+                <option value="jpg">JPG（推荐）</option>
+                <option value="png">PNG（无损）</option>
+                <option value="webp">WebP（小体积）</option>
+              </select>
+            </div>
             <div class="field" style="max-width:140px;">
               <label>输出分辨率</label>
               <select id="cfg_output_scale">
@@ -1424,6 +1435,7 @@
               <input type="number" id="cfg_render_workers" min="1" max="8" />
             </div>
           </div>
+          <label class="toggle-row toggle-block"><input type="checkbox" id="cfg_preserve_icc" />保留原图 ICC 色彩配置（防广色域偏灰）</label>
           <label class="toggle-row toggle-block"><input type="checkbox" id="cfg_pipeline_overlap" />启用跨书流水线重叠（批量云端翻译并行 GPU）</label>
           <label class="toggle-row toggle-block"><input type="checkbox" id="cfg_cover_credit" />在封面角落添加汉化署名角标</label>
           <div class="row">
@@ -1686,6 +1698,9 @@ async function loadConfig() {
   $('cfg_font_lo').value = c.typesetter.font_size_lo;
   $('cfg_lh').value = c.typesetter.line_height_ratio;
   $('cfg_stroke').value = c.typesetter.text_free_stroke_width;
+  $('cfg_style_fidelity').checked = c.typesetter.style_fidelity !== false;
+  $('cfg_balance_lines').checked = c.typesetter.balance_lines !== false;
+  $('cfg_refined_mask').checked = c.inpainter.refined_mask !== false;
   $('cfg_lama').checked = !!c.inpainter.use_lama_for_complex;
   $('cfg_verify').checked = !!c.inpainter.verify_residual;
   $('cfg_plate_fallback').checked = !!c.inpainter.plate_fallback;
@@ -1695,6 +1710,8 @@ async function loadConfig() {
   $('cfg_epub').checked = !!c.output.export_epub;
   $('cfg_jpeg_q').value = c.output.jpeg_quality;
   $('lblJpeg').textContent = c.output.jpeg_quality;
+  $('cfg_image_format').value = c.output.image_format || 'jpg';
+  $('cfg_preserve_icc').checked = c.output.preserve_icc !== false;
   $('cfg_output_scale').value = String(c.output.output_scale || 100);
   $('cfg_render_workers').value = c.output.render_workers || 4;
   $('cfg_pipeline_overlap').checked = c.pipeline_overlap !== false;
@@ -1872,6 +1889,9 @@ async function saveConfig(silent = false) {
   c.typesetter.font_size_lo = parseInt($('cfg_font_lo').value) || 14;
   c.typesetter.line_height_ratio = parseFloat($('cfg_lh').value) || 1.16;
   c.typesetter.text_free_stroke_width = parseInt($('cfg_stroke').value) || 0;
+  c.typesetter.style_fidelity = $('cfg_style_fidelity').checked;
+  c.typesetter.balance_lines = $('cfg_balance_lines').checked;
+  c.inpainter.refined_mask = $('cfg_refined_mask').checked;
   c.inpainter.use_lama_for_complex = $('cfg_lama').checked;
   c.inpainter.verify_residual = $('cfg_verify').checked;
   c.inpainter.plate_fallback = $('cfg_plate_fallback').checked;
@@ -1880,6 +1900,8 @@ async function saveConfig(silent = false) {
   c.output.export_pdf = $('cfg_pdf').checked;
   c.output.export_epub = $('cfg_epub').checked;
   c.output.jpeg_quality = parseInt($('cfg_jpeg_q').value) || 94;
+  c.output.image_format = ['jpg', 'png', 'webp'].includes($('cfg_image_format').value) ? $('cfg_image_format').value : 'jpg';
+  c.output.preserve_icc = $('cfg_preserve_icc').checked;
   c.output.output_scale = [100, 80, 50].includes(parseInt($('cfg_output_scale').value, 10)) ? parseInt($('cfg_output_scale').value, 10) : 100;
   c.output.render_workers = Math.max(1, Math.min(8, parseInt($('cfg_render_workers').value) || 4));
   c.pipeline_overlap = $('cfg_pipeline_overlap').checked;

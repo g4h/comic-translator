@@ -9,6 +9,7 @@ import requests
 import torch
 
 from comic_tl.config import InpainterConfig
+from comic_tl.mask_refine import refine_erase_mask
 
 LAMA_URL = "https://github.com/enesmsahin/simple-lama-inpainting/releases/download/v0.1.0/big-lama.pt"
 
@@ -499,8 +500,17 @@ class ComicInpainter:
 
         mask_bool = None
         box_area = (tx1 - tx0) * (ty1 - ty0)
-        if page_ctd_mask is not None:
-            lctd = page_ctd_mask[ly0:ly1, lx0:lx1]
+        lctd = page_ctd_mask[ly0:ly1, lx0:lx1] if page_ctd_mask is not None else None
+        if getattr(self.cfg, "refined_mask", True) and getattr(self.cfg, "mask_refine_mode", "auto") == "auto":
+            mask_bool = refine_erase_mask(
+                lcrop,
+                lctd,
+                text_region,
+                ring_bg,
+                mode=getattr(self.cfg, "mask_refine_mode", "auto"),
+            )
+
+        if mask_bool is None and lctd is not None:
             ctd_bin = (lctd > 70) & text_region
             if box_area < 0.06 * H * W:
                 # For small/medium display captions (e.g. "1945. GERMANY.", "NOW."),

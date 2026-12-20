@@ -7,6 +7,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 from comic_tl.config import TypesetterConfig
+from comic_tl.fonts import load_font, resolve_font_path
 
 FORBID_START = set("，。、！？；：”’）》」』…—·,.!?;:)")
 FORBID_END = set("“‘（《「『(")
@@ -280,6 +281,76 @@ def _span_at_band(mask: np.ndarray, y0: int, y1: int) -> tuple[float, float] | N
     return float(starts[best]), float(ends[best])
 
 
+def _balance_wrapped_lines(
+    draw: ImageDraw.ImageDraw,
+    tokens: list[str],
+    font: ImageFont.FreeTypeFont,
+    caps: list[float],
+    lines: list[str],
+    is_rect: bool,
+) -> list[str]:
+    """Rebalance ragged/orphan last lines without increasing line count."""
+    n_lines = len(lines)
+    if n_lines < 2:
+        return lines
+    widths = [draw.textlength(ln, font=font) for ln in lines]
+    last_cap = max(1.0, caps[n_lines - 1])
+    last_fill = widths[-1] / last_cap
+    if last_fill >= 0.38 and len(lines[-1]) > 2:
+        return lines
+
+    def _score(cand_lines: list[str]) -> float:
+        cw = [draw.textlength(ln, font=font) for ln in cand_lines]
+        fills = [cw[i] / max(1.0, caps[i]) for i in range(len(cand_lines))]
+        mean_diff = float(np.std(fills))
+        orphan_pen = 1.0 if (fills[-1] < 0.35 or len(cand_lines[-1]) <= 1) else (0.45 if len(cand_lines[-1]) <= 2 else 0.0)
+        return mean_diff + 2.0 * orphan_pen
+
+    best = lines
+    best_score = _score(lines)
+    scales = (0.94, 0.88, 0.82, 0.76) if not is_rect else (0.94, 0.88, 0.82)
+    for sc in scales:
+        tight_caps = [c * sc for c in caps]
+        cand = _wrap_into_capacities(draw, tokens, font, tight_caps)
+        if cand is not None and len(cand) == n_lines:
+            cand_score = _score(cand)
+            if cand_score + 0.05 < best_score:
+                best = cand
+                best_score = cand_score
+    return best
+
+
+def _lines_fit_inside_mask(
+    draw: ImageDraw.ImageDraw,
+    lines: list[str],
+    positions: list[tuple[float, float]],
+    font: ImageFont.FreeTypeFont,
+    sz: int,
+    mask: np.ndarray,
+    stroke_w: int = 0,
+) -> bool:
+    """Verify every line's rendered bbox corners stay inside mask (for non-rect bubbles)."""
+    mh, mw = mask.shape[:2]
+    for ln, (cx_loc, y_loc) in zip(lines, positions):
+        bb = draw.textbbox((0, 0), ln, font=font, stroke_width=stroke_w)
+        gw = bb[2] - bb[0]
+        gh = bb[3] - bb[1]
+        cy_line = y_loc + sz * 0.5
+        lx0 = int(np.floor(cx_loc - gw * 0.5))
+        lx1 = int(np.ceil(cx_loc + gw * 0.5)) - 1
+        ly0 = int(np.floor(cy_line - gh * 0.5))
+        ly1 = int(np.ceil(cy_line + gh * 0.5)) - 1
+        if lx0 < 0 or ly0 < 0 or lx1 >= mw or ly1 >= mh:
+            return False
+        # Check all 4 corners and top/bottom midpoints
+        mid_x = (lx0 + lx1) // 2
+        pts = ((lx0, ly0), (lx1, ly0), (lx0, ly1), (lx1, ly1), (mid_x, ly0), (mid_x, ly1))
+        for px, py in pts:
+            if not mask[py, px]:
+                return False
+    return True
+
+
 def _layout_contour(
     draw: ImageDraw.ImageDraw,
     text: str,
@@ -289,22 +360,26 @@ def _layout_contour(
     size_lo: int,
     lh_ratio: float,
     is_rect: bool,
+    stroke_w: int = 0,
+    balance_lines: bool = True,
 ) -> tuple[int, ImageFont.FreeTypeFont, list[str], list[tuple[float, float]], int, bool]:
     """Find optimal font size & line count inside contour mask; returns (..., overflowed)."""
     ys, xs = np.where(mask)
     if len(ys) == 0:
-        font = ImageFont.truetype(font_path, size_lo)
+        font = load_font(font_path, size_lo)
         return size_lo, font, [text], [(mask.shape[1] * 0.5, mask.shape[0] * 0.5)], int(size_lo * lh_ratio), True
 
+    pad_sw = max(0, int(stroke_w)) * 2
     my0, my1 = int(ys.min()), int(ys.max())
     mx0, mx1 = int(xs.min()), int(xs.max())
-    avail_h = max(12, my1 - my0 + 1)
-    avail_w = max(20, mx1 - mx0 + 1)
+    avail_h = max(12, my1 - my0 + 1 - pad_sw)
+    avail_w = max(20, mx1 - mx0 + 1 - pad_sw)
     cy_mask = float(np.median(ys))
     tokens = tokenize(text)
+    bbox_retries_left = 4
 
     for sz in range(size_hi, size_lo - 1, -1):
-        font = ImageFont.truetype(font_path, sz)
+        font = load_font(font_path, sz)
         lh = max(sz + 2, int(round(sz * lh_ratio)))
         max_lines = max(1, (avail_h - sz) // lh + 1)
 
@@ -324,7 +399,7 @@ def _layout_contour(
                 ly0 = int(round(start_y + li * lh))
                 ly1 = int(round(ly0 + sz))
                 sp = _span_at_band(mask, ly0, ly1)
-                if sp is None or (sp[1] - sp[0]) < sz * 1.1:
+                if sp is None or (sp[1] - sp[0] - pad_sw) < sz * 1.1:
                     valid_bands = False
                     break
                 spans.append(sp)
@@ -332,20 +407,26 @@ def _layout_contour(
             if not valid_bands:
                 continue
 
-            caps = [sp[1] - sp[0] for sp in spans]
+            caps = [max(10.0, sp[1] - sp[0] - pad_sw) for sp in spans]
             wrapped = _wrap_into_capacities(draw, tokens, font, caps)
             if wrapped is not None and len(wrapped) == n_lines:
-                if n_lines >= 2 and len(wrapped[-1]) <= 1 and not is_rect:
+                if balance_lines:
+                    wrapped = _balance_wrapped_lines(draw, tokens, font, caps, wrapped, is_rect=is_rect)
+                elif n_lines >= 2 and len(wrapped[-1]) <= 1 and not is_rect:
                     tight_caps = [c * 0.84 for c in caps]
                     wrapped_t = _wrap_into_capacities(draw, tokens, font, tight_caps)
                     if wrapped_t is not None and len(wrapped_t) == n_lines and len(wrapped_t[-1]) >= 2:
                         wrapped = wrapped_t
 
                 positions = [((spans[li][0] + spans[li][1]) * 0.5, start_y + li * lh) for li in range(n_lines)]
+                if not is_rect and sz > size_lo and bbox_retries_left > 0:
+                    if not _lines_fit_inside_mask(draw, wrapped, positions, font, sz, mask, stroke_w=stroke_w):
+                        bbox_retries_left -= 1
+                        break  # step down 1px and retry
                 return sz, font, wrapped, positions, lh, False
 
     # Fallback at size_lo
-    font = ImageFont.truetype(font_path, size_lo)
+    font = load_font(font_path, size_lo)
     lh = max(size_lo + 2, int(round(size_lo * lh_ratio)))
     lines: list[str] = []
     cur = ""
@@ -383,6 +464,7 @@ def typeset_page(
     blocks_with_meta: list[tuple[dict[str, Any], dict[str, Any]]],
     cfg: TypesetterConfig,
     font_bold_path: str,
+    styles: dict[str, Any] | None = None,
 ) -> tuple[np.ndarray, list[dict[str, Any]]]:
     """Render all translated blocks onto cleaned page image and return QA warnings."""
     H, W = arr_rgb.shape[:2]
@@ -392,6 +474,12 @@ def typeset_page(
 
     base_hi = max(24, min(60, int(round(H * float(cfg.font_size_hi_ratio)))))
     eff_lh_ratio = float(cfg.line_height_ratio)
+    use_style = bool(getattr(cfg, "style_fidelity", True)) and styles is not None
+    use_align = bool(getattr(cfg, "use_source_alignment", True))
+    use_rot = bool(getattr(cfg, "enable_rotated_text", True))
+    rot_max = float(getattr(cfg, "rotation_max_deg", 25.0))
+    use_shadow = bool(getattr(cfg, "enable_text_shadow", True))
+    use_balance = bool(getattr(cfg, "balance_lines", True))
 
     # Pass 1: draw all fallback/forced plates first so a plate never covers a neighbour's text
     for blk, meta in blocks_with_meta:
@@ -454,31 +542,11 @@ def typeset_page(
             size_hi = max(cfg.font_size_lo, int(round(size_hi * float(opt["size_scale"]))))
         size_hi = max(cfg.font_size_lo, size_hi)
 
-        sz, font, lines, positions, lh, overflowed = _layout_contour(
-            draw=draw,
-            text=zh,
-            mask=mask,
-            font_path=font_bold_path,
-            size_hi=size_hi,
-            size_lo=cfg.font_size_lo,
-            lh_ratio=eff_lh_ratio,
-            is_rect=is_rect,
-        )
-        if overflowed and cfg.font_size_lo > 12:
-            retry_lo = max(12, cfg.font_size_lo - 2)
-            sz2, font2, lines2, pos2, lh2, ov2 = _layout_contour(
-                draw=draw,
-                text=zh,
-                mask=mask,
-                font_path=font_bold_path,
-                size_hi=min(size_hi, cfg.font_size_lo),
-                size_lo=retry_lo,
-                lh_ratio=eff_lh_ratio,
-                is_rect=is_rect,
-            )
-            if not ov2 or sz2 < sz:
-                sz, font, lines, positions, lh, overflowed = sz2, font2, lines2, pos2, lh2, ov2
+        st = styles.get(blk.get("id", "")) if use_style and styles else None
+        font_class = getattr(st, "font_class", "dialogue") if st is not None else "dialogue"
+        eff_font_path = resolve_font_path(cfg, font_bold_path, font_class)
 
+        # Resolve color/stroke/shadow first so layout capacity can account for stroke width
         if opt.get("fg"):
             fg = tuple(int(v) for v in opt["fg"])
             stroke_col = None
@@ -488,21 +556,33 @@ def typeset_page(
             stroke_col = None
             sw = 0
         elif kind == "recap":
-            if lum > 150:  # light recap panel (colours are sampled, not assumed dark blue)
+            if st is not None and st.fg is not None and st.fg_conf >= 0.50:
+                fg = st.fg
+            elif lum > 150:
                 fg = (17, 17, 17)
             else:
                 fg = (255, 226, 90) if meta.get("is_warning") else (248, 248, 248)
             stroke_col = None
             sw = 0
         elif kind == "text_free" and not meta.get("is_flat", False):
-            ink_fg = meta.get("ink_fg")
-            fg = tuple(int(v) for v in ink_fg) if ink_fg else ((250, 250, 250) if lum < 175 else (17, 17, 17))
-            fg_lum = 0.299 * fg[0] + 0.587 * fg[1] + 0.114 * fg[2]
-            stroke_col = (15, 15, 15) if fg_lum >= 128 else (248, 248, 248)
-            sw = cfg.text_free_stroke_width
+            if st is not None and st.fg is not None and st.fg_conf >= 0.50:
+                fg = st.fg
+            else:
+                ink_fg = meta.get("ink_fg")
+                fg = tuple(int(v) for v in ink_fg) if ink_fg else ((250, 250, 250) if lum < 175 else (17, 17, 17))
+            if st is not None and st.stroke is not None and st.stroke_width >= 0.8:
+                stroke_col = st.stroke
+                sw = max(1, min(4, int(round(st.stroke_width))))
+            else:
+                fg_lum = 0.299 * fg[0] + 0.587 * fg[1] + 0.114 * fg[2]
+                stroke_col = (15, 15, 15) if fg_lum >= 128 else (248, 248, 248)
+                sw = cfg.text_free_stroke_width
         else:
-            ink_fg = meta.get("ink_fg")
-            fg = tuple(int(v) for v in ink_fg) if ink_fg else ((17, 17, 17) if lum > 110 else (250, 250, 250))
+            if st is not None and st.fg is not None and st.fg_conf >= 0.50:
+                fg = st.fg
+            else:
+                ink_fg = meta.get("ink_fg")
+                fg = tuple(int(v) for v in ink_fg) if ink_fg else ((17, 17, 17) if lum > 110 else (250, 250, 250))
             stroke_col = None
             sw = 0
 
@@ -515,17 +595,96 @@ def typeset_page(
                 stroke_col = (15, 15, 15) if fg_lum >= 128 else (248, 248, 248)
                 sw = cfg.text_free_stroke_width
 
-        for ln, (cx_loc, y_loc) in zip(lines, positions):
-            bb = draw.textbbox((0, 0), ln, font=font)
-            gw = bb[2] - bb[0]
-            gh = bb[3] - bb[1]
-            cy_line = y_loc + sz * 0.5
-            px = bx0 + cx_loc - gw * 0.5 - bb[0]
-            py = by0 + cy_line - gh * 0.5 - bb[1]
+        sz, font, lines, positions, lh, overflowed = _layout_contour(
+            draw=draw,
+            text=zh,
+            mask=mask,
+            font_path=eff_font_path,
+            size_hi=size_hi,
+            size_lo=cfg.font_size_lo,
+            lh_ratio=eff_lh_ratio,
+            is_rect=is_rect,
+            stroke_w=sw,
+            balance_lines=use_balance,
+        )
+        if overflowed and cfg.font_size_lo > 12:
+            retry_lo = max(12, cfg.font_size_lo - 2)
+            sz2, font2, lines2, pos2, lh2, ov2 = _layout_contour(
+                draw=draw,
+                text=zh,
+                mask=mask,
+                font_path=eff_font_path,
+                size_hi=min(size_hi, cfg.font_size_lo),
+                size_lo=retry_lo,
+                lh_ratio=eff_lh_ratio,
+                is_rect=is_rect,
+                stroke_w=sw,
+                balance_lines=use_balance,
+            )
+            if not ov2 or sz2 < sz:
+                sz, font, lines, positions, lh, overflowed = sz2, font2, lines2, pos2, lh2, ov2
+
+        # Determine alignment: speech bubbles stay centered; recap captions respect estimated alignment
+        align = "center"
+        if use_align and st is not None and kind == "recap" and is_rect:
+            align = st.align
+
+        # Optional rotated rendering for single-line text_free titles/SFX
+        angle_deg = float(getattr(st, "angle_deg", 0.0)) if (st is not None and use_rot) else 0.0
+        draw_shadow = bool(use_shadow and st is not None and st.has_shadow and kind == "text_free" and not meta.get("is_flat", False))
+        rendered_rotated = False
+        if (
+            kind == "text_free"
+            and len(lines) == 1
+            and 5.0 <= abs(angle_deg) <= rot_max
+        ):
+            ln = lines[0]
+            bb = draw.textbbox((0, 0), ln, font=font, stroke_width=sw)
+            gw, gh = bb[2] - bb[0], bb[3] - bb[1]
+            pad_r = max(8, sw + 6)
+            layer = Image.new("RGBA", (max(1, gw + 2 * pad_r), max(1, gh + 2 * pad_r)), (0, 0, 0, 0))
+            ldraw = ImageDraw.Draw(layer)
+            tx_l = pad_r - bb[0]
+            ty_l = pad_r - bb[1]
+            if draw_shadow:
+                ldraw.text((tx_l + 2, ty_l + 2), ln, fill=(10, 10, 10, 150), font=font)
             if sw > 0 and stroke_col is not None:
-                draw.text((px, py), ln, fill=fg, font=font, stroke_width=sw, stroke_fill=stroke_col)
+                ldraw.text((tx_l, ty_l), ln, fill=(*fg, 255), font=font, stroke_width=sw, stroke_fill=(*stroke_col, 255))
             else:
-                draw.text((px, py), ln, fill=fg, font=font)
+                ldraw.text((tx_l, ty_l), ln, fill=(*fg, 255), font=font)
+            rot_layer = layer.rotate(-angle_deg, expand=True, resample=Image.Resampling.BICUBIC)
+            cx_page = (bx0 + bx1) * 0.5
+            cy_page = (by0 + by1) * 0.5
+            px_r = int(round(cx_page - rot_layer.width * 0.5))
+            py_r = int(round(cy_page - rot_layer.height * 0.5))
+            if px_r >= 0 and py_r >= 0 and px_r + rot_layer.width <= W and py_r + rot_layer.height <= H:
+                img.paste(rot_layer, (px_r, py_r), rot_layer)
+                rendered_rotated = True
+
+        if not rendered_rotated:
+            m_ys, m_xs = np.where(mask)
+            left_edge = float(m_xs.min()) if len(m_xs) > 0 else 0.0
+            right_edge = float(m_xs.max()) if len(m_xs) > 0 else float(mask.shape[1])
+            for ln, (cx_loc, y_loc) in zip(lines, positions):
+                bb = draw.textbbox((0, 0), ln, font=font, stroke_width=sw)
+                gw = bb[2] - bb[0]
+                gh = bb[3] - bb[1]
+                cy_line = y_loc + sz * 0.5
+                if align == "left":
+                    px = bx0 + left_edge - bb[0]
+                elif align == "right":
+                    px = bx0 + right_edge - gw - bb[0]
+                else:
+                    px = bx0 + cx_loc - gw * 0.5 - bb[0]
+                py = by0 + cy_line - gh * 0.5 - bb[1]
+                if draw_shadow:
+                    sh_layer = Image.new("RGBA", (max(1, gw + 10), max(1, gh + 10)), (0, 0, 0, 0))
+                    ImageDraw.Draw(sh_layer).text((2 - bb[0], 2 - bb[1]), ln, fill=(10, 10, 10, 150), font=font)
+                    img.paste(sh_layer, (int(round(px + bb[0])), int(round(py + bb[1]))), sh_layer)
+                if sw > 0 and stroke_col is not None:
+                    draw.text((px, py), ln, fill=fg, font=font, stroke_width=sw, stroke_fill=stroke_col)
+                else:
+                    draw.text((px, py), ln, fill=fg, font=font)
 
         en_txt = blk.get("en", "").strip()
         if sz < cfg.qa_min_font_size:

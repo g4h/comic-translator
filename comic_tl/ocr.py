@@ -83,6 +83,69 @@ class SharedQwenVL:
                 add_generation_prompt=True,
             )
 
+    @staticmethod
+    def _build_pixel_budget_batches(
+        indexed: list[tuple[int, Image.Image]],
+        max_batch_size: int,
+        max_batch_pixels: int = 1_800_000,
+    ) -> list[list[tuple[int, Image.Image]]]:
+        """Group area-sorted crops into batches capped by both count and total pixel area.
+
+        Prevents the final bucket of giant splash/credits crops from spiking 16GB VRAM into WDDM swap.
+        """
+        batches: list[list[tuple[int, Image.Image]]] = []
+        bs = max(1, int(max_batch_size))
+        cur: list[tuple[int, Image.Image]] = []
+        cur_max_area = 0
+        for item in indexed:
+            area = max(1, item[1].width * item[1].height)
+            next_max_area = max(cur_max_area, area)
+            # Estimate padded tensor budget = (next count) * (largest crop area in batch)
+            if cur and (len(cur) >= bs or (len(cur) + 1) * next_max_area > max_batch_pixels):
+                batches.append(cur)
+                cur = [item]
+                cur_max_area = area
+            else:
+                cur.append(item)
+                cur_max_area = next_max_area
+        if cur:
+            batches.append(cur)
+        return batches
+
+    def _run_ocr_batch_with_oom_split(
+        self,
+        batch_imgs: list[Image.Image],
+        msg_template: str,
+        eff_tokens: int,
+    ) -> list[str]:
+        """Run one OCR batch, splitting recursively in half on CUDA OOM."""
+        texts = [msg_template] * len(batch_imgs)
+        try:
+            inputs = self.processor(
+                text=texts,
+                images=batch_imgs,
+                padding=True,
+                return_tensors="pt",
+            ).to(self.model.device)
+            gen_ids = self.model.generate(
+                **inputs,
+                max_new_tokens=eff_tokens,
+                do_sample=False,
+            )
+            trimmed = [
+                out_ids[len(in_ids) :]
+                for in_ids, out_ids in zip(inputs["input_ids"], gen_ids)
+            ]
+            return self.processor.batch_decode(trimmed, skip_special_tokens=True)
+        except torch.cuda.OutOfMemoryError:
+            if len(batch_imgs) <= 1:
+                raise
+            torch.cuda.empty_cache()
+            mid = len(batch_imgs) // 2
+            left = self._run_ocr_batch_with_oom_split(batch_imgs[:mid], msg_template, eff_tokens)
+            right = self._run_ocr_batch_with_oom_split(batch_imgs[mid:], msg_template, eff_tokens)
+            return left + right
+
     @torch.no_grad()
     def ocr_crops(
         self,
@@ -111,13 +174,11 @@ class SharedQwenVL:
         indexed.sort(key=lambda item: (item[1].width * item[1].height, item[1].height))
 
         results = [""] * len(crops)
-        bs = max(1, int(batch_size))
+        batches = self._build_pixel_budget_batches(indexed, max_batch_size=batch_size)
         done = 0
 
-        for i in range(0, len(indexed), bs):
-            chunk = indexed[i : i + bs]
+        for chunk in batches:
             batch_imgs = [im for _, im in chunk]
-            texts = [msg_template] * len(batch_imgs)
 
             # Adaptive token budget based on largest crop in this bucket
             max_area = max(im.width * im.height for im in batch_imgs)
@@ -128,23 +189,7 @@ class SharedQwenVL:
             else:
                 eff_tokens = max_new_tokens
 
-            inputs = self.processor(
-                text=texts,
-                images=batch_imgs,
-                padding=True,
-                return_tensors="pt",
-            ).to(self.model.device)
-
-            gen_ids = self.model.generate(
-                **inputs,
-                max_new_tokens=eff_tokens,
-                do_sample=False,
-            )
-            trimmed = [
-                out_ids[len(in_ids) :]
-                for in_ids, out_ids in zip(inputs["input_ids"], gen_ids)
-            ]
-            decoded = self.processor.batch_decode(trimmed, skip_special_tokens=True)
+            decoded = self._run_ocr_batch_with_oom_split(batch_imgs, msg_template, eff_tokens)
             for (orig_idx, _), d in zip(chunk, decoded):
                 results[orig_idx] = self._clean_ocr_output(d)
 

@@ -105,6 +105,8 @@ class InpainterConfig(BaseModel):
     residual_ratio: float = 0.30
     min_erase_coverage: float = 0.06
     plate_fallback: bool = True
+    refined_mask: bool = True
+    mask_refine_mode: Literal["auto", "off"] = "auto"
 
 
 class TypesetterConfig(BaseModel):
@@ -117,6 +119,16 @@ class TypesetterConfig(BaseModel):
     plate_mode: bool = False
     qa_min_font_size: int = 18
     qa_save_crops: bool = True
+    style_fidelity: bool = True
+    use_source_alignment: bool = True
+    enable_rotated_text: bool = True
+    rotation_max_deg: float = 25.0
+    enable_text_shadow: bool = True
+    balance_lines: bool = True
+    font_dialogue: str = ""
+    font_caption: str = ""
+    font_sfx: str = ""
+    font_title: str = ""
 
 
 class OutputConfig(BaseModel):
@@ -124,6 +136,8 @@ class OutputConfig(BaseModel):
     export_cbz: bool = True
     export_epub: bool = False  # Zero-dependency fixed-layout EPUB 3 (Kindle / Apple Books / Kobo)
     jpeg_quality: int = 94
+    image_format: Literal["jpg", "png", "webp"] = "jpg"
+    preserve_icc: bool = True
     output_scale: Literal[100, 80, 50] = 100  # Output resolution % of source image
     pdf_dpi: int = 150
     render_workers: int = 4  # 1=single-process, 2-8=CPU+GPU parallel rendering
@@ -155,6 +169,9 @@ class AppConfig(BaseModel):
         data["detector"]["onnx_path"] = resolve_app_path(data["detector"]["onnx_path"])
         data["ocr"]["qwen_model_id"] = resolve_app_path(data["ocr"]["qwen_model_id"])
         data["inpainter"]["lama_model_path"] = resolve_app_path(data["inpainter"]["lama_model_path"])
+        for fk in ("font_dialogue", "font_caption", "font_sfx", "font_title"):
+            if data["typesetter"].get(fk):
+                data["typesetter"][fk] = resolve_app_path(data["typesetter"][fk])
         return AppConfig.model_validate(data)
 
 

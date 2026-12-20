@@ -22,6 +22,7 @@ from comic_tl.config import AppConfig, InpainterConfig, TypesetterConfig
 from comic_tl.detector import ComicDetector
 from comic_tl.inpainter import ComicInpainter
 from comic_tl.ocr import RapidOcrWrapper, SharedQwenVL, run_ocr_on_pages
+from comic_tl.style import estimate_block_style
 from comic_tl.translator import GlossaryResolver, load_glossary, sanitize_translation, translate_pages
 from comic_tl.typesetter import draw_cover_credit, typeset_page
 
@@ -214,6 +215,28 @@ def _resize_for_output(arr_out: np.ndarray, scale_pct: int) -> Image.Image:
     return img.resize((nw, nh), Image.Resampling.LANCZOS)
 
 
+def _save_page_image(
+    arr_out: np.ndarray,
+    dest: Path,
+    image_format: str = "jpg",
+    jpeg_quality: int = 94,
+    scale_pct: int = 100,
+    icc_profile: bytes | None = None,
+) -> None:
+    """Save rendered page in jpg/png/webp with optional downscale and ICC profile preservation."""
+    img = _resize_for_output(arr_out, scale_pct)
+    fmt = (image_format or "jpg").lower()
+    kwargs: dict[str, Any] = {}
+    if icc_profile:
+        kwargs["icc_profile"] = icc_profile
+    if fmt == "png":
+        img.save(dest, format="PNG", compress_level=6, **kwargs)
+    elif fmt == "webp":
+        img.save(dest, format="WEBP", quality=jpeg_quality, method=4, **kwargs)
+    else:
+        img.save(dest, format="JPEG", quality=jpeg_quality, subsampling=0, **kwargs)
+
+
 def _cpu_render_worker(job: dict[str, Any]) -> dict[str, Any]:
     """Attempt to render a single page purely on CPU without touching CUDA.
 
@@ -231,6 +254,8 @@ def _cpu_render_worker(job: dict[str, Any]) -> dict[str, Any]:
     ts_cfg_dict = job["typesetter_cfg"]
     font_bold = job["font_bold"]
     jpeg_quality = int(job["jpeg_quality"])
+    image_format = str(job.get("image_format", "jpg"))
+    preserve_icc = bool(job.get("preserve_icc", True))
     output_scale = int(job.get("output_scale", 100))
     save_crops = bool(job["save_crops"])
     verify = bool(job["verify"])
@@ -243,7 +268,9 @@ def _cpu_render_worker(job: dict[str, Any]) -> dict[str, Any]:
         _CPU_INPAINTER_CACHE[inp_key] = inp
 
     ts_cfg = TypesetterConfig.model_validate(ts_cfg_dict)
-    arr = np.array(Image.open(src_path).convert("RGB"))
+    with Image.open(src_path) as src_im:
+        icc_profile = src_im.info.get("icc_profile") if preserve_icc else None
+        arr = np.array(src_im.convert("RGB"))
     H, W = arr.shape[:2]
 
     page_ctd_mask = None
@@ -292,7 +319,14 @@ def _cpu_render_worker(job: dict[str, Any]) -> dict[str, Any]:
                 w["page"] = tag
                 (page_repairs if w.get("severity") == "info" else page_warnings).append(w)
 
-        arr, ts_warns = typeset_page(arr, blocks_meta, ts_cfg, font_bold_path=font_bold)
+        styles = None
+        if getattr(ts_cfg, "style_fidelity", True) and orig is not None:
+            rot_max = float(getattr(ts_cfg, "rotation_max_deg", 25.0))
+            styles = {
+                blk["id"]: estimate_block_style(orig, blk, page_ctd_mask=page_ctd_mask, meta=meta, rotation_max_deg=rot_max)
+                for blk, meta in blocks_meta
+            }
+        arr, ts_warns = typeset_page(arr, blocks_meta, ts_cfg, font_bold_path=font_bold, styles=styles)
         for w in ts_warns:
             w["page"] = tag
             page_warnings.append(w)
@@ -324,7 +358,14 @@ def _cpu_render_worker(job: dict[str, Any]) -> dict[str, Any]:
             corner=cover_credit["corner"],
         )
 
-    _resize_for_output(arr, output_scale).save(out_img_path, quality=jpeg_quality, subsampling=0)
+    _save_page_image(
+        arr,
+        out_img_path,
+        image_format=image_format,
+        jpeg_quality=jpeg_quality,
+        scale_pct=output_scale,
+        icc_profile=icc_profile,
+    )
     return {"idx": idx, "status": "done", "warnings": page_warnings, "repairs": page_repairs}
 
 
@@ -723,9 +764,12 @@ class ComicPipeline:
         mask_fn,
         verify: bool,
         save_crops: bool,
-    ) -> tuple[np.ndarray, list[dict[str, Any]], list[dict[str, Any]]]:
+    ) -> tuple[np.ndarray, list[dict[str, Any]], list[dict[str, Any]], bytes | None]:
         tag = p_data["page"]
-        arr = np.array(Image.open(src_path).convert("RGB"))
+        preserve_icc = bool(getattr(self.cfg.output, "preserve_icc", True))
+        with Image.open(src_path) as src_im:
+            icc_profile = src_im.info.get("icc_profile") if preserve_icc else None
+            arr = np.array(src_im.convert("RGB"))
         H, W = arr.shape[:2]
         mask_path = p_data.get("mask_file")
         page_ctd_mask = None
@@ -760,11 +804,19 @@ class ComicPipeline:
                     w["page"] = tag
                     (page_repairs if w.get("severity") == "info" else page_warnings).append(w)
 
+            styles = None
+            if getattr(self.cfg.typesetter, "style_fidelity", True) and orig is not None:
+                rot_max = float(getattr(self.cfg.typesetter, "rotation_max_deg", 25.0))
+                styles = {
+                    blk["id"]: estimate_block_style(orig, blk, page_ctd_mask=page_ctd_mask, meta=meta, rotation_max_deg=rot_max)
+                    for blk, meta in blocks_meta
+                }
             arr, ts_warns = typeset_page(
                 arr,
                 blocks_meta,
                 self.cfg.typesetter,
                 font_bold_path=self.cfg.paths.font_bold,
+                styles=styles,
             )
             for w in ts_warns:
                 w["page"] = tag
@@ -796,7 +848,7 @@ class ComicPipeline:
                 font_path=self.cfg.paths.font_bold,
                 corner=self.cfg.output.cover_credit_corner,
             )
-        return arr, page_warnings, page_repairs
+        return arr, page_warnings, page_repairs, icc_profile
 
     def render_from_work_dir(
         self,
@@ -844,6 +896,9 @@ class ComicPipeline:
 
         n_pages = len(pages_trans)
         jq = self.cfg.output.jpeg_quality
+        image_format = str(getattr(self.cfg.output, "image_format", "jpg") or "jpg").lower()
+        out_ext = "jpg" if image_format not in ("jpg", "png", "webp") else image_format
+        preserve_icc = bool(getattr(self.cfg.output, "preserve_icc", True))
         output_scale = int(getattr(self.cfg.output, "output_scale", 100))
         verify = bool(self.cfg.inpainter.verify_residual)
         render_workers = max(1, int(getattr(self.cfg.output, "render_workers", 4)))
@@ -853,7 +908,7 @@ class ComicPipeline:
         for idx, p_data in enumerate(pages_trans):
             tag = p_data["page"]
             src_path = Path(page_map[tag])
-            out_img_path = out_pages_dir / f"page_{idx:03d}.jpg"
+            out_img_path = out_pages_dir / f"page_{idx:03d}.{out_ext}"
             page_fills, active_blocks = _prepare_active_blocks(p_data, fills_map, extra_map, blocks_patch_map)
             prepared.append((idx, p_data, src_path, out_img_path, page_fills, active_blocks))
 
@@ -863,8 +918,15 @@ class ComicPipeline:
         gpu_done_cnt = 0
         completed_cnt = 0
 
-        def _save_jpeg(arr_out: np.ndarray, dest: Path) -> None:
-            _resize_for_output(arr_out, output_scale).save(dest, quality=jq, subsampling=0)
+        def _save_jpeg(arr_out: np.ndarray, dest: Path, icc_profile: bytes | None = None) -> None:
+            _save_page_image(
+                arr_out,
+                dest,
+                image_format=out_ext,
+                jpeg_quality=jq,
+                scale_pct=output_scale,
+                icc_profile=icc_profile,
+            )
 
         cover_credit_payload = (
             {
@@ -902,13 +964,13 @@ class ComicPipeline:
                             if cancel_event is not None and cancel_event.is_set():
                                 break
                             idx, p_data, src_path, out_img_path, page_fills, active_blocks = prepared[g_idx]
-                            arr, pw, pr = self._render_single_page_gpu(
+                            arr, pw, pr, icc_p = self._render_single_page_gpu(
                                 idx, p_data, src_path, out_img_path, qa_dir,
                                 page_fills, active_blocks, inpainter, mask_fn, verify, save_crops,
                             )
                             gpu_warnings.extend(pw)
                             gpu_repairs.extend(pr)
-                            save_futs.append(io_pool.submit(_save_jpeg, arr, out_img_path))
+                            save_futs.append(io_pool.submit(_save_jpeg, arr, out_img_path, icc_p))
                             if len(save_futs) > 12:
                                 save_futs.pop(0).result()
                             with state_lock:
@@ -948,6 +1010,8 @@ class ComicPipeline:
                             "typesetter_cfg": ts_cfg_dict,
                             "font_bold": self.cfg.paths.font_bold,
                             "jpeg_quality": jq,
+                            "image_format": out_ext,
+                            "preserve_icc": preserve_icc,
                             "output_scale": output_scale,
                             "save_crops": save_crops,
                             "verify": verify,
@@ -1002,13 +1066,13 @@ class ComicPipeline:
                 for idx, p_data, src_path, out_img_path, page_fills, active_blocks in prepared:
                     if cancel_event is not None and cancel_event.is_set():
                         raise InterruptedError("任务已被用户安全中止")
-                    arr, pw, pr = self._render_single_page_gpu(
+                    arr, pw, pr, icc_p = self._render_single_page_gpu(
                         idx, p_data, src_path, out_img_path, qa_dir,
                         page_fills, active_blocks, inpainter, mask_fn, verify, save_crops,
                     )
                     all_warnings.extend(pw)
                     all_repairs.extend(pr)
-                    save_futs.append(io_pool.submit(_save_jpeg, arr, out_img_path))
+                    save_futs.append(io_pool.submit(_save_jpeg, arr, out_img_path, icc_p))
                     if len(save_futs) > 12:
                         save_futs.pop(0).result()
                     gpu_done_cnt += 1

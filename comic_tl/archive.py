@@ -214,16 +214,28 @@ def export_cbz(page_paths: list[Path], out_cbz: str | Path) -> Path:
 
 
 def export_pdf(page_paths: list[Path], out_pdf: str | Path) -> Path:
-    """Losslessly embed JPEG comic pages into a crisp PDF via PyMuPDF."""
+    """Losslessly embed JPEG/PNG comic pages (and safely convert WebP) into a crisp PDF via PyMuPDF."""
     out = Path(out_pdf)
     out.parent.mkdir(parents=True, exist_ok=True)
     doc = fitz.open()
     try:
         for p in sorted(page_paths, key=lambda x: natural_key(x.name)):
-            img_doc = fitz.open(str(p))
-            rect = img_doc[0].rect
-            pdf_bytes = img_doc.convert_to_pdf()
-            img_doc.close()
+            try:
+                img_doc = fitz.open(str(p))
+                rect = img_doc[0].rect
+                pdf_bytes = img_doc.convert_to_pdf()
+                img_doc.close()
+            except Exception:
+                import io
+
+                with Image.open(p) as im:
+                    rgb = im.convert("RGB")
+                    buf = io.BytesIO()
+                    rgb.save(buf, format="PNG")
+                    img_doc = fitz.open(stream=buf.getvalue(), filetype="png")
+                    rect = img_doc[0].rect
+                    pdf_bytes = img_doc.convert_to_pdf()
+                    img_doc.close()
             img_pdf = fitz.open("pdf", pdf_bytes)
             page = doc.new_page(width=rect.width, height=rect.height)
             page.show_pdf_page(rect, img_pdf, 0)

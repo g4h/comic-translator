@@ -70,6 +70,8 @@ inpainter:
   residual_ratio: 0.30
   min_erase_coverage: 0.06
   plate_fallback: true
+  refined_mask: true
+  mask_refine_mode: "auto"
 
 typesetter:
   font_size_hi_ratio: 0.0132
@@ -81,12 +83,24 @@ typesetter:
   plate_mode: false
   qa_min_font_size: 18
   qa_save_crops: true
+  style_fidelity: true
+  use_source_alignment: true
+  enable_rotated_text: true
+  rotation_max_deg: 25.0
+  enable_text_shadow: true
+  balance_lines: true
+  font_dialogue: ""
+  font_caption: ""
+  font_sfx: ""
+  font_title: ""
 
 output:
   export_pdf: true
   export_cbz: true
   export_epub: false
   jpeg_quality: 94
+  image_format: "jpg"
+  preserve_icc: true
   output_scale: 100
   pdf_dpi: 150
   render_workers: 4
