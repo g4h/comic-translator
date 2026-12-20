@@ -102,3 +102,8 @@ python cli.py render "D:\Comics_CN\book_CN"
    - 若本机未下载 `Qwen3-VL` 模型，自动安全回退到 `rapidocr`。命令行可用 `--no-auto-hw` 跳过启动时自动适配。
 
 *(注：若未来想进一步压榨 Qwen3-VL 吞吐，可选方向是接入 `vLLM` / `SGLang` 批推理或 `AWQ/FP8` 量化引擎；对于 `12GB–16GB` 桌面显卡，当前 `PyTorch bf16 + SDPA + 分桶 + bs=16` 已是部署最简且性价比最高的方案。)*
+
+---
+
+## 七、免责声明
+> 本工具仅用于个人学习与阅读辅助，不提供或分发任何版权漫画资源，请使用您自行合法获取的 `.cbz / .cbr / .zip / .rar / .7z` 文件或图片文件夹。
