@@ -336,6 +336,96 @@ class ComicInpainter:
         arr_rgb[y0:y1, x0:x1] = np.clip(grad, 0, 255).round().astype(np.uint8)
         return (np.asarray(top_col, np.float32) + np.asarray(bot_col, np.float32)) * 0.5
 
+    @staticmethod
+    def _find_gradient_caption_box(
+        arr_rgb: np.ndarray,
+        text_box: list[int],
+        ctd_mask: np.ndarray | None,
+    ) -> tuple[bool, tuple[int, int, int, int] | None, np.ndarray | None]:
+        """Detect rectangular gradient-filled narration/caption boxes enclosed by a crisp border.
+
+        Uses Sobel edge gating (instead of single-color distance) so smooth gradients
+        like white->green or cyan->blue are recovered cleanly at their true box borders.
+        """
+        if ctd_mask is None:
+            return False, None, None
+        H, W = arr_rgb.shape[:2]
+        tx0, ty0, tx1, ty1 = [int(v) for v in text_box]
+        tw, th = max(1, tx1 - tx0), max(1, ty1 - ty0)
+        t_area = tw * th
+        page_area = H * W
+
+        pad = min(140, max(60, max(tw, th)))
+        sx0, sy0 = max(0, tx0 - pad), max(0, ty0 - pad)
+        sx1, sy1 = min(W, tx1 + pad), min(H, ty1 + pad)
+        roi = arr_rgb[sy0:sy1, sx0:sx1]
+        roi_ctd = ctd_mask[sy0:sy1, sx0:sx1]
+        if roi.shape[0] < 16 or roi.shape[1] < 16:
+            return False, None, None
+
+        roi_f = roi.astype(np.float32)
+        gx = cv2.Sobel(roi_f, cv2.CV_32F, 1, 0, ksize=3)
+        gy = cv2.Sobel(roi_f, cv2.CV_32F, 0, 1, ksize=3)
+        gmag = np.sqrt((gx ** 2 + gy ** 2).sum(axis=2))
+        text_m = cv2.dilate((roi_ctd > 55).astype(np.uint8), np.ones((7, 7), np.uint8), iterations=1) > 0
+        smooth = (gmag < 45.0) | text_m
+
+        n_lab, labels, stats, _ = cv2.connectedComponentsWithStats(smooth.astype(np.uint8), connectivity=4)
+        rx0, ry0 = tx0 - sx0, ty0 - sy0
+        rx1, ry1 = tx1 - sx0, ty1 - sy0
+        sub_lab = labels[ry0:ry1, rx0:rx1]
+        sub_ctd = roi_ctd[ry0:ry1, rx0:rx1]
+        valid = sub_lab[(sub_lab > 0) & (sub_ctd < 55)]
+        if len(valid) == 0:
+            return False, None, None
+
+        vals, cnts = np.unique(valid, return_counts=True)
+        best_lbl = int(vals[np.argmax(cnts)])
+        bx = int(stats[best_lbl, cv2.CC_STAT_LEFT])
+        by = int(stats[best_lbl, cv2.CC_STAT_TOP])
+        bw = int(stats[best_lbl, cv2.CC_STAT_WIDTH])
+        bh = int(stats[best_lbl, cv2.CC_STAT_HEIGHT])
+        area = int(stats[best_lbl, cv2.CC_STAT_AREA])
+
+        rect_ratio = area / float(max(1, bw * bh))
+        if rect_ratio < 0.90:
+            return False, None, None
+        if area < 0.85 * t_area or area > 0.12 * page_area or area > 3.2 * t_area:
+            return False, None, None
+        if (
+            (bx <= 1 and sx0 > 0)
+            or (by <= 1 and sy0 > 0)
+            or (bx + bw >= roi.shape[1] - 1 and sx1 < W)
+            or (by + bh >= roi.shape[0] - 1 and sy1 < H)
+        ):
+            return False, None, None
+
+        gx0, gy0 = sx0 + bx, sy0 + by
+        gx1, gy1 = gx0 + bw, gy0 + bh
+        if (
+            gx0 > tx0 + 0.12 * tw
+            or gx1 < tx1 - 0.12 * tw
+            or gy0 > ty0 + 0.12 * th
+            or gy1 < ty1 - 0.12 * th
+        ):
+            return False, None, None
+
+        comp_mask = (labels[by : by + bh, bx : bx + bw] == best_lbl)
+        non_text_grad = gmag[by : by + bh, bx : bx + bw][comp_mask & (~text_m[by : by + bh, bx : bx + bw])]
+        if len(non_text_grad) < 40 or float(np.median(non_text_grad)) >= 18.0:
+            return False, None, None
+
+        # Fill interior holes left by letter strokes / Sobel edges so erosion never shreds the caption box!
+        comp_u8 = comp_mask.astype(np.uint8)
+        contours, _ = cv2.findContours(comp_u8, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+        filled = np.zeros_like(comp_u8)
+        if contours:
+            cv2.drawContours(filled, contours, -1, 1, thickness=cv2.FILLED)
+        else:
+            filled = comp_u8
+
+        return True, (gx0, gy0, gx1, gy1), filled.astype(bool)
+
     def inpaint_block(
         self,
         arr_rgb: np.ndarray,
@@ -414,13 +504,46 @@ class ComicInpainter:
                 arr_rgb, [tx0, ty0, tx1, ty1], bg, page_ctd_mask, other_text_boxes=other_text_boxes
             )
 
-        if is_flat and found_bubble and interior_bbox is not None and full_mask is not None and typeset_mask is not None:
-            # Track 1: Erase across the FULL bubble interior (gx0..gx1, gy0..gy1)
+        found_grad_box = False
+        if not is_flat and page_ctd_mask is not None:
+            found_grad_box, interior_bbox, full_mask = self._find_gradient_caption_box(
+                arr_rgb, [tx0, ty0, tx1, ty1], page_ctd_mask
+            )
+            if found_grad_box and interior_bbox is not None and full_mask is not None:
+                typeset_mask = full_mask.copy()
+
+        if (is_flat and found_bubble or found_grad_box) and interior_bbox is not None and full_mask is not None and typeset_mask is not None:
+            # Track 1: Erase across the FULL bubble/caption interior (gx0..gx1, gy0..gy1)
             # eroded by 2px (5x5) to protect black bubble outlines / caption borders.
             gx0, gy0, gx1, gy1 = interior_bbox
             b_crop = arr_rgb[gy0:gy1, gx0:gx1].copy()
             k_safe = np.ones((5, 5), np.uint8)
             safe_erase = cv2.erode(full_mask.astype(np.uint8), k_safe, iterations=1).astype(bool)
+
+            if found_grad_box and page_ctd_mask is not None:
+                # For gradient caption boxes, erase strictly by dilated CTD text mask (preserves smooth gradient!)
+                ctd_b = page_ctd_mask[gy0:gy1, gx0:gx1]
+                ink = (ctd_b > 55) & safe_erase
+                ink_fg = self._chromatic_ink(b_crop[ink], bg) if ink.sum() >= 20 else None
+                if ink.sum() >= 8:
+                    k7 = np.ones((7, 7), np.uint8)
+                    er = cv2.dilate(ink.astype(np.uint8), k7, iterations=1).astype(bool) & safe_erase
+                    cleaned = cv2.inpaint(b_crop, er.astype(np.uint8) * 255, 4, cv2.INPAINT_TELEA)
+                    arr_rgb[gy0:gy1, gx0:gx1] = cleaned
+                non_txt_px = b_crop[(ctd_b < 55) & safe_erase]
+                eff_bg = np.median(non_txt_px.reshape(-1, 3).astype(np.float32), axis=0) if len(non_txt_px) >= 20 else bg.astype(np.float32)
+                lum = float(0.299 * eff_bg[0] + 0.587 * eff_bg[1] + 0.114 * eff_bg[2])
+                return {
+                    "kind": "bubble",
+                    "bg": [int(round(eff_bg[0])), int(round(eff_bg[1])), int(round(eff_bg[2]))],
+                    "is_flat": True,
+                    "flatness": round(flatness, 3),
+                    "lum": lum,
+                    "ink_fg": ink_fg,
+                    "interior_bbox": interior_bbox,
+                    "interior_mask": typeset_mask,
+                    "opt": opt,
+                }
 
             dist_b = np.sqrt(((b_crop.astype(np.float32) - bg.astype(np.float32)) ** 2).sum(axis=2))
             ink = (dist_b > 38.0) & safe_erase

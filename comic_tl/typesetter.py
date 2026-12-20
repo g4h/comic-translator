@@ -82,6 +82,16 @@ def _wrap_into_capacities(
                     li += 1
                     break
                 if tok in FORBID_START:
+                    # Proper CJK Kinsoku (避头点): pull the preceding token down with the punctuation
+                    if len(cur) >= 2 and li + 1 < n:
+                        carry_p: list[str] = [cur.pop()]
+                        while cur and cur[-1] in FORBID_END:
+                            carry_p.insert(0, cur.pop())
+                        carry_p.append(tok)
+                        li += 1
+                        lines[li].extend(carry_p)
+                        line_w[li] = sum(draw.textlength(t, font=font) for t in lines[li])
+                        break
                     return None
                 carry: list[str] = []
                 while cur and cur[-1] in FORBID_END:
