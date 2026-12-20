@@ -91,5 +91,5 @@ output:
   pdf_dpi: 150
   render_workers: 4
   cover_credit_enabled: true
-  cover_credit_text: "AI翻译 by Deepseek，排版打包 by comic-translator (aigame.fan)"
+  cover_credit_text: "AI翻译 by Deepseek，排版打包 by aigame.fan"
   cover_credit_corner: "bottom_right"
